@@ -1,0 +1,38 @@
+{
+  "name": "@dosvit/auth-logto",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/organization-token.ts",
+    "./access-policy": "./src/access-policy.ts",
+    "./admin-id-token": "./src/admin-id-token.ts",
+    "./account-center": "./src/account-center.ts",
+    "./account-center-url": "./src/account-center-url.ts",
+    "./config": "./src/config.ts",
+    "./identity-control-plane": "./src/identity-control-plane.ts",
+    "./linked-identity": "./src/linked-identity.ts",
+    "./management": "./src/management.ts",
+    "./management-api": "./src/management-api.ts",
+    "./municipality-organization": "./src/municipality-organization.ts",
+    "./organization-membership": "./src/organization-membership.ts",
+    "./redirect-policy": "./src/redirect-policy.ts",
+    "./security-policy": "./src/security-policy.ts",
+    "./session-authorization": "./src/session-authorization.ts",
+    "./ukrainian-provider": "./src/ukrainian-provider.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@logto/api": "1.42.0",
+    "jose": "6.2.5",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

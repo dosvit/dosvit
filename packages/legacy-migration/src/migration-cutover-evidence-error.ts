@@ -1,0 +1,24 @@
+export type CutoverEvidenceErrorCode =
+  | 'CUTOVER_EVIDENCE_CHAIN_INVALID'
+  | 'CUTOVER_EVIDENCE_CHECKSUM_INVALID'
+  | 'CUTOVER_EVIDENCE_CLOCK_INVALID'
+  | 'CUTOVER_EVIDENCE_CONTRADICTION'
+  | 'CUTOVER_EVIDENCE_FREEZE_EXCEEDED'
+  | 'CUTOVER_EVIDENCE_MANIFEST_MISMATCH'
+  | 'CUTOVER_EVIDENCE_OBSERVATION_INCOMPLETE'
+  | 'CUTOVER_EVIDENCE_OWNER_INVALID'
+  | 'CUTOVER_EVIDENCE_PLAN_MISMATCH'
+  | 'CUTOVER_EVIDENCE_SCOPE_MISMATCH'
+  | 'CUTOVER_EVIDENCE_STEP_INVALID'
+  | 'CUTOVER_EVIDENCE_STRATEGY_FACTS_INVALID'
+  | 'CUTOVER_EVIDENCE_TIMELINE_INVALID'
+
+export class CutoverEvidenceError extends Error {
+  readonly code: CutoverEvidenceErrorCode
+
+  constructor(code: CutoverEvidenceErrorCode, safeMessage: string) {
+    super(safeMessage)
+    this.name = 'CutoverEvidenceError'
+    this.code = code
+  }
+}

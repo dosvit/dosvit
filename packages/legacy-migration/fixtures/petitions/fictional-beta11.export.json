@@ -1,0 +1,288 @@
+{
+  "manifest": {
+    "format": "dosvit-petitions-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000000002",
+    "featureAssignment": "inactive",
+    "sourceDatabase": "fictional_petitions_beta11",
+    "sourceVersion": "0.1.1-beta.11",
+    "capturedAt": "2026-01-16T12:00:00.000Z",
+    "sourceTimezone": "Europe/Kyiv",
+    "schemaFingerprint": "6904efd4582a3f8be7d2d94f43df6b94e801d36b60196bd4aa18023de0ab915e",
+    "tableNames": [
+      "Attachment",
+      "Category",
+      "CategoryTranslation",
+      "File",
+      "GeocodingAddress",
+      "Help",
+      "HelpTranslation",
+      "History",
+      "Petition",
+      "PetitionsRestrictions",
+      "PetitionsRestrictionsRequirements",
+      "ReceptionPoint",
+      "ReceptionPointTranslation",
+      "ReceptionPoint_emails",
+      "ReceptionPoint_phones",
+      "Schedule",
+      "Schedule_workingTime",
+      "Settings",
+      "UserDataRestrictions",
+      "UsersUser",
+      "Vote",
+      "_AttachmentFile",
+      "_CategoryTranslation",
+      "_HelpTranslation",
+      "_PetitionAttachments",
+      "_PetitionCategory",
+      "_PetitionGallery",
+      "_PetitionHistory",
+      "_PetitionPhoto",
+      "_PetitionToUsersUser",
+      "_PetitionVotes",
+      "_ReceptionPointToSchedule",
+      "_ReceptionPointTranslation",
+      "_ResponsePetitionAttachments",
+      "_UnitGeoPoint",
+      "_UsersUserToVote"
+    ],
+    "abandonedPrefixedTables": [],
+    "auditSnapshotFormat": "file-snapshot",
+    "rolloutHistory": [{ "version": "0.1.1-beta.9", "status": "fallback" }],
+    "sourceCounts": {
+      "Settings": 1,
+      "Help": 1,
+      "HelpTranslation": 1,
+      "Category": 1,
+      "CategoryTranslation": 1,
+      "UsersUser": 2,
+      "Petition": 1,
+      "Vote": 2,
+      "History": 4,
+      "File": 1,
+      "Attachment": 1,
+      "ReceptionPoint": 0,
+      "ReceptionPointTranslation": 0,
+      "Schedule": 0,
+      "ReceptionPointPhone": 0,
+      "ReceptionPointEmail": 0,
+      "ScheduleWorkingTime": 0
+    },
+    "recordsChecksum": "bbfa995f4cdba1b62977f7215c3d2ee1bbc18a54033f674d5cbaab2a73274baf",
+    "objectsChecksum": "0103ae6c403402b7fb126a7112a8d14c159f6567a1ff5bc50accdfd6468f53a0"
+  },
+  "records": {
+    "settings": [
+      {
+        "id": "settings-beta11",
+        "daysForSignature": 30,
+        "numbersOfSignatures": 50,
+        "documentsTag": null,
+        "newsTag": null,
+        "restrictions": {
+          "appliesTo": "ANY",
+          "address": {
+            "lat": false,
+            "lon": false,
+            "postcode": true,
+            "country": true,
+            "countryCode": true,
+            "city": true,
+            "state": true,
+            "district": false,
+            "street": true,
+            "building": true,
+            "apartment": false
+          },
+          "userData": { "birth": true, "phone": true, "email": true }
+        },
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-02T09:00:00.000Z"
+      }
+    ],
+    "help": [
+      {
+        "id": "help-beta11",
+        "translations": [
+          {
+            "id": "help-beta11-uk",
+            "lang": "uk",
+            "body": "<p>Довідка для вигаданого середовища beta.11.</p>",
+            "createdAt": "2025-01-01T09:00:00.000Z",
+            "updatedAt": "2025-01-02T09:00:00.000Z"
+          }
+        ],
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-02T09:00:00.000Z"
+      }
+    ],
+    "categories": [
+      {
+        "id": "category-beta11-transport",
+        "color": "#8844aa",
+        "display": "ACTIVE",
+        "translations": [
+          {
+            "id": "category-beta11-transport-uk",
+            "lang": "uk",
+            "name": "Вигаданий транспорт",
+            "createdAt": "2025-01-01T09:00:00.000Z",
+            "updatedAt": "2025-01-02T09:00:00.000Z"
+          }
+        ],
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-02T09:00:00.000Z"
+      }
+    ],
+    "users": [
+      {
+        "entityId": "user-beta11-staff",
+        "externalId": "fictional-staff-beta11",
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-01T09:00:00.000Z"
+      },
+      {
+        "entityId": "user-beta11-signer",
+        "externalId": "fictional-signer-beta11",
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-01T09:00:00.000Z"
+      }
+    ],
+    "actorMappings": [
+      {
+        "userEntityId": "user-beta11-staff",
+        "externalId": "fictional-staff-beta11",
+        "targetActorId": "11000000-0000-4000-8000-000000000001",
+        "displayName": "Fictional Beta Eleven Staff",
+        "email": "staff.beta11@fictional.test",
+        "phone": "+380000000011"
+      },
+      {
+        "userEntityId": "user-beta11-signer",
+        "externalId": "fictional-signer-beta11",
+        "targetActorId": "11000000-0000-4000-8000-000000000002",
+        "displayName": "Fictional Beta Eleven Signer",
+        "email": "signer.beta11@fictional.test",
+        "phone": "+380000000012"
+      }
+    ],
+    "petitions": [
+      {
+        "id": "petition-beta11-one",
+        "userEntityId": "user-beta11-staff",
+        "userTemp": "fictional-staff-beta11",
+        "source": "ADMIN",
+        "no": 11,
+        "noBak": 11,
+        "title": "Вигадана завершена петиція beta.11",
+        "status": "ANSWERED",
+        "categoryId": "category-beta11-transport",
+        "publicationDate": "2025-01-15T10:00:00.000Z",
+        "body": "<p>Вигадана пропозиція щодо тестового маршруту.</p>",
+        "signatureRequired": 50,
+        "signatureDays": 30,
+        "responsibleType": "ENTERPRISE",
+        "responsible": "fictional-enterprise-beta11",
+        "response": "<p>Вигадану пропозицію розглянуто у тестовому середовищі.</p>",
+        "responseDate": "2025-03-01T10:00:00.000Z",
+        "votesCount": 1,
+        "photoFileId": null,
+        "galleryAttachmentIds": [],
+        "attachmentIds": [],
+        "responseAttachmentIds": ["attachment-beta11-response"],
+        "createdAt": "2025-01-10T10:00:00.000Z",
+        "updatedAt": "2025-03-01T10:00:00.000Z"
+      }
+    ],
+    "votes": [
+      {
+        "id": "vote-beta11-first",
+        "petitionId": "petition-beta11-one",
+        "userEntityId": "user-beta11-signer",
+        "userTemp": "fictional-signer-beta11",
+        "createdAt": "2025-01-20T10:00:00.000Z",
+        "updatedAt": "2025-01-20T10:00:00.000Z"
+      },
+      {
+        "id": "vote-beta11-retained",
+        "petitionId": "petition-beta11-one",
+        "userEntityId": "user-beta11-signer",
+        "userTemp": "fictional-signer-beta11",
+        "createdAt": "2025-01-21T10:00:00.000Z",
+        "updatedAt": "2025-01-21T10:00:00.000Z"
+      }
+    ],
+    "histories": [
+      {
+        "id": "history-beta11-moderation",
+        "petitionId": "petition-beta11-one",
+        "status": "ON_MODERATION",
+        "createdAt": "2025-01-10T10:00:00.000Z",
+        "updatedAt": "2025-01-10T10:00:00.000Z"
+      },
+      {
+        "id": "history-beta11-collecting",
+        "petitionId": "petition-beta11-one",
+        "status": "COLLECTING_SIGNATURES",
+        "createdAt": "2025-01-15T10:00:00.000Z",
+        "updatedAt": "2025-01-15T10:00:00.000Z"
+      },
+      {
+        "id": "history-beta11-approval",
+        "petitionId": "petition-beta11-one",
+        "status": "ON_APPROVAL",
+        "createdAt": "2025-02-15T10:00:00.000Z",
+        "updatedAt": "2025-02-15T10:00:00.000Z"
+      },
+      {
+        "id": "history-beta11-answered",
+        "petitionId": "petition-beta11-one",
+        "status": "ANSWERED",
+        "createdAt": "2025-03-01T10:00:00.000Z",
+        "updatedAt": "2025-03-01T10:00:00.000Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "file-beta11-response",
+        "path": "/fictional/beta11/response.pdf",
+        "filename": "fictional-response-beta11.pdf",
+        "mimetype": "application/pdf",
+        "encoding": "7bit",
+        "legacySize": 31,
+        "sourceObject": {
+          "storageArea": "fictional-petitions-beta11",
+          "objectKey": "response.pdf",
+          "byteSize": 31,
+          "sha256": "ba349865b9e6f00068ae9c9b3f57e90a058e85a3cf0af0f40930546bd1ede5d7"
+        },
+        "createdAt": "2025-03-01T10:00:00.000Z",
+        "updatedAt": "2025-03-01T10:00:00.000Z"
+      }
+    ],
+    "attachments": [
+      {
+        "id": "attachment-beta11-response",
+        "title": "Вигадана відповідь",
+        "fileId": "file-beta11-response",
+        "createdAt": "2025-03-01T10:00:00.000Z",
+        "updatedAt": "2025-03-01T10:00:00.000Z"
+      }
+    ],
+    "receptionPoints": [],
+    "responsibilityMappings": [
+      {
+        "legacyId": "fictional-enterprise-beta11",
+        "legacyType": "ENTERPRISE",
+        "kind": "enterprise",
+        "targetId": "11000000-0000-4000-8000-000000000051",
+        "title": "Fictional Transit Enterprise",
+        "publicPath": "/organizations/fictional-transit",
+        "isHistorical": false
+      }
+    ],
+    "relatedNewsMappings": [],
+    "relatedDocumentMappings": []
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "manifest": {
+    "format": "dosvit-services-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000000001",
+    "featureAssignment": "active",
+    "sourceDatabase": "fictional_services_beta18",
+    "sourceVersion": "0.0.1-beta.18",
+    "capturedAt": "2026-01-15T10:00:00.000Z",
+    "sourceTimezone": "UTC",
+    "schemaFingerprint": "ec5f3b3c7b6fd94d6931f0d4e336713814025f51c0de79e44fa8123eebaa342d",
+    "tableNames": [
+      "About",
+      "AboutTranslation",
+      "Attachment",
+      "DocumentsDocument",
+      "EnterprisesRegistryEnterprise",
+      "ExternalItem",
+      "File",
+      "RateItem",
+      "Section",
+      "SectionTranslation",
+      "Service",
+      "_RegulatedServiceToDocumentsDocument",
+      "_ServiceToDocumentsDocument",
+      "_ServiceToEnterprisesRegistryEnterprise"
+    ],
+    "abandonedPrefixedTables": [],
+    "sourceCounts": {
+      "About": 1,
+      "AboutTranslation": 1,
+      "Section": 3,
+      "SectionTranslation": 3,
+      "Service": 3,
+      "ExternalItem": 2,
+      "RateItem": 2,
+      "Attachment": 1,
+      "File": 1,
+      "DocumentsDocument": 2,
+      "EnterprisesRegistryEnterprise": 1,
+      "ServiceToEnterprisesRegistryEnterprise": 1,
+      "RegulatedServiceToDocumentsDocument": 1,
+      "ServiceToDocumentsDocument": 1
+    },
+    "recordsChecksum": "af32c2f715a956275f3ee456010cd47bc60694b81135e4576d9fe97f0057c15a",
+    "objectsChecksum": "609c2cb603f79485e60c6c6b238b593aa41256c9f32629a953c4af0ea2c2d95c"
+  },
+  "records": {
+    "abouts": [
+      {
+        "id": "legacy-about-1",
+        "translations": [
+          {
+            "id": "legacy-about-uk-1",
+            "lang": "uk",
+            "body": "<p>Каталог <strong>вигаданих</strong> послуг для міграційних тестів.</p>",
+            "createdAt": "2024-01-01T08:00:00.000Z",
+            "updatedAt": "2024-02-01T08:00:00.000Z"
+          }
+        ],
+        "createdAt": "2024-01-01T08:00:00.000Z",
+        "updatedAt": "2024-02-01T08:00:00.000Z"
+      }
+    ],
+    "sections": [
+      {
+        "id": "legacy-section-social",
+        "status": "ACTIVE",
+        "slug": "sotsialna-pidtrymka",
+        "icon": "1",
+        "sort": 10,
+        "parentId": null,
+        "responsibleType": "CcStructureUnit",
+        "responsibleId": "legacy-unit-services",
+        "documentsTagId": "legacy-document-tag-services",
+        "newsTagId": "legacy-news-tag-services",
+        "translations": [
+          {
+            "id": "legacy-section-social-uk",
+            "lang": "uk",
+            "title": "Соціальна підтримка",
+            "welcome": "<p>Допомога у повністю вигаданих життєвих ситуаціях.</p>",
+            "createdAt": "2024-01-02T08:00:00.000Z",
+            "updatedAt": "2024-02-02T08:00:00.000Z"
+          }
+        ],
+        "createdAt": "2024-01-02T08:00:00.000Z",
+        "updatedAt": "2024-02-02T08:00:00.000Z"
+      },
+      {
+        "id": "legacy-section-admin",
+        "status": "ACTIVE",
+        "slug": "administratyvni-posluhy",
+        "icon": "5",
+        "sort": 20,
+        "parentId": null,
+        "responsibleType": "EnterprisesRegistryEnterprise",
+        "responsibleId": "legacy-enterprise-provider",
+        "documentsTagId": null,
+        "newsTagId": null,
+        "translations": [
+          {
+            "id": "legacy-section-admin-uk",
+            "lang": "uk",
+            "title": "Адміністративні послуги",
+            "welcome": "<p>Заяви, витяги й дозволи з тестових реєстрів.</p>",
+            "createdAt": "2024-01-03T08:00:00.000Z",
+            "updatedAt": "2024-02-03T08:00:00.000Z"
+          }
+        ],
+        "createdAt": "2024-01-03T08:00:00.000Z",
+        "updatedAt": "2024-02-03T08:00:00.000Z"
+      },
+      {
+        "id": "legacy-section-certificates",
+        "status": "ACTIVE",
+        "slug": "dovidky-ta-vytiahy",
+        "icon": null,
+        "sort": null,
+        "parentId": "legacy-section-admin",
+        "responsibleType": null,
+        "responsibleId": null,
+        "documentsTagId": "legacy-document-tag-services",
+        "newsTagId": "legacy-news-tag-services",
+        "translations": [
+          {
+            "id": "legacy-section-certificates-uk",
+            "lang": "uk",
+            "title": "Довідки та витяги",
+            "welcome": "<p>Тестовий підрозділ довідок із чіткими кроками.</p>",
+            "createdAt": "2024-01-04T08:00:00.000Z",
+            "updatedAt": "2024-02-04T08:00:00.000Z"
+          }
+        ],
+        "createdAt": "2024-01-04T08:00:00.000Z",
+        "updatedAt": "2024-02-04T08:00:00.000Z"
+      }
+    ],
+    "services": [
+      {
+        "id": "legacy-service-internal",
+        "slug": "otrymaty-testovu-dovidku",
+        "status": "ACTIVE",
+        "type": "INTERNAL",
+        "sectionId": "legacy-section-certificates",
+        "title": "Отримати тестову довідку",
+        "body": "<p>Повний опис вигаданої послуги.</p>",
+        "howToGet": "<ol><li><p>Заповнити тестову заяву.</p></li><li><p>Отримати результат.</p></li></ol>",
+        "externalUrl": null,
+        "serviceTerm": "До п’яти тестових днів",
+        "refusalGrounds": "<p>Неповні тестові дані.</p>",
+        "results": "Вигадана електронна довідка",
+        "map": "https://example.test/services-map",
+        "onlineLinkIds": ["legacy-online-link-1"],
+        "regulatoryLinkIds": ["legacy-regulation-link-1"],
+        "rateIds": ["legacy-rate-1", "legacy-rate-2"],
+        "templateIds": ["legacy-attachment-1"],
+        "providerMirrorEntityIds": ["legacy-enterprise-mirror-entity-1"],
+        "relatedDocumentMirrorEntityIds": ["legacy-document-mirror-entity-1"],
+        "rateRegulationDocumentMirrorEntityIds": [
+          "legacy-document-mirror-entity-2"
+        ],
+        "createdAt": "2024-01-10T08:00:00.000Z",
+        "updatedAt": "2024-03-10T08:00:00.000Z"
+      },
+      {
+        "id": "legacy-service-external",
+        "slug": null,
+        "status": "ACTIVE",
+        "type": "EXTERNAL",
+        "sectionId": "legacy-section-social",
+        "title": "Зовнішня тестова послуга",
+        "body": null,
+        "howToGet": null,
+        "externalUrl": "https://example.test/external-service",
+        "serviceTerm": null,
+        "refusalGrounds": null,
+        "results": null,
+        "map": null,
+        "onlineLinkIds": [],
+        "regulatoryLinkIds": [],
+        "rateIds": [],
+        "templateIds": [],
+        "providerMirrorEntityIds": [],
+        "relatedDocumentMirrorEntityIds": [],
+        "rateRegulationDocumentMirrorEntityIds": [],
+        "createdAt": "2024-01-11T08:00:00.000Z",
+        "updatedAt": "2024-03-11T08:00:00.000Z"
+      },
+      {
+        "id": "legacy-service-draft",
+        "slug": "testova-chernetka-posluhy",
+        "status": "INACTIVE",
+        "type": "INTERNAL",
+        "sectionId": "legacy-section-social",
+        "title": "Чернетка тестової послуги",
+        "body": "<p>Цей запис не має бути публічним.</p>",
+        "howToGet": null,
+        "externalUrl": null,
+        "serviceTerm": null,
+        "refusalGrounds": null,
+        "results": null,
+        "map": null,
+        "onlineLinkIds": [],
+        "regulatoryLinkIds": [],
+        "rateIds": [],
+        "templateIds": [],
+        "providerMirrorEntityIds": [],
+        "relatedDocumentMirrorEntityIds": [],
+        "rateRegulationDocumentMirrorEntityIds": [],
+        "createdAt": "2024-01-12T08:00:00.000Z",
+        "updatedAt": "2024-03-12T08:00:00.000Z"
+      }
+    ],
+    "externalItems": [
+      {
+        "id": "legacy-online-link-1",
+        "title": "Подати тестову заяву",
+        "url": "https://example.test/apply",
+        "createdAt": "2024-01-13T08:00:00.000Z",
+        "updatedAt": "2024-03-13T08:00:00.000Z"
+      },
+      {
+        "id": "legacy-regulation-link-1",
+        "title": "Тестовий зовнішній акт",
+        "url": "https://example.test/regulation",
+        "createdAt": "2024-01-14T08:00:00.000Z",
+        "updatedAt": "2024-03-14T08:00:00.000Z"
+      }
+    ],
+    "rates": [
+      {
+        "id": "legacy-rate-1",
+        "title": "Основний тариф",
+        "unit": "за одну довідку",
+        "rate": "Безоплатно",
+        "note": null,
+        "createdAt": "2024-01-15T08:00:00.000Z",
+        "updatedAt": "2024-03-15T08:00:00.000Z"
+      },
+      {
+        "id": "legacy-rate-2",
+        "title": "Терміновий тариф",
+        "unit": "за термінову довідку",
+        "rate": "12,50 умовних одиниць",
+        "note": "Лише для перевірки рядкового тарифу",
+        "createdAt": "2024-01-16T08:00:00.000Z",
+        "updatedAt": "2024-03-16T08:00:00.000Z"
+      }
+    ],
+    "attachments": [
+      {
+        "id": "legacy-attachment-1",
+        "title": "Шаблон тестової заяви",
+        "fileId": "legacy-file-1",
+        "createdAt": "2024-01-17T08:00:00.000Z",
+        "updatedAt": "2024-03-17T08:00:00.000Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "legacy-file-1",
+        "path": "/legacy-only-evidence/templates/fictional-template.txt",
+        "filename": "fictional-template.txt",
+        "mimetype": "text/plain",
+        "encoding": "7bit",
+        "legacySize": 28,
+        "attachmentId": "legacy-attachment-1",
+        "sourceObject": {
+          "storageArea": "fictional-services-fixture",
+          "objectKey": "templates/fictional-template.txt",
+          "byteSize": 28,
+          "sha256": "672a89c9e09055344b6f18e318a3324e96b75a6414b206b12e13bf56cce6a414"
+        },
+        "createdAt": "2024-01-17T08:00:00.000Z",
+        "updatedAt": "2024-03-17T08:00:00.000Z"
+      }
+    ],
+    "documentMirrors": [
+      {
+        "entityId": "legacy-document-mirror-entity-1",
+        "id": "legacy-document-related",
+        "createdAt": "2024-01-18T08:00:00.000Z",
+        "updatedAt": "2024-03-18T08:00:00.000Z"
+      },
+      {
+        "entityId": "legacy-document-mirror-entity-2",
+        "id": "legacy-document-regulation",
+        "createdAt": "2024-01-19T08:00:00.000Z",
+        "updatedAt": "2024-03-19T08:00:00.000Z"
+      }
+    ],
+    "enterpriseMirrors": [
+      {
+        "entityId": "legacy-enterprise-mirror-entity-1",
+        "id": "legacy-enterprise-provider",
+        "createdAt": "2024-01-20T08:00:00.000Z",
+        "updatedAt": "2024-03-20T08:00:00.000Z"
+      }
+    ],
+    "resolvedReferences": {
+      "communityStructureUnits": [
+        {
+          "legacyId": "legacy-unit-services",
+          "targetId": "21000000-0000-4000-8000-000000000003"
+        }
+      ],
+      "enterprises": [
+        {
+          "legacyId": "legacy-enterprise-provider",
+          "targetId": "30000000-0000-4000-8000-000000000011"
+        }
+      ],
+      "newsTags": [
+        {
+          "legacyId": "legacy-news-tag-services",
+          "targetId": "51000000-0000-4000-8000-000000000050"
+        }
+      ],
+      "documentTags": [
+        {
+          "legacyId": "legacy-document-tag-services",
+          "targetId": "61000000-0000-4000-8000-000000000032"
+        }
+      ],
+      "documents": [
+        {
+          "legacyId": "legacy-document-related",
+          "targetId": "61000000-0000-4000-8000-000000000101"
+        },
+        {
+          "legacyId": "legacy-document-regulation",
+          "targetId": "61000000-0000-4000-8000-000000000102"
+        }
+      ]
+    }
+  }
+}

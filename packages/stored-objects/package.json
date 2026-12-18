@@ -1,0 +1,27 @@
+{
+  "name": "@dosvit/stored-objects",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./lifecycle": "./src/lifecycle.ts",
+    "./schema": "./src/schema.ts",
+    "./server": "./src/server/index.ts",
+    "./test-fixture-content": "./src/test-fixture-content.ts"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dosvit/storage": "workspace:*",
+    "drizzle-orm": "^0.45.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

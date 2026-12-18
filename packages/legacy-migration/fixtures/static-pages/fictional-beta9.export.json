@@ -1,0 +1,88 @@
+{
+  "manifest": {
+    "format": "dosvit-static-pages-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000009109",
+    "sourceDatabase": "fictional_static_pages_beta9",
+    "sourceVersion": "2.1.0-beta.9",
+    "capturedAt": "2026-01-10T12:00:00.000Z",
+    "recordsChecksum": "c881bd2a776254e5a4a90f5358805ab4a0cbaba2e0220388f14610f5f116c3b9",
+    "objectsChecksum": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "records": {
+    "groups": [
+      {
+        "id": "legacy-group-beta9-1",
+        "slug": "zhyttia-hromady",
+        "isActive": true,
+        "menuIcon": "community",
+        "sort": 1,
+        "createdAt": "2020-01-01T08:00:00.000Z",
+        "updatedAt": "2021-04-01T09:30:00.000Z",
+        "translations": [
+          {
+            "id": "legacy-group-translation-beta9-1",
+            "lang": "uk",
+            "title": "Життя громади",
+            "createdAt": "2020-01-01T08:00:00.000Z",
+            "updatedAt": "2021-04-01T09:30:00.000Z"
+          }
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "id": "legacy-page-beta9-1",
+        "groupId": "legacy-group-beta9-1",
+        "slug": "history",
+        "isActive": true,
+        "inMenu": true,
+        "menuIcon": "history",
+        "sort": 2,
+        "publishedAt": "2021-04-02T10:00:00.000Z",
+        "galleryId": null,
+        "createdAt": "2020-02-01T08:00:00.000Z",
+        "updatedAt": "2021-04-02T10:00:00.000Z",
+        "translations": [
+          {
+            "id": "legacy-page-translation-beta9-1",
+            "lang": "uk",
+            "title": "Історія громади",
+            "body": "<h1>Історія громади</h1><p>Це <strong>вигаданий</strong> матеріал для <a href=\"/useful-info\">тестів</a>.</p>",
+            "createdAt": "2020-02-01T08:00:00.000Z",
+            "updatedAt": "2021-04-02T10:00:00.000Z"
+          }
+        ],
+        "documentIds": []
+      },
+      {
+        "id": "legacy-page-beta9-2",
+        "groupId": null,
+        "slug": "contacts-for-tests",
+        "isActive": false,
+        "inMenu": null,
+        "menuIcon": null,
+        "sort": null,
+        "publishedAt": null,
+        "galleryId": null,
+        "createdAt": "2020-03-01T08:00:00.000Z",
+        "updatedAt": "2021-04-03T11:00:00.000Z",
+        "translations": [
+          {
+            "id": "legacy-page-translation-beta9-2",
+            "lang": "uk",
+            "title": "Контакти для тестів",
+            "body": "<p>Телефонів реальних установ тут немає.<br>Лише тестовий текст.</p>",
+            "createdAt": "2020-03-01T08:00:00.000Z",
+            "updatedAt": "2021-04-03T11:00:00.000Z"
+          }
+        ],
+        "documentIds": []
+      }
+    ],
+    "galleries": [],
+    "galleryItems": [],
+    "documents": [],
+    "files": []
+  }
+}

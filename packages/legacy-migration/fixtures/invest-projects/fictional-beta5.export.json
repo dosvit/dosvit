@@ -1,0 +1,193 @@
+{
+  "manifest": {
+    "format": "dosvit-invest-projects-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000000101",
+    "featureAssignment": "inactive",
+    "sourceDatabase": "fictional_test_veselka_invest_projects",
+    "sourceVersion": "2.1.2-beta.5",
+    "capturedAt": "2025-04-10T10:00:00+03:00",
+    "sourceTimezone": "Europe/Kyiv",
+    "schemaFingerprint": "658110299684c1718ee30285aa54004d920bad5d6e382a83a513d441da6c22b1",
+    "tableNames": [
+      "Address",
+      "Category",
+      "CategoryTranslation",
+      "Document",
+      "DocumentTranslation",
+      "File",
+      "Funding",
+      "FundingTranslation",
+      "Gallery",
+      "GalleryItem",
+      "GalleryItemTranslation",
+      "Project",
+      "ProjectTranslation",
+      "Tag",
+      "TagTranslation",
+      "_Tags"
+    ],
+    "abandonedPrefixedTables": [],
+    "sourceCounts": {
+      "Address": 1,
+      "Category": 1,
+      "CategoryTranslation": 1,
+      "Document": 0,
+      "DocumentTranslation": 0,
+      "File": 1,
+      "Funding": 1,
+      "FundingTranslation": 1,
+      "Gallery": 0,
+      "GalleryItem": 0,
+      "GalleryItemTranslation": 0,
+      "Project": 1,
+      "ProjectTranslation": 1,
+      "Tag": 1,
+      "TagTranslation": 1,
+      "_Tags": 1
+    },
+    "recordsChecksum": "c28d1dc1df117726dbeadaf29cb7f1bcd027aa26e30f35cfd84a7e9f260e3e11",
+    "objectsChecksum": "9f978fcbf8b22bc61e3334cf907d7ba6183619503bbe5f5e11b038d8ca3d0a84"
+  },
+  "records": {
+    "categories": [
+      {
+        "id": "legacy-beta5-category",
+        "slug": "testova-infrastruktura",
+        "color": null,
+        "display": null,
+        "translations": [
+          {
+            "id": "legacy-beta5-category-uk",
+            "lang": "uk",
+            "name": "Тестова інфраструктура",
+            "createdAt": "2024-02-01T08:00:00+02:00",
+            "updatedAt": "2024-02-01T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-02-01T08:00:00+02:00",
+        "updatedAt": "2024-02-01T08:00:00+02:00"
+      }
+    ],
+    "fundingSources": [
+      {
+        "id": "legacy-beta5-funding",
+        "display": null,
+        "translations": [
+          {
+            "id": "legacy-beta5-funding-uk",
+            "lang": "uk",
+            "name": "Вигаданий грант",
+            "createdAt": "2024-02-02T08:00:00+02:00",
+            "updatedAt": "2024-02-02T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-02-02T08:00:00+02:00",
+        "updatedAt": "2024-02-02T08:00:00+02:00"
+      }
+    ],
+    "tags": [
+      {
+        "id": "legacy-beta5-tag",
+        "translations": [
+          {
+            "id": "legacy-beta5-tag-uk",
+            "lang": "uk",
+            "name": "Веселка",
+            "createdAt": "2024-02-03T08:00:00+02:00",
+            "updatedAt": "2024-02-03T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-02-03T08:00:00+02:00",
+        "updatedAt": "2024-02-03T08:00:00+02:00"
+      }
+    ],
+    "projects": [
+      {
+        "id": "legacy-beta5-project",
+        "no": "B5-TEST",
+        "creationDate": "2024-03-01T23:30:00+02:00",
+        "implementationDate": null,
+        "completionDate": null,
+        "slug": "veselkovyi-testovyi-tsentr",
+        "categoryId": "legacy-beta5-category",
+        "fundingSourceId": "legacy-beta5-funding",
+        "budget": 325000,
+        "profitability": 5,
+        "returnTerm": 18,
+        "author": "Вигадана тестова команда",
+        "territorialUnit": "legacy-beta5-city",
+        "active": false,
+        "state": "NOT_STARTED",
+        "translations": [
+          {
+            "id": "legacy-beta5-project-uk",
+            "lang": "uk",
+            "title": "Веселковий тестовий центр",
+            "description": "<p>Вигаданий beta.5 запис.</p>",
+            "introduction": "Перевірка вимкнених даних",
+            "keySteps": null,
+            "createdAt": "2024-03-01T08:00:00+02:00",
+            "updatedAt": "2024-03-02T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-03-01T08:00:00+02:00",
+        "updatedAt": "2024-03-02T08:00:00+02:00"
+      }
+    ],
+    "addresses": [
+      {
+        "id": "legacy-beta5-address",
+        "lat": "48.500000",
+        "lon": "30.500000",
+        "postcode": "54321",
+        "country": "Україна",
+        "countryCode": "UA",
+        "city": "Веселкове",
+        "cityId": "legacy-beta5-city",
+        "region": "Вигадана область",
+        "district": null,
+        "street": "вул. Кольорова",
+        "building": "5",
+        "apartment": null,
+        "singularProjectId": "legacy-beta5-project",
+        "pluralProjectId": null,
+        "createdAt": "2024-03-01T08:00:00+02:00",
+        "updatedAt": "2024-03-01T08:00:00+02:00"
+      }
+    ],
+    "projectTags": [
+      { "projectId": "legacy-beta5-project", "tagId": "legacy-beta5-tag" }
+    ],
+    "galleries": [],
+    "galleryItems": [],
+    "documents": [],
+    "files": [
+      {
+        "id": "legacy-file-cover-beta5",
+        "path": "legacy/fictional/cover-beta5.svg",
+        "filename": "cover-beta5.svg",
+        "mimetype": "image/svg+xml",
+        "encoding": "7bit",
+        "legacySize": 71,
+        "documentId": null,
+        "galleryItemId": null,
+        "projectId": "legacy-beta5-project",
+        "sourceObject": {
+          "storageArea": "fictional-invest-projects",
+          "objectKey": "beta5/cover.svg",
+          "byteSize": 71,
+          "sha256": "520ddacf7e83fdf01114a75b4696606e7304f60ab5e3a60478b2c5d07cfcf9e7"
+        },
+        "createdAt": "2024-03-01T08:00:00+02:00",
+        "updatedAt": "2024-03-01T08:00:00+02:00"
+      }
+    ],
+    "resolvedTerritorialUnits": [
+      {
+        "legacyId": "legacy-beta5-city",
+        "targetId": "21000000-0000-4000-8000-000000000101"
+      }
+    ]
+  }
+}

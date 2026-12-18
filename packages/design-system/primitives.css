@@ -1,0 +1,2692 @@
+/*
+ * DOSVIT primitives — the shared civic-portal component vocabulary.
+ *
+ * These are global classes on purpose. Vue's `scoped` attribute only rewrites
+ * selectors declared inside a component, so a feature can apply `.dv-card` to
+ * its markup and still add scoped rules for genuinely feature-specific detail.
+ * That lets 24 feature packages share one visual language without a build-time
+ * component dependency on this package.
+ *
+ * Naming: dv-<block>__<element> --<modifier>, applied as `dv-x is-y`.
+ */
+
+/* ============================================================ page frame */
+
+.dv-page {
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  margin-inline: auto;
+  padding-block: var(--dv-page-top) var(--dv-page-bottom);
+}
+
+.dv-page.is-narrow {
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-narrow));
+}
+
+/*
+ * The administration column.
+ *
+ * Admin pages are data-dense — wide tables, split editors — and the 1200px
+ * reading measure that suits an article squeezes them. They get the column,
+ * capped so a table does not stretch to 3000px on a large display. Each of the
+ * 92 admin pages used to declare its own `max-width: 92rem` for this.
+ */
+.dv-page.is-wide {
+  width: min(100% - (2 * var(--dv-gutter)), 92rem);
+}
+
+/*
+ * Full-bleed band that still aligns its contents to the page grid.
+ *
+ * Bands are the unit of vertical rhythm on composed pages. A page is a stack
+ * of bands, not a stack of `.dv-page` blocks: stacking page frames doubles
+ * their generous top/bottom padding at every seam and tears the composition
+ * into floating islands.
+ */
+.dv-band {
+  padding-block: var(--dv-section-gap);
+}
+
+.dv-band.is-sunken {
+  background: var(--dv-surface-sunken);
+}
+
+/*
+ * The inverse band remaps the ink tokens rather than only setting `color`.
+ * Every primitive reaches for --dv-text-muted or --dv-text-subtle for its
+ * secondary text, and those are calibrated against a light surface: left
+ * alone they render at about 3:1 on the dark panel.
+ */
+/*
+ * Shared inverse surface. `.dv-band.is-inverse` is the full-bleed band;
+ * `.dv-inverse` is the same treatment for a panel a page paints itself,
+ * which is the only way such a panel gets the ink remapping below.
+ */
+.dv-band.is-inverse,
+.dv-inverse {
+  --dv-text: var(--dv-text-inverse);
+  --dv-text-strong: var(--dv-text-inverse);
+  --dv-text-subtle: var(--dv-text-inverse-muted);
+  --dv-text-muted: var(--dv-text-inverse-muted);
+
+  /* Link ink, not the accent fill: the brand green clears 4.5:1 on paper and
+     about 3:1 on the dark panel, which is what the decorative accent exists
+     for. --dv-danger is deliberately left alone — it is a fill as well as an
+     ink, so only the ink-only primitives are restated below. */
+  --dv-link: light-dark(var(--dv-accent-decorative), var(--dv-accent-base));
+  --dv-link-hover: light-dark(
+    var(--dv-accent-decorative),
+    var(--dv-accent-base)
+  );
+
+  color: var(--dv-text-inverse);
+  background: var(--dv-surface-inverse);
+}
+
+/* The panel form takes the shared corner; the full-bleed band stays square. */
+.dv-inverse:not(.dv-band) {
+  border-radius: var(--dv-radius-md);
+}
+
+/* Not wrapped in :where(): the base rules for these two carry the same
+   specificity and come later in the file, so a zero-specificity selector
+   would lose to them. */
+.dv-band.is-inverse .dv-error,
+.dv-band.is-inverse .dv-state.is-error,
+.dv-inverse .dv-error,
+.dv-inverse .dv-state.is-error {
+  /* An inverse band is a dark panel in the light scheme and a light panel in
+     the dark one, so the danger ink has to flip with it: the pale red that
+     reads on the dark panel sat at 1.96:1 on the light one. */
+  color: light-dark(var(--dv-red-300), var(--dv-red-600));
+}
+
+/*
+ * …and a primitive that paints its own light surface inside that band puts
+ * the light-surface ink back, because its content is no longer on the dark
+ * panel. The values come from the neutral ramp directly so the two rules
+ * cannot drift apart.
+ *
+ * Both inverse forms are listed explicitly rather than gathered into one
+ * `:where(.dv-band.is-inverse, .dv-inverse)`: that would drop the ancestor to
+ * zero specificity, and the remapping on the band itself — declared above at
+ * one class — would then win on the descendant through inheritance.
+ *
+ * `.dv-btn:not(.is-ghost)`: the ghost variant paints nothing, so its content
+ * is still on the band and keeps the band's ink.
+ */
+.dv-band.is-inverse
+:where(
+  .dv-btn:not(.is-ghost),
+  .dv-card,
+  .dv-chip,
+  .dv-dropzone,
+  .dv-input,
+  .dv-select,
+  .dv-textarea,
+  .dv-empty,
+  .dv-file,
+  .dv-filter-bar,
+  .dv-rail,
+  .dv-segmented,
+  .dv-list,
+  .dv-metric,
+  .dv-notice,
+  .dv-table,
+  .date-range__trigger,
+  .facet-select,
+  .number-range,
+  [data-slot="alert"],
+  [data-slot="badge"]:not([data-variant="outline"]),
+  [data-slot="card"],
+  [data-slot="command"],
+  [data-slot="dialog-content"],
+  [data-slot="popover-content"],
+  [data-slot="range-calendar"],
+  [data-slot="select-content"],
+  [data-variant="outline"]:not([data-slot="badge"]),
+  [data-variant="secondary"]
+),
+.dv-inverse
+  :where(
+    .dv-btn:not(.is-ghost),
+    .dv-card,
+    .dv-chip,
+    .dv-dropzone,
+    .dv-input,
+    .dv-select,
+    .dv-textarea,
+    .dv-empty,
+    .dv-file,
+    .dv-filter-bar,
+    .dv-rail,
+    .dv-segmented,
+    .dv-list,
+    .dv-metric,
+    .dv-notice,
+    .dv-table,
+    .date-range__trigger,
+    .facet-select,
+    .number-range,
+    [data-slot="alert"],
+    [data-slot="badge"]:not([data-variant="outline"]),
+    [data-slot="card"],
+    [data-slot="command"],
+    [data-slot="dialog-content"],
+    [data-slot="popover-content"],
+    [data-slot="range-calendar"],
+    [data-slot="select-content"],
+    [data-variant="outline"]:not([data-slot="badge"]),
+    [data-variant="secondary"]
+  ) {
+  --dv-text: light-dark(var(--dv-neutral-800), #e7ecf2);
+  --dv-text-strong: light-dark(var(--dv-neutral-900), var(--dv-neutral-0));
+  --dv-text-subtle: light-dark(var(--dv-neutral-600), #b3bdc9);
+  --dv-text-muted: light-dark(var(--dv-neutral-500), #97a3b1);
+  --dv-danger: light-dark(var(--dv-red-600), var(--dv-red-300));
+  --dv-link: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+
+  color: light-dark(var(--dv-neutral-900), #e7ecf2);
+}
+
+/*
+ * `--dv-text-strong`, not `--dv-text-inverse` outright: a primitive that
+ * paints its own surface inside the band restates the ink tokens below, and a
+ * heading that pinned the band's ink ignored that — a card title inside a
+ * dark-scheme inverse band came out at 1.11:1 on its own card.
+ */
+:where(.dv-band.is-inverse, .dv-inverse) :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--dv-text-strong);
+}
+
+/* Primitives that sit straight on the band, with no surface of their own. */
+:where(.dv-band.is-inverse, .dv-inverse)
+:where(
+  .dv-progress,
+  .dv-accordion,
+  .dv-page-header,
+  .dv-masthead,
+  .dv-eyebrow
+) {
+  --dv-measure-ink: var(--dv-link);
+}
+
+.dv-band.is-tight {
+  padding-block: var(--dv-space-8);
+}
+
+/*
+ * Two neighbouring bands that share a background read as one band, so the
+ * seam between them must not pay for two lots of padding.
+ */
+.dv-band:not(.is-sunken):not(.is-inverse)
++ .dv-band:not(.is-sunken):not(.is-inverse),
+.dv-band.is-sunken + .dv-band.is-sunken,
+.dv-band.is-inverse + .dv-band.is-inverse {
+  padding-top: 0;
+}
+
+.dv-band__inner {
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  margin-inline: auto;
+}
+
+.dv-stack {
+  display: grid;
+  gap: var(--dv-section-gap);
+}
+
+/*
+ * Grid children default to `min-width: auto`, so one wide table or a long
+ * unbroken token inside a stack widens the whole page instead of scrolling
+ * within its own container.
+ */
+.dv-stack > *,
+.dv-layout-rail > * {
+  min-width: 0;
+}
+
+/*
+ * Several primitives carry their own bottom margin so they space correctly in
+ * flow layout. Inside a stack the gap owns the rhythm, and the two added up —
+ * a section nav sat 88px above the next block where everything else sat 64px.
+ */
+/* Not wrapped in :where(): each of those primitives is declared later in this
+   file at the same specificity, so a zero-specificity selector would lose. */
+.dv-stack > .dv-subnav,
+.dv-stack > .dv-page-header,
+.dv-stack > .dv-filter-bar,
+.dv-stack > .dv-section-header,
+.dv-stack > .dv-toolbar,
+.dv-stack > .dv-breadcrumbs,
+.dv-stack > .dv-pagination {
+  margin-block: 0;
+}
+
+.dv-stack.is-tight {
+  gap: var(--dv-space-4);
+}
+
+.dv-stack.is-cozy {
+  gap: var(--dv-space-6);
+}
+
+/* ========================================================= page heading */
+
+.dv-page-header {
+  display: flex;
+  gap: var(--dv-space-4) var(--dv-space-8);
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-bottom: var(--dv-space-5);
+  margin-bottom: var(--dv-space-6);
+  border-bottom: var(--dv-border-width) solid var(--dv-border);
+}
+
+.dv-page-header__text {
+  display: grid;
+  gap: var(--dv-space-2);
+  min-width: 0;
+}
+
+/*
+ * Grid children floor at their min-content width, so a long unbroken word in a
+ * page title widened the header past the viewport on a phone.
+ */
+.dv-page-header__text > * {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.dv-page-header__eyebrow,
+.dv-eyebrow {
+  /* `--dv-measure-ink`, not the accent outright: the brand fill clears 4.5:1
+     on paper and about 3:1 on a dark panel, and an eyebrow is body-sized text.
+     The inverse band remaps the variable; everywhere else it is the accent. */
+  color: var(--dv-measure-ink, var(--dv-accent));
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-caps);
+  text-transform: uppercase;
+}
+
+.dv-page-header__title {
+  font-size: var(--dv-title-page);
+}
+
+.dv-page-header__lead {
+  max-width: 68ch;
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-md);
+  line-height: var(--dv-leading-normal);
+}
+
+.dv-page-header__aside {
+  display: flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/*
+ * Collection size shown beside a page title — "3 / projects in the catalogue".
+ * Nine pages had grown their own copy of this, differing in rule weight,
+ * padding and figure size, so no two collection counts on the site matched.
+ */
+.dv-figure {
+  display: grid;
+  gap: var(--dv-space-1);
+  align-content: start;
+  justify-items: start;
+  padding-top: var(--dv-space-3);
+  border-top: 3px solid var(--dv-accent);
+}
+
+.dv-figure__value,
+.dv-figure > strong {
+  font-size: var(--dv-text-3xl);
+  font-weight: var(--dv-weight-bold);
+  letter-spacing: var(--dv-tracking-tight);
+  line-height: var(--dv-leading-tight);
+}
+
+.dv-figure__label,
+.dv-figure > span {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+}
+
+/*
+ * Section navigation — the row of tabs a feature puts above its pages.
+ *
+ * Seven features had each invented their own: a rounded pill group, a black
+ * capsule, a green filled tab, a grey filled tab, some with a bottom rule and
+ * some without. It is the first thing a visitor sees on a section page, so the
+ * variation read as seven different sites.
+ */
+.dv-subnav {
+  display: flex;
+  gap: var(--dv-space-1);
+  align-items: center;
+  flex-wrap: wrap;
+  padding-bottom: var(--dv-space-4);
+  margin-bottom: var(--dv-space-6);
+  border-bottom: var(--dv-border-width) solid var(--dv-border);
+}
+
+.dv-subnav a {
+  flex: none;
+  padding: var(--dv-space-2) var(--dv-space-3);
+  color: var(--dv-text-muted);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dv-subnav a:hover {
+  color: var(--dv-text);
+  background: var(--dv-surface-sunken);
+}
+
+.dv-subnav a.router-link-exact-active,
+.dv-subnav a[aria-current="page"] {
+  color: var(--dv-text-inverse);
+  background: var(--dv-text);
+}
+
+/* The section's primary action sits apart from the tabs, at the far end. */
+.dv-subnav .dv-subnav__cta {
+  margin-inline-start: auto;
+  color: var(--dv-accent-contrast);
+  background: var(--dv-accent);
+}
+
+.dv-subnav .dv-subnav__cta:hover,
+.dv-subnav .dv-subnav__cta.router-link-exact-active {
+  color: var(--dv-accent-contrast);
+  background: var(--dv-accent-hover, var(--dv-accent));
+}
+
+/* Below the wrap point the tabs scroll rather than stack into a tall block. */
+@media (width < 42rem) {
+  .dv-subnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .dv-subnav .dv-subnav__cta {
+    margin-inline-start: 0;
+  }
+}
+
+.dv-section-header {
+  display: flex;
+  gap: var(--dv-space-4);
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: var(--dv-space-4);
+}
+
+.dv-section-header__title {
+  font-size: var(--dv-title-section);
+}
+
+/* Trailing "view all" affordance on a section header. */
+.dv-section-header__action {
+  display: inline-flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  color: var(--dv-link);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dv-section-header__action:hover {
+  color: var(--dv-accent);
+  text-decoration: underline;
+}
+
+/*
+ * Inline status line for loading, error and empty results inside a section.
+ * Kept as text rather than a full empty-state panel so a single unavailable
+ * section does not dominate the page it sits on.
+ */
+.dv-state {
+  padding-block: var(--dv-space-6);
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-sm);
+}
+
+.dv-state.is-error {
+  color: var(--dv-danger);
+}
+
+/* A feature contribution rendered inside a composed page. */
+.dv-section {
+  width: 100%;
+}
+
+/* =============================================================== surface */
+
+.dv-card {
+  /* Containing block for the rail and for a stretched whole-card link. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-radius: var(--dv-radius-md);
+  box-shadow: var(--dv-shadow-xs);
+}
+
+.dv-card.is-flat {
+  box-shadow: none;
+}
+
+.dv-card.is-raised {
+  box-shadow: var(--dv-shadow-sm);
+}
+
+/*
+ * A record marked with its own category colour. Every feature that needed this
+ * invented it separately — a left border here, a top border there, an inset
+ * pseudo element elsewhere — which is how cards sitting side by side on one
+ * page ended up with four different radii and two different backgrounds. The
+ * rail is drawn inside the card so the shared radius still clips it.
+ */
+.dv-card.has-rail {
+  position: relative;
+  overflow: hidden;
+}
+
+.dv-card.has-rail::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--dv-card-rail-width, 0.3rem);
+  background: var(--dv-card-rail, var(--dv-accent));
+  content: "";
+}
+
+/* The rail overlays the card, so the contents step clear of it. */
+.dv-card.has-rail > * {
+  padding-left: calc(var(--dv-space-5) + var(--dv-card-rail-width, 0.3rem));
+}
+
+/*
+ * A card that is a link in full. The stretched pseudo element covers the card,
+ * so the outline has to be drawn by the card rather than by the anchor.
+ */
+.dv-card__cover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dv-card__cover::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.dv-card__cover:focus-visible {
+  outline: none;
+}
+
+.dv-card:has(> * > .dv-card__cover:focus-visible),
+.dv-card:has(> * > * > .dv-card__cover:focus-visible) {
+  outline: var(--dv-focus-width) solid var(--dv-focus);
+  outline-offset: var(--dv-focus-offset);
+}
+
+.dv-card__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--dv-surface-muted);
+  border-radius: var(--dv-radius-md) var(--dv-radius-md) 0 0;
+}
+
+.dv-card__body {
+  display: grid;
+  gap: var(--dv-space-3);
+  align-content: start;
+  flex: 1;
+  padding: var(--dv-space-5);
+}
+
+.dv-card__body.is-compact {
+  gap: var(--dv-space-2);
+  padding: var(--dv-space-4);
+}
+
+.dv-card__meta {
+  display: flex;
+  gap: var(--dv-space-2) var(--dv-space-3);
+  align-items: center;
+  flex-wrap: wrap;
+  /* Flex items default to min-width:auto, so a long chip pushed itself past
+     the card edge instead of truncating inside it. */
+  min-width: 0;
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+}
+
+.dv-card__meta > * {
+  min-width: 0;
+}
+
+.dv-card__title {
+  font-size: var(--dv-title-card);
+  line-height: var(--dv-leading-snug);
+}
+
+.dv-card__text {
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-sm);
+  line-height: var(--dv-leading-normal);
+}
+
+.dv-card__footer {
+  display: flex;
+  gap: var(--dv-space-3);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: var(--dv-space-3) var(--dv-space-5);
+  border-top: var(--dv-border-width) solid var(--dv-border-subtle);
+}
+
+/* Whole-card link. Keeps one focus target and one hit area per record. */
+.dv-card-link {
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--dv-duration-base) var(--dv-ease),
+    box-shadow var(--dv-duration-base) var(--dv-ease),
+    transform var(--dv-duration-base) var(--dv-ease);
+}
+
+.dv-card-link:hover {
+  color: inherit;
+  border-color: var(--dv-border-strong);
+  box-shadow: var(--dv-shadow-md);
+  transform: translateY(-2px);
+}
+
+.dv-card-link:hover .dv-card__title {
+  color: var(--dv-accent);
+}
+
+/* ================================================================= grids */
+
+.dv-grid {
+  display: grid;
+  gap: var(--dv-space-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.dv-grid.is-wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+}
+
+.dv-grid.is-dense {
+  gap: var(--dv-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+
+/*
+ * Article beside a sidebar — the detail-page arrangement.
+ *
+ * Every detail page had invented this with its own fractional columns
+ * (`minmax(280px, .65fr) minmax(0, 1.35fr)` and four near-identical
+ * variants). The aside is sized in rem and the content takes the rest, so
+ * the sidebar stays a sidebar instead of growing with the article.
+ */
+.dv-layout {
+  display: grid;
+  gap: var(--dv-space-6) var(--dv-space-8);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+}
+
+/* Sidebar first, article second — same proportions mirrored. */
+.dv-layout.is-rail-start {
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+}
+
+.dv-layout > * {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .dv-layout,
+  .dv-layout.is-rail-start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * Image grid.
+ *
+ * Six features had their own, differing only in track width. The figure and
+ * image reset is the part that actually mattered: without it the browser's
+ * default `figure` margin knocked every cell out of alignment.
+ */
+.dv-gallery {
+  display: grid;
+  gap: var(--dv-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.dv-gallery.is-dense {
+  gap: var(--dv-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+}
+
+.dv-gallery > figure {
+  display: grid;
+  gap: var(--dv-space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.dv-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--dv-surface-sunken);
+  border-radius: var(--dv-radius-sm);
+  object-fit: cover;
+}
+
+.dv-gallery figcaption {
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-xs);
+  line-height: var(--dv-leading-snug);
+}
+
+/* Filter rail beside a result list — the legacy catalogue arrangement. */
+.dv-layout-rail {
+  display: grid;
+  gap: var(--dv-space-6) var(--dv-space-8);
+  align-items: start;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  .dv-layout-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dv-rail {
+  display: grid;
+  gap: var(--dv-space-5);
+  align-content: start;
+  padding: var(--dv-space-5);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-radius: var(--dv-radius-md);
+}
+
+.dv-rail__group {
+  display: grid;
+  gap: var(--dv-space-3);
+}
+
+.dv-rail__legend {
+  color: var(--dv-text);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-wide);
+  text-transform: uppercase;
+}
+
+/* ================================================================ chips */
+
+/*
+ * Category labels come from municipality dictionaries and can be a full
+ * sentence, so a chip must degrade to an ellipsis rather than push its row
+ * out of the card.
+ */
+/*
+ * inline-block, not inline-flex: `text-overflow: ellipsis` has no effect on a
+ * flex container, so a long category name was clipped mid-letter at the card
+ * edge instead of ending in an ellipsis. Chips that carry an icon opt back
+ * into flex below.
+ */
+.dv-chip {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.1875rem var(--dv-space-2);
+  overflow: hidden;
+  color: var(--dv-text-subtle);
+  background: var(--dv-surface-muted);
+  border-radius: var(--dv-radius-xs);
+  font-size: var(--dv-text-2xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-wide);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dv-chip:has(> svg) {
+  display: inline-flex;
+  gap: var(--dv-space-1);
+  align-items: center;
+}
+
+.dv-chip.is-accent {
+  color: var(--dv-accent-soft-contrast);
+  background: var(--dv-accent-soft);
+}
+
+.dv-chip.is-info {
+  color: var(--dv-info);
+  background: var(--dv-info-soft);
+}
+
+.dv-chip.is-warning {
+  color: var(--dv-warning);
+  background: var(--dv-warning-soft);
+}
+
+.dv-chip.is-danger {
+  color: var(--dv-danger);
+  background: var(--dv-danger-soft);
+}
+
+.dv-chip.is-success {
+  color: var(--dv-success);
+  background: var(--dv-success-soft);
+}
+
+/*
+ * Category chip tinted from editorial data. Features set --dv-chip-color from
+ * the record; the label stays on a light tint of it rather than the raw hue,
+ * which keeps arbitrary municipality colours readable.
+ */
+.dv-chip.is-tinted {
+  color: var(--dv-text-strong);
+  background: color-mix(
+    in srgb,
+    var(--dv-chip-color, var(--dv-accent)) 14%,
+    var(--dv-surface)
+  );
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--dv-chip-color, var(--dv-accent)) 32%, transparent);
+}
+
+.dv-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem var(--dv-space-2);
+  color: var(--dv-link);
+  background: transparent;
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-radius: var(--dv-radius-pill);
+  font-size: var(--dv-text-2xs);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dv-tag:hover {
+  border-color: var(--dv-accent);
+}
+
+.dv-tag-list {
+  display: flex;
+  gap: var(--dv-space-2);
+  flex-wrap: wrap;
+}
+
+/*
+ * The byline row: date, author, category, counts — secondary facts a record
+ * carries on one line under its title.
+ *
+ * Separators are drawn rather than typed. Pages that wrote "·" into the
+ * markup left a stranded dot whenever the value beside it was absent, which
+ * is common here: not every record has an author.
+ */
+.dv-meta {
+  display: flex;
+  gap: var(--dv-space-2) var(--dv-space-3);
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-sm);
+}
+
+.dv-meta > * + *::before {
+  margin-right: var(--dv-space-3);
+  color: var(--dv-border-strong);
+  content: "·";
+}
+
+.dv-meta > * {
+  display: inline-flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.dv-meta.is-plain > * + *::before {
+  content: none;
+}
+
+/* =============================================================== buttons */
+
+.dv-btn {
+  display: inline-flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding-inline: var(--dv-space-4);
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border-strong);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--dv-duration-fast) var(--dv-ease),
+    border-color var(--dv-duration-fast) var(--dv-ease),
+    color var(--dv-duration-fast) var(--dv-ease);
+}
+
+.dv-btn:hover:not(:disabled) {
+  color: var(--dv-text);
+  background: var(--dv-surface-sunken);
+  border-color: var(--dv-text-muted);
+}
+
+.dv-btn:disabled,
+.dv-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.dv-btn.is-primary {
+  color: var(--dv-accent-contrast);
+  background: var(--dv-accent);
+  border-color: var(--dv-accent);
+}
+
+.dv-btn.is-primary:hover:not(:disabled) {
+  color: var(--dv-accent-contrast);
+  background: var(--dv-accent-hover);
+  border-color: var(--dv-accent-hover);
+}
+
+.dv-btn.is-danger {
+  color: var(--dv-danger-contrast);
+  background: var(--dv-danger);
+  border-color: var(--dv-danger);
+}
+
+.dv-btn.is-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.dv-btn.is-ghost:hover:not(:disabled) {
+  background: var(--dv-surface-muted);
+  border-color: transparent;
+}
+
+.dv-btn.is-small {
+  min-height: 2rem;
+  padding-inline: var(--dv-space-3);
+  font-size: var(--dv-text-xs);
+}
+
+.dv-btn.is-large {
+  min-height: 3rem;
+  padding-inline: var(--dv-space-6);
+  font-size: var(--dv-text-md);
+}
+
+.dv-btn.is-block {
+  width: 100%;
+}
+
+/* Inline text action with a trailing icon; replaces bespoke `<b>` rows. */
+/* --dv-link, not --dv-accent: the inverse band swaps the link ink for the
+   decorative accent, and a call to action has to follow it. */
+.dv-action {
+  display: inline-flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  color: var(--dv-link);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  text-decoration: none;
+}
+
+.dv-action:hover {
+  color: var(--dv-accent-hover);
+  text-decoration: underline;
+}
+
+/* ================================================================ forms */
+
+/* `align-content: start` keeps a control the same height whether or not the
+   field carries a hint or error line under it. */
+.dv-field {
+  display: grid;
+  gap: var(--dv-space-2);
+  align-content: start;
+  min-width: 0;
+}
+
+.dv-label {
+  color: var(--dv-text);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-medium);
+}
+
+.dv-hint {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+  line-height: var(--dv-leading-snug);
+}
+
+.dv-error {
+  color: var(--dv-danger);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-medium);
+}
+
+.dv-input,
+.dv-select,
+.dv-textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--dv-space-2) var(--dv-space-3);
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border-strong);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  transition: border-color var(--dv-duration-fast) var(--dv-ease);
+}
+
+.dv-input::placeholder,
+.dv-textarea::placeholder {
+  color: var(--dv-text-muted);
+}
+
+.dv-input:hover:not(:disabled),
+.dv-select:hover:not(:disabled),
+.dv-textarea:hover:not(:disabled) {
+  border-color: var(--dv-text-muted);
+}
+
+.dv-input:disabled,
+.dv-select:disabled,
+.dv-textarea:disabled {
+  color: var(--dv-text-muted);
+  background: var(--dv-surface-sunken);
+  cursor: not-allowed;
+}
+
+.dv-input[aria-invalid="true"],
+.dv-select[aria-invalid="true"],
+.dv-textarea[aria-invalid="true"] {
+  border-color: var(--dv-danger);
+}
+
+.dv-textarea {
+  min-height: 7rem;
+  line-height: var(--dv-leading-normal);
+  resize: vertical;
+}
+
+.dv-select {
+  appearance: none;
+  padding-right: var(--dv-space-8);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent 50%,
+      currentcolor 50%,
+      currentcolor 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      135deg,
+      transparent 48%,
+      currentcolor 48%,
+      currentcolor 50%,
+      transparent 50%
+    );
+  background-position:
+    right var(--dv-space-4) center,
+    right var(--dv-space-3) center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* Search-and-filter bar above a result list. */
+/*
+ * The bar owns three horizontal bands per row — label, control, hint — and
+ * every cell is a subgrid across them. `align-items: start` on its own was
+ * not enough: it aligns the *cells*, so a label that wraps to two lines, or a
+ * cell that carries a hint, still pushed its own control out of line with its
+ * neighbours. Sharing the bands means one wrapped label moves every control
+ * in that row together, which is the only arrangement that reads as a form.
+ */
+.dv-filter-bar {
+  display: grid;
+  gap: var(--dv-space-4) var(--dv-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  padding: var(--dv-space-4);
+  margin-bottom: var(--dv-space-6);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-radius: var(--dv-radius-md);
+}
+
+.dv-filter-bar > * {
+  grid-row: span 3;
+}
+
+/*
+ * A cell that carries a label spans all three bands: its label, its control
+ * and its hint each land in the shared band.
+ *
+ * `[data-slot="root"]` is Nuxt UI's field wrapper. The administration host
+ * builds its filter bars from `UFormField`, which renders its own <label> and
+ * carries none of our classes; without this it fell through to the label-less
+ * rule below, which flows its children in a row — the label ended up beside
+ * the control and the action button landed on top of the last select.
+ */
+.dv-filter-bar > :where(.dv-field, [data-slot="root"]) {
+  display: grid;
+  gap: var(--dv-space-2);
+  grid-template-rows: subgrid;
+}
+
+/*
+ * A fieldset holds several controls. They all sit in the control band, side
+ * by side in their own tracks — pinning none left them a band too high,
+ * because Chrome does not treat a <legend> as a grid item and the first
+ * control took the label band instead.
+ */
+/*
+ * A fieldset is deliberately not a subgrid. Chrome does not treat <legend> as
+ * a grid item — it reserves space for it above the grid — so the fieldset's
+ * rows no longer line up with the bar's bands and pinning its controls to the
+ * control band put them anywhere but there. It gets a plain grid instead: the
+ * legend reads as the label because the cell starts on the label band, and
+ * the controls sit side by side underneath it.
+ */
+.dv-filter-bar > .dv-fieldset {
+  display: grid;
+  gap: var(--dv-space-2) var(--dv-space-3);
+  grid-auto-columns: minmax(0, max-content);
+  grid-auto-flow: column;
+  /* One control-height row, centred: a row of checkboxes and a row of toggle
+     buttons then share a centre line with the inputs beside them. */
+  grid-auto-rows: minmax(2.5rem, auto);
+  grid-template-columns: none;
+  align-items: center;
+}
+
+/*
+ * The legend is outside the fieldset's grid, so the gap below it is a margin
+ * rather than a grid gap, and Chrome reserves a slightly taller box for it
+ * than its text occupies. Half the bar's row gap is what puts the controls
+ * back on the control band; the audit in the workbench spec is what keeps it
+ * honest.
+ */
+.dv-filter-bar > .dv-fieldset > .dv-fieldset__legend {
+  margin-bottom: var(--dv-space-2);
+}
+
+/*
+ * A cell with no label at all — an action group, a standalone checkbox — has
+ * nothing to put in the first band, so its content is placed in the control
+ * band explicitly. Without this it sat where the labels are and read as a
+ * row of controls at two different heights.
+ */
+.dv-filter-bar
+> :not(:has(.dv-label, label)):not(.dv-fieldset):not([data-slot="root"]) {
+  display: grid;
+  gap: var(--dv-space-2);
+  /* minmax, not plain max-content: a checkbox with a long caption has to be
+     able to wrap inside its column instead of running under its neighbour. */
+  grid-auto-columns: minmax(0, max-content);
+  grid-auto-flow: column;
+  grid-template-rows: subgrid;
+  align-items: center;
+}
+
+.dv-filter-bar
+  > :not(:has(.dv-label, label)):not(.dv-fieldset):not([data-slot="root"])
+  > * {
+  grid-row: 2;
+}
+
+/* On a phone the bar is a single column, and a label-less cell squeezed
+   beside a control wraps its caption over three lines. Give it the row. */
+@media (width < 40rem) {
+  .dv-filter-bar
+    > :not(:has(.dv-label, label)):not(.dv-fieldset):not([data-slot="root"]) {
+    grid-column: 1 / -1;
+  }
+}
+
+.dv-filter-bar__search,
+.dv-filter-bar__wide {
+  grid-column: span 2;
+}
+
+/*
+ * A checkbox or radio and its text on one line.
+ *
+ * `.dv-field` is a vertical stack — label over control — which is right for a
+ * text input and wrong here: used for a checkbox row it put the box on its
+ * own line above the words.
+ */
+.dv-check {
+  display: flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  min-width: 0;
+  font-size: var(--dv-text-sm);
+  line-height: var(--dv-leading-snug);
+}
+
+.dv-check > input {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .dv-filter-bar__search {
+    grid-column: auto;
+  }
+}
+
+/* Outside a filter bar the action group is just a row of buttons. Inside one
+   it is a label-less cell and the rule above places it in the control band. */
+.dv-filter-bar__actions {
+  display: flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+}
+
+/*
+ * Buttons keep their intrinsic width — a clipped "Застосувати" is worse than
+ * a wider cell — and a pair of them claims a second column, because two
+ * buttons do not fit the 180px track the bar is built from.
+ */
+.dv-filter-bar > .dv-filter-bar__actions {
+  grid-auto-columns: max-content;
+}
+
+@media (width >= 40rem) {
+  .dv-filter-bar > .dv-filter-bar__actions:has(> :nth-child(2)) {
+    grid-column: span 2;
+  }
+}
+
+/* Date and number controls carry an intrinsic minimum width that would
+   otherwise push a filter bar past its container. */
+.dv-filter-bar :where(.dv-input, .dv-select, .dv-field, .dv-fieldset) {
+  min-width: 0;
+}
+
+/*
+ * A form is a vertical stack of fields.
+ *
+ * Every editor in the admin app had grown its own `display: grid; gap: 1rem`
+ * for this, in eleven different gap values. `is-split` is the two-column
+ * variant; it collapses on its own rather than making each page write the
+ * media query again.
+ */
+.dv-form {
+  display: grid;
+  gap: var(--dv-space-5);
+  align-content: start;
+  min-width: 0;
+}
+
+.dv-form.is-tight {
+  gap: var(--dv-space-4);
+}
+
+.dv-form.is-split {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--dv-space-5) var(--dv-space-4);
+}
+
+/* A field that needs the full width of a split form — a textarea, an editor,
+   a row of its own. */
+.dv-form__wide {
+  grid-column: 1 / -1;
+}
+
+/*
+ * A row of buttons.
+ *
+ * `flex-wrap` is not optional: these hold two to four Ukrainian verb phrases,
+ * and on a phone an unwrapped row pushed the page into horizontal scroll.
+ */
+.dv-actions {
+  display: flex;
+  gap: var(--dv-space-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dv-actions.is-end {
+  justify-content: flex-end;
+}
+
+.dv-actions.is-between {
+  justify-content: space-between;
+}
+
+/* Inside a form the action row spans the full width and starts a new band,
+   so a two-column form does not tuck "Зберегти" beside its last field. */
+.dv-form > .dv-actions {
+  grid-column: 1 / -1;
+  margin-top: var(--dv-space-1);
+}
+
+/*
+ * File input surface.
+ *
+ * The native control is kept — it is the only accessible file picker — and
+ * given a surface to sit on, with its button styled through the pseudo
+ * element rather than replaced by a label-and-hidden-input trick.
+ */
+.dv-dropzone {
+  display: grid;
+  gap: var(--dv-space-2);
+  padding: var(--dv-space-4);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) dashed var(--dv-border-strong);
+  border-radius: var(--dv-radius-md);
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-sm);
+}
+
+.dv-dropzone input[type="file"] {
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+}
+
+/* The list of already-attached files, below the picker or beside a record. */
+.dv-file-list {
+  display: grid;
+  gap: var(--dv-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dv-file {
+  display: flex;
+  gap: var(--dv-space-3);
+  align-items: center;
+  min-width: 0;
+  padding: var(--dv-space-3) var(--dv-space-4);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+}
+
+.dv-file__icon {
+  flex: 0 0 auto;
+  color: var(--dv-text-muted);
+}
+
+/* The name is the flexible column and the one that has to be allowed to
+   shrink — a long filename otherwise pushed the remove button off the row. */
+.dv-file__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dv-text-strong);
+  font-weight: var(--dv-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dv-file__size {
+  flex: 0 0 auto;
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The remove control is the only other flex item that can be squeezed, and it
+   was: a flex child floors at its content width, not its padding box, so the
+   icon button collapsed to a sliver beside a long filename. */
+.dv-file > :where(button, a) {
+  flex: 0 0 auto;
+}
+
+/* ================================================================ states */
+
+.dv-empty {
+  display: grid;
+  gap: var(--dv-space-3);
+  justify-items: center;
+  padding: var(--dv-space-12) var(--dv-space-6);
+  text-align: center;
+  background: var(--dv-surface);
+  border: var(--dv-border-width) dashed var(--dv-border-strong);
+  color: var(--dv-text-strong);
+  border-radius: var(--dv-radius-md);
+}
+
+.dv-empty__icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  color: var(--dv-text-muted);
+  background: var(--dv-surface-muted);
+  border-radius: var(--dv-radius-pill);
+  font-size: var(--dv-text-2xl);
+}
+
+.dv-empty__title {
+  font-size: var(--dv-title-card);
+}
+
+.dv-empty__text {
+  max-width: 46ch;
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-sm);
+}
+
+.dv-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dv-space-3);
+  align-items: flex-start;
+  padding: var(--dv-space-4);
+  background: var(--dv-info-soft);
+  border-left: 3px solid var(--dv-info);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+}
+
+.dv-notice.is-warning {
+  background: var(--dv-warning-soft);
+  border-left-color: var(--dv-warning);
+}
+
+.dv-notice.is-danger {
+  background: var(--dv-danger-soft);
+  border-left-color: var(--dv-danger);
+}
+
+.dv-notice.is-success {
+  background: var(--dv-success-soft);
+  border-left-color: var(--dv-success);
+}
+
+/*
+ * The notice is a row so an icon can sit beside its content, but a title and
+ * a body passed as sibling paragraphs have to stack rather than sit in two
+ * columns. Making text children claim a full row keeps both shapes correct
+ * without the caller having to remember a wrapper element.
+ */
+.dv-notice > :where(p, ul, ol, dl) {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.dv-notice > :where(p, ul, ol, dl) + :where(p, ul, ol, dl) {
+  margin-top: calc(-1 * var(--dv-space-2));
+}
+
+.dv-notice__title {
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+}
+
+/*
+ * A list or table waiting on its data: n placeholder rows.
+ *
+ * The shimmer is applied to the children rather than asked for on each one,
+ * because these are written as bare `<span />` repeats and every page that
+ * hand-rolled this used a different row height. `--dv-skeleton-row` tunes it
+ * for a table row versus a card.
+ */
+.dv-skeleton-stack {
+  display: grid;
+  gap: var(--dv-space-3);
+}
+
+.dv-skeleton-stack > * {
+  height: var(--dv-skeleton-row, 3rem);
+}
+
+.dv-skeleton,
+.dv-skeleton-stack > * {
+  background: linear-gradient(
+    90deg,
+    var(--dv-skeleton) 25%,
+    var(--dv-skeleton-sheen) 50%,
+    var(--dv-skeleton) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: var(--dv-radius-sm);
+  animation: dv-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes dv-skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================================= data list */
+
+.dv-list {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  list-style: none;
+  background: var(--dv-surface);
+  color: var(--dv-text-strong);
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-radius: var(--dv-radius-md);
+}
+
+.dv-list > * + * {
+  border-top: var(--dv-border-width) solid var(--dv-border-subtle);
+}
+
+.dv-list__row {
+  display: flex;
+  gap: var(--dv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--dv-space-4) var(--dv-space-5);
+  color: inherit;
+  text-decoration: none;
+}
+
+.dv-list__row:hover {
+  color: inherit;
+  background: var(--dv-surface-sunken);
+}
+
+.dv-definition {
+  display: grid;
+  gap: var(--dv-space-3) var(--dv-space-6);
+  /* The label column may shrink. Pinned at 140px it left a 258px rail with
+     94px for the value, which wrapped "Відділ тестових послуг" one word per
+     line. */
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  margin: 0;
+  font-size: var(--dv-text-sm);
+}
+
+/* A rail is the narrow sidebar column, so a pair stacks there rather than
+   squeezing the value into what the label leaves. */
+.dv-rail .dv-definition,
+.dv-layout-rail > :first-child .dv-definition {
+  gap: var(--dv-space-1) 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dv-definition dt {
+  color: var(--dv-text-muted);
+}
+
+/* No surface of its own, so the value follows whichever band it sits in. A
+   fixed dark ink rendered invisibly on an inverse panel. */
+.dv-definition dd {
+  margin: 0;
+  color: inherit;
+  font-weight: var(--dv-weight-medium);
+}
+
+@media (max-width: 560px) {
+  .dv-definition {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dv-space-1);
+  }
+
+  .dv-definition dd {
+    margin-bottom: var(--dv-space-3);
+  }
+}
+
+/* Key figure block, used by informers and profile statistics. */
+.dv-metric {
+  display: grid;
+  gap: var(--dv-space-1);
+  padding: var(--dv-space-4);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-left: 3px solid var(--dv-accent);
+  color: var(--dv-text-strong);
+  border-radius: var(--dv-radius-sm);
+}
+
+.dv-metric__value {
+  font-size: var(--dv-text-2xl);
+  font-weight: var(--dv-weight-bold);
+  letter-spacing: var(--dv-tracking-tight);
+  line-height: var(--dv-leading-tight);
+}
+
+.dv-metric__label {
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-medium);
+}
+
+.dv-metric__note {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+}
+
+/* =========================================================== pagination */
+
+.dv-pagination {
+  display: flex;
+  gap: var(--dv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--dv-space-8);
+}
+
+.dv-pagination__status {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-sm);
+}
+
+/* ============================================================= progress */
+
+/*
+ * A measured bar — signatures against a threshold, a budget against a target.
+ * The figures row is optional; the track carries the ARIA role.
+ */
+.dv-progress {
+  display: grid;
+  gap: var(--dv-space-2);
+}
+
+.dv-progress__figures {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--dv-space-2);
+  align-items: baseline;
+}
+
+.dv-progress__value {
+  font-size: var(--dv-text-2xl);
+  font-weight: var(--dv-weight-bold);
+  letter-spacing: var(--dv-tracking-tight);
+}
+
+.dv-progress.is-compact .dv-progress__value {
+  font-size: var(--dv-text-lg);
+}
+
+.dv-progress__label {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+}
+
+.dv-progress__percent {
+  color: var(--dv-measure-ink, var(--dv-accent));
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-bold);
+}
+
+.dv-progress__track {
+  height: 0.45rem;
+  overflow: hidden;
+  background: var(--dv-surface-muted);
+  border-radius: var(--dv-radius-pill);
+}
+
+.dv-progress__bar {
+  display: block;
+  height: 100%;
+  background: var(--dv-progress-color, var(--dv-accent));
+  border-radius: inherit;
+  transition: width var(--dv-duration-base) var(--dv-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-progress__bar {
+    transition: none;
+  }
+}
+
+/* ============================================================ accordion */
+
+/*
+ * A disclosure row. Built on <details>/<summary> so it works without
+ * JavaScript and announces its own expanded state.
+ */
+.dv-accordion {
+  scroll-margin-top: var(--dv-space-6);
+  border-bottom: var(--dv-border-width) solid var(--dv-border);
+}
+
+.dv-accordion > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2rem;
+  gap: var(--dv-space-4);
+  align-items: center;
+  padding: var(--dv-space-5) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dv-accordion.has-marker > summary {
+  grid-template-columns: 0.5rem minmax(0, 1fr) 2rem;
+}
+
+/* Safari draws its own triangle unless the default marker is removed twice. */
+.dv-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dv-accordion__marker {
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--dv-accordion-marker, var(--dv-accent));
+  border-radius: var(--dv-radius-pill);
+}
+
+.dv-accordion__copy {
+  display: grid;
+  gap: var(--dv-space-1);
+  min-width: 0;
+}
+
+.dv-accordion__title {
+  color: var(--dv-text);
+  font-size: var(--dv-title-card);
+  font-weight: var(--dv-weight-bold);
+  line-height: var(--dv-leading-snug);
+}
+
+.dv-accordion__summary {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-sm);
+  line-height: var(--dv-leading-snug);
+}
+
+/*
+ * The badge rotates its glyph rather than itself: rotating a 30px circle grows
+ * its scrollable box to 30 × √2 and pushes every ancestor wider than the page.
+ */
+.dv-accordion__icon {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  place-items: center;
+  color: var(--dv-measure-ink, var(--dv-accent));
+  border: var(--dv-border-width) solid currentColor;
+  border-radius: var(--dv-radius-pill);
+  font-size: var(--dv-text-lg);
+  transition:
+    color var(--dv-duration-base) var(--dv-ease),
+    background var(--dv-duration-base) var(--dv-ease);
+}
+
+.dv-accordion__icon svg {
+  transition: rotate var(--dv-duration-base) var(--dv-ease);
+}
+
+.dv-accordion[open] > summary .dv-accordion__icon {
+  color: var(--dv-accent-contrast);
+  background: var(--dv-measure-ink, var(--dv-accent));
+}
+
+.dv-accordion[open] > summary .dv-accordion__icon svg {
+  rotate: 45deg;
+}
+
+.dv-accordion__content {
+  padding: 0 0 var(--dv-space-8);
+}
+
+.dv-accordion.has-marker > .dv-accordion__content {
+  padding-left: var(--dv-space-6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-accordion__icon,
+  .dv-accordion__icon svg {
+    transition: none;
+  }
+}
+
+@media (width < 35rem) {
+  .dv-accordion > summary {
+    gap: var(--dv-space-3);
+  }
+
+  .dv-accordion.has-marker > .dv-accordion__content {
+    padding-left: var(--dv-space-5);
+  }
+}
+
+/* ========================================================== breadcrumbs */
+
+.dv-breadcrumbs {
+  display: flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--dv-space-4);
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+}
+
+.dv-breadcrumbs a {
+  color: var(--dv-text-subtle);
+  text-decoration: none;
+}
+
+.dv-breadcrumbs a:hover {
+  color: var(--dv-accent);
+  text-decoration: underline;
+}
+
+/* ========================================================= long-form copy */
+
+.dv-prose {
+  max-width: 72ch;
+  color: var(--dv-text);
+  font-size: var(--dv-text-md);
+  line-height: var(--dv-leading-relaxed);
+}
+
+.dv-prose > * + * {
+  margin-top: var(--dv-space-4);
+}
+
+.dv-prose h2 {
+  margin-top: var(--dv-space-8);
+  font-size: var(--dv-text-xl);
+}
+
+.dv-prose h3 {
+  margin-top: var(--dv-space-6);
+  font-size: var(--dv-text-lg);
+}
+
+.dv-prose ul,
+.dv-prose ol {
+  padding-left: var(--dv-space-6);
+}
+
+.dv-prose li + li {
+  margin-top: var(--dv-space-2);
+}
+
+.dv-prose img {
+  height: auto;
+  border-radius: var(--dv-radius-sm);
+}
+
+.dv-prose blockquote {
+  padding-left: var(--dv-space-4);
+  margin-left: 0;
+  color: var(--dv-text-subtle);
+  border-left: 3px solid var(--dv-border-strong);
+}
+
+.dv-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--dv-text-sm);
+}
+
+.dv-prose :where(th, td) {
+  padding: var(--dv-space-2) var(--dv-space-3);
+  text-align: left;
+  border: var(--dv-border-width) solid var(--dv-border);
+}
+
+.dv-prose th {
+  background: var(--dv-surface-sunken);
+  font-weight: var(--dv-weight-semibold);
+}
+
+/* =============================================================== tables */
+
+/*
+ * Horizontal scroll container for a wide table. Mark it up with
+ * `tabindex="0"`, `role="region"` and a label: a scrollable region that
+ * cannot be reached by keyboard fails WCAG, and axe enforces it.
+ */
+.dv-table-scroll {
+  overflow-x: auto;
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-radius: var(--dv-radius-md);
+}
+
+.dv-table {
+  width: 100%;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--dv-surface);
+  border-radius: var(--dv-radius-md);
+  color: var(--dv-text-strong);
+  font-size: var(--dv-text-sm);
+}
+
+/* A table cannot clip its own corners, so the header cells carry them. */
+.dv-table thead tr:first-child th:first-child {
+  border-start-start-radius: var(--dv-radius-md);
+}
+
+.dv-table thead tr:first-child th:last-child {
+  border-start-end-radius: var(--dv-radius-md);
+}
+
+.dv-table th {
+  padding: var(--dv-space-3) var(--dv-space-4);
+  color: var(--dv-text-subtle);
+  background: var(--dv-surface-sunken);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-wide);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dv-table td {
+  padding: var(--dv-space-3) var(--dv-space-4);
+  border-top: var(--dv-border-width) solid var(--dv-border-subtle);
+  vertical-align: top;
+}
+
+.dv-table tbody tr:hover {
+  background: var(--dv-surface-sunken);
+}
+
+/* ================================================================= hero */
+
+/*
+ * Page banner for a composed public page. A banner, not a viewport takeover:
+ * the municipality identity has to be readable immediately and the first
+ * service tiles have to be reachable without a deliberate scroll.
+ *
+ * Content is bottom-aligned so that the cover photograph keeps its subject
+ * and the text sits in the darkest part of the scrim.
+ */
+.dv-hero {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: clamp(20rem, 40vw, 28rem);
+  padding-block: var(--dv-space-12) var(--dv-space-8);
+  overflow: hidden;
+  color: var(--dv-hero-foreground);
+  background: var(--dv-hero-background);
+  isolation: isolate;
+}
+
+/* Without a cover there is no photograph to sit in front of, so the banner
+   collapses to a compact identity block instead of an empty dark expanse. */
+.dv-hero:not(.has-cover) {
+  min-height: 0;
+  padding-block: var(--dv-space-10);
+}
+
+.dv-hero__media {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.dv-hero__scrim {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--dv-hero-scrim);
+}
+
+.dv-hero__inner {
+  display: grid;
+  gap: var(--dv-space-6);
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  margin-inline: auto;
+}
+
+.dv-hero__row {
+  display: flex;
+  gap: var(--dv-space-6) var(--dv-space-8);
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.dv-hero.is-center .dv-hero__row {
+  justify-content: center;
+  text-align: center;
+}
+
+.dv-hero__identity {
+  display: flex;
+  gap: var(--dv-space-5);
+  align-items: center;
+  min-width: 0;
+  max-width: 46rem;
+}
+
+.dv-hero.is-center .dv-hero__identity {
+  justify-content: center;
+}
+
+.dv-hero__emblem {
+  width: 84px;
+  max-height: 108px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgb(16 21 27 / 45%));
+}
+
+.dv-hero__emblem.is-small {
+  width: 60px;
+}
+
+.dv-hero__emblem.is-medium {
+  width: 72px;
+}
+
+.dv-hero__emblem.is-large {
+  width: 104px;
+}
+
+.dv-hero__text {
+  display: grid;
+  gap: var(--dv-space-2);
+  min-width: 0;
+}
+
+.dv-hero__eyebrow {
+  color: inherit;
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-caps);
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.dv-hero__title {
+  color: inherit;
+  font-size: var(--dv-title-hero);
+  text-shadow: 0 1px 12px rgb(16 21 27 / 35%);
+  text-wrap: balance;
+}
+
+.dv-hero__title.is-small {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.dv-hero__title.is-medium {
+  font-size: clamp(1.75rem, 3.5vw, 2.375rem);
+}
+
+/*
+ * Translucent panel over the cover — community-head contact, slider status,
+ * anything that must stay legible on an arbitrary municipality photograph.
+ */
+.dv-hero__panel {
+  display: flex;
+  gap: var(--dv-space-3);
+  align-items: center;
+  padding: var(--dv-space-3);
+  color: inherit;
+  background: rgb(16 21 27 / 62%);
+  border: var(--dv-border-width) solid rgb(255 255 255 / 22%);
+  border-radius: var(--dv-radius-md);
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: background var(--dv-duration-fast) var(--dv-ease);
+}
+
+a.dv-hero__panel:hover {
+  color: inherit;
+  background: rgb(16 21 27 / 80%);
+}
+
+.dv-hero__controls {
+  display: flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  justify-self: end;
+}
+
+.dv-hero__controls button {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  place-items: center;
+  color: inherit;
+  background: rgb(16 21 27 / 62%);
+  border: var(--dv-border-width) solid rgb(255 255 255 / 30%);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-md);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.dv-hero__controls button:hover:not(:disabled) {
+  background: rgb(16 21 27 / 82%);
+}
+
+.dv-hero__controls span {
+  min-width: 3rem;
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Key-figure strip across the foot of the banner. This is the legacy
+ * population/area/notice bar: separated by hairlines rather than boxed, so it
+ * reads as one instrument panel belonging to the cover.
+ */
+.dv-hero__strip {
+  display: grid;
+  gap: var(--dv-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  padding-top: var(--dv-space-6);
+  border-top: var(--dv-border-width) solid rgb(255 255 255 / 22%);
+}
+
+.dv-hero__figure {
+  display: grid;
+  gap: var(--dv-space-1);
+  padding-inline: var(--dv-space-5) var(--dv-space-3);
+  border-left: var(--dv-border-width) solid rgb(255 255 255 / 22%);
+}
+
+.dv-hero__figure:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.dv-hero__figure-value {
+  color: inherit;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: var(--dv-weight-bold);
+  letter-spacing: var(--dv-tracking-tight);
+  line-height: var(--dv-leading-tight);
+}
+
+.dv-hero__figure-label {
+  color: inherit;
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-medium);
+  opacity: 0.9;
+}
+
+.dv-hero__figure-note {
+  color: inherit;
+  font-size: var(--dv-text-xs);
+  opacity: 0.75;
+}
+
+@media (max-width: 720px) {
+  .dv-hero,
+  .dv-hero.has-cover {
+    min-height: 0;
+  }
+
+  .dv-hero__panel {
+    flex: 1 1 100%;
+  }
+
+  .dv-hero__figure {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .dv-hero__identity {
+    display: grid;
+    justify-items: start;
+  }
+
+  .dv-hero.is-center .dv-hero__identity {
+    justify-items: center;
+  }
+}
+
+/* ================================================================ tiles */
+
+/*
+ * Service tiles — the primary task entry points of a civic portal and the
+ * most recognisable element of the DOSVIT public page. Saturated accent fill
+ * with a white glyph and a short uppercase label, scannable in one glance.
+ *
+ * A tile carries its own colour through --dv-tile-color so a municipality can
+ * tint individual entry points; it defaults to the theme accent, which keeps
+ * an untinted grid disciplined rather than confetti.
+ */
+.dv-tiles {
+  display: grid;
+  gap: var(--dv-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 164px), 1fr));
+}
+
+.dv-tiles.is-compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr));
+}
+
+.dv-tile {
+  display: grid;
+  gap: var(--dv-space-4);
+  align-content: space-between;
+  min-height: 8.5rem;
+  padding: var(--dv-space-4);
+  /* Not --dv-accent-contrast: the fill comes from the municipality's own
+     palette and is dark in either scheme, so the label stays light. */
+  color: var(--dv-neutral-0);
+  background: var(--dv-tile-color, var(--dv-accent-base));
+  border: var(--dv-border-width) solid transparent;
+  border-radius: var(--dv-radius-sm);
+  text-decoration: none;
+  transition:
+    background var(--dv-duration-base) var(--dv-ease),
+    box-shadow var(--dv-duration-base) var(--dv-ease),
+    transform var(--dv-duration-base) var(--dv-ease);
+}
+
+.dv-tile:hover {
+  color: var(--dv-accent-contrast);
+  background: color-mix(
+    in srgb,
+    var(--dv-tile-color, var(--dv-accent)) 84%,
+    #000000
+  );
+  box-shadow: var(--dv-shadow-md);
+  transform: translateY(-2px);
+}
+
+.dv-tile__icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.dv-tile__label {
+  color: inherit;
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-bold);
+  letter-spacing: var(--dv-tracking-wide);
+  line-height: var(--dv-leading-snug);
+  text-transform: uppercase;
+}
+
+.dv-tiles.is-large .dv-tile {
+  min-height: 10rem;
+}
+
+.dv-tiles.is-small .dv-tile {
+  min-height: 7rem;
+  gap: var(--dv-space-3);
+}
+
+.dv-tile.is-wide {
+  grid-column: span 2;
+}
+
+/* Quiet variant for secondary tile rows, so the accent grid keeps its
+   primacy where a page needs two levels of entry point. */
+.dv-tile.is-quiet {
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border-color: var(--dv-border);
+  border-left: 3px solid var(--dv-tile-color, var(--dv-accent));
+  box-shadow: var(--dv-shadow-xs);
+}
+
+.dv-tile.is-quiet:hover {
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border-color: var(--dv-border-strong);
+  border-left-color: var(--dv-tile-color, var(--dv-accent));
+}
+
+.dv-tile.is-quiet .dv-tile__icon {
+  color: var(--dv-tile-color, var(--dv-accent));
+}
+
+@media (max-width: 720px) {
+  .dv-tile.is-wide {
+    grid-column: auto;
+  }
+}
+
+/* ============================================================= masthead */
+
+/*
+ * The banner that opens a public section: eyebrow, title, lead and a call to
+ * action on the left, a figure or a stat block on the right.
+ *
+ * Distinct from `.dv-hero`, which is the full-bleed landing banner over a
+ * photograph. Nineteen features had grown one of these, each with its own
+ * fractional columns, its own gap and its own reset of the margins on the
+ * heading elements. Art direction — a dot texture, a rounded panel, a signal
+ * image — is genuinely per-feature and stays with the feature; the bones,
+ * the type scale and the mobile collapse come from here.
+ */
+.dv-masthead {
+  display: grid;
+  gap: var(--dv-space-8) clamp(2rem, 7vw, 7rem);
+  align-items: end;
+  grid-template-columns: minmax(0, 1.3fr) minmax(min(100%, 17rem), 0.7fr);
+  padding-block: var(--dv-section-gap);
+}
+
+.dv-masthead > * {
+  min-width: 0;
+}
+
+/* A masthead with nothing in the second column is one column wide, rather
+   than a title squeezed into 60% of the page beside empty space. */
+.dv-masthead:not(:has(> :nth-child(2))) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dv-masthead__copy {
+  display: grid;
+  gap: var(--dv-space-4);
+  align-content: end;
+  justify-items: start;
+  min-width: 0;
+}
+
+.dv-masthead__copy > * {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.dv-masthead__eyebrow {
+  color: var(--dv-measure-ink, var(--dv-accent));
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-caps);
+  text-transform: uppercase;
+}
+
+.dv-masthead__title {
+  font-size: var(--dv-title-hero);
+  letter-spacing: var(--dv-tracking-tight);
+  line-height: var(--dv-leading-tight);
+}
+
+.dv-masthead__lead {
+  max-width: 52ch;
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-lg);
+  line-height: var(--dv-leading-normal);
+}
+
+.dv-masthead__aside {
+  display: grid;
+  gap: var(--dv-space-4);
+  align-content: end;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .dv-masthead {
+    gap: var(--dv-space-6);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ====================================================== editorial feature */
+
+/*
+ * Lead story. An inverse surface, so every descendant that would otherwise
+ * inherit body ink is restated here — a dark panel with default-coloured
+ * headings is the single most common contrast failure in this codebase.
+ */
+.dv-feature {
+  display: grid;
+  gap: var(--dv-space-6);
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  padding: var(--dv-space-6);
+  overflow: hidden;
+  color: var(--dv-text-inverse);
+  background: var(--dv-surface-inverse);
+  border-radius: var(--dv-radius-md);
+  text-decoration: none;
+}
+
+.dv-feature :where(h1, h2, h3, strong, .dv-feature__title) {
+  color: var(--dv-text-inverse);
+}
+
+a.dv-feature:hover {
+  color: var(--dv-text-inverse);
+}
+
+a.dv-feature:hover .dv-feature__title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dv-feature__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--dv-neutral-700);
+  border-radius: var(--dv-radius-sm);
+}
+
+.dv-feature__body {
+  display: grid;
+  gap: var(--dv-space-3);
+  align-content: center;
+  min-width: 0;
+}
+
+.dv-feature__title {
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  line-height: var(--dv-leading-tight);
+}
+
+.dv-feature__text {
+  color: var(--dv-text-inverse-muted);
+  font-size: var(--dv-text-md);
+  line-height: var(--dv-leading-normal);
+}
+
+.dv-feature__meta {
+  display: flex;
+  gap: var(--dv-space-2) var(--dv-space-4);
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--dv-text-inverse-muted);
+  font-size: var(--dv-text-xs);
+}
+
+.dv-feature .dv-action {
+  color: var(--dv-text-inverse);
+}
+
+.dv-feature .dv-action:hover {
+  color: var(--dv-text-inverse);
+}
+
+@media (max-width: 780px) {
+  .dv-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================ logo wall */
+
+/* Partner and useful-link marks. Fixed cells so wildly different logo
+   proportions still line up on a shared baseline. */
+.dv-logo-wall {
+  display: grid;
+  gap: var(--dv-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
+}
+
+.dv-logo-wall__item {
+  display: grid;
+  min-height: 5.5rem;
+  padding: var(--dv-space-4);
+  place-items: center;
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-radius: var(--dv-radius-sm);
+  text-align: center;
+  transition: border-color var(--dv-duration-fast) var(--dv-ease);
+}
+
+.dv-logo-wall__item:hover {
+  border-color: var(--dv-border-strong);
+  box-shadow: var(--dv-shadow-sm);
+}
+
+.dv-logo-wall__item img {
+  width: 100%;
+  max-width: 144px;
+  max-height: 52px;
+  object-fit: contain;
+}
+
+/*
+ * Fallback wordmark for a partner whose logo object is missing or fails to
+ * load. An empty bordered box reads as a broken page; a set label does not.
+ */
+.dv-logo-wall__fallback {
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-wide);
+  line-height: var(--dv-leading-snug);
+  text-transform: uppercase;
+}
+
+/* ============================================================ link grid */
+
+/* Row of outbound or cross-section links; the accent rule marks them as
+   navigation rather than content. */
+.dv-link-grid {
+  display: grid;
+  gap: var(--dv-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr));
+}
+
+.dv-link-grid__item {
+  display: flex;
+  gap: var(--dv-space-4);
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--dv-space-4);
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border);
+  border-left: 3px solid var(--dv-accent);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-medium);
+  text-decoration: none;
+  transition: background var(--dv-duration-fast) var(--dv-ease);
+}
+
+.dv-link-grid__item:hover {
+  color: var(--dv-accent);
+  background: var(--dv-surface-sunken);
+}
+
+.dv-link-grid__item > span:last-child {
+  display: grid;
+  flex: 0 0 1.125rem;
+  place-items: center;
+  color: var(--dv-accent);
+  font-size: var(--dv-text-md);
+}
+
+/* =========================================================== segmented */
+
+/*
+ * Mutually exclusive view switch (week / month / year, list / map). One
+ * pressed option at a time; the pressed state is carried by `aria-pressed`
+ * so the control is legible to assistive technology, not only by colour.
+ */
+.dv-segmented {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--dv-surface-muted);
+  border-radius: var(--dv-radius-sm);
+}
+
+.dv-segmented button {
+  min-height: 2rem;
+  padding-inline: var(--dv-space-4);
+  color: var(--dv-text-subtle);
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--dv-radius-sm) - 2px);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  cursor: pointer;
+  transition:
+    background var(--dv-duration-fast) var(--dv-ease),
+    color var(--dv-duration-fast) var(--dv-ease);
+}
+
+.dv-segmented button:hover {
+  color: var(--dv-text);
+}
+
+.dv-segmented button[aria-pressed="true"] {
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  box-shadow: var(--dv-shadow-xs);
+}
+
+/* Toolbar row above a result set: view switch, period stepper, reset. */
+.dv-toolbar {
+  display: flex;
+  gap: var(--dv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: var(--dv-space-5);
+}
+
+.dv-stepper {
+  display: flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+}
+
+.dv-stepper__label {
+  min-width: 12rem;
+  font-size: var(--dv-text-md);
+  font-weight: var(--dv-weight-semibold);
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.dv-stepper button {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  place-items: center;
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border: var(--dv-border-width) solid var(--dv-border-strong);
+  border-radius: var(--dv-radius-sm);
+  cursor: pointer;
+}
+
+.dv-stepper button:hover {
+  background: var(--dv-surface-sunken);
+}
+
+/* ============================================================ fieldset */
+
+/*
+ * Grouped controls inside a filter bar — a from/to date pair, a numeric
+ * range. The legend is placed above the box rather than notched into its
+ * border: a notched legend collides with the border at small widths and
+ * cannot be aligned with the plain `.dv-label`s beside it.
+ */
+.dv-fieldset {
+  display: grid;
+  gap: var(--dv-space-2) var(--dv-space-3);
+  align-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.dv-fieldset__legend {
+  grid-column: 1 / -1;
+  padding: 0;
+  color: var(--dv-text);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-medium);
+}
+
+/*
+ * A multiple-selection list box sizes itself from its `size` attribute, which
+ * makes it taller than every control beside it. Pinning the height keeps a
+ * filter row on one baseline, and the list scrolls instead.
+ */
+.dv-select.is-multiple {
+  height: 5.5rem;
+  min-height: 0;
+  padding: var(--dv-space-1);
+  overflow-y: auto;
+  background-image: none;
+  padding-right: var(--dv-space-1);
+}
+
+.dv-select.is-multiple option {
+  padding: 0.1875rem var(--dv-space-2);
+  border-radius: var(--dv-radius-xs);
+}
+
+.dv-select.is-multiple option:checked {
+  color: var(--dv-accent-contrast);
+  background: var(--dv-accent);
+}

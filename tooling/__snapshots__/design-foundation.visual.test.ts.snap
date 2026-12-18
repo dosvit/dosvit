@@ -1,0 +1,1273 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DOSVIT design-foundation visual baselines > keeps representative admin desktop and mobile Sirius chrome deterministic 1`] = `
+{
+  "assets": {
+    "branding": [
+      "import dosvitLogoUrl from '@dosvit/design-assets/logo.svg?url'",
+      "logoUrl: municipality.value?.branding?.logoUrl ?? null,",
+      ":src="municipality.branding?.logoUrl ?? undefined"",
+      "<img class="admin-brand__logo" :src="dosvitLogoUrl" alt="DOSVIT" />",
+    ],
+    "typography": [
+      "@import "@dosvit/design-system/index.css";",
+      "@import "@dosvit/design-assets/fonts.css";",
+      "url("./fonts/Montserrat-Light.woff") format("woff");",
+      "url("./fonts/Montserrat-Regular.woff") format("woff");",
+      "url("./fonts/Montserrat-Medium.woff") format("woff");",
+      "url("./fonts/Montserrat-Bold.woff") format("woff");",
+      "url("./fonts/Montserrat-ExtraBold.woff") format("woff");",
+      "url("./fonts/Montserrat-Black.woff") format("woff");",
+    ],
+  },
+  "chrome": {
+    "focus": ":focus-visible:not([data-slot]) {
+    outline: var(--dv-focus-width) solid var(--dv-focus);
+    outline-offset: var(--dv-focus-offset);
+    box-shadow: 0 0 0 calc(var(--dv-focus-width) + var(--dv-focus-offset))
+      var(--dv-focus-contrast);
+  }",
+    "mobile": "@media (max-width: 700px) {
+  .admin-shell {
+    display: block;
+  }
+
+  .admin-sidebar {
+    position: static;
+    display: grid;
+    width: 100%;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .admin-brand {
+    justify-content: flex-start;
+    min-height: 3.5rem;
+    padding-inline: var(--dv-space-4);
+    border: 0;
+  }
+
+  .admin-menu-toggle {
+    display: inline-flex;
+    margin-right: var(--dv-space-4);
+  }
+
+  .admin-nav {
+    display: none;
+    max-height: min(62vh, 30rem);
+    grid-column: 1 / -1;
+    padding: var(--dv-space-2) var(--dv-space-4) var(--dv-space-4);
+    border-top: 1px solid var(--admin-rail-border);
+  }
+
+  .admin-nav[data-open="true"] {
+    display: block;
+  }
+
+  .admin-sidebar__municipality {
+    display: none;
+  }
+
+  .admin-nav a {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .admin-topbar {
+    min-height: 3.25rem;
+    padding-inline: var(--dv-space-4);
+  }
+
+  .admin-topbar__municipality strong {
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-topbar__context > span:last-child,
+  .admin-topbar__municipality {
+    display: none;
+  }
+
+  .admin-content {
+    padding: var(--dv-space-5) var(--dv-space-4) var(--dv-space-10);
+  }
+
+  .dashboard__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-module__body {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: var(--dv-space-4);
+  }
+
+  .dashboard-module__route {
+    display: none;
+  }
+}",
+    "navigation": ".admin-nav {
+  min-height: 0;
+  flex: 1;
+  padding: var(--dv-space-4) var(--dv-space-3);
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+}",
+    "sidebar": ".admin-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  color: var(--admin-rail-foreground);
+  background: var(--admin-rail-background);
+}",
+    "topbar": ".admin-topbar {
+  display: flex;
+  min-width: 0;
+  min-height: 3.5rem;
+  gap: var(--dv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--dv-space-8);
+  background: var(--dv-surface);
+  border-bottom: 1px solid var(--dv-border);
+}",
+  },
+  "scenarios": [
+    {
+      "route": "/",
+      "theme": "sirius",
+      "viewport": "1440x900",
+    },
+    {
+      "route": "/documents",
+      "theme": "sirius",
+      "viewport": "390x844",
+    },
+  ],
+  "semantics": [
+    "<a class="skip-link" href="#admin-main-content">",
+    "class="admin-menu-toggle"",
+    "aria-controls="admin-primary-navigation"",
+    ":aria-expanded="adminMenuOpen"",
+    "id="admin-primary-navigation"",
+    "<main id="admin-main-content" class="admin-content" tabindex="-1">",
+  ],
+  "tokens": {
+    "base": ":root {
+  --ui-radius: var(--dv-radius-sm);
+  --ui-primary: var(--dv-accent);
+  --ui-secondary: var(--dv-warning);
+  --ui-success: var(--dv-success);
+  --ui-info: var(--dv-info);
+  --ui-warning: var(--dv-warning);
+  --ui-error: var(--dv-danger);
+  --ui-bg: var(--dv-canvas);
+  --ui-bg-elevated: var(--dv-surface);
+  --ui-bg-muted: var(--dv-surface-sunken);
+  --ui-border: var(--dv-border);
+  --ui-border-accented: var(--dv-border-strong);
+  --ui-text: var(--dv-text);
+  --ui-text-highlighted: var(--dv-text-strong);
+  --ui-text-toned: var(--dv-text-subtle);
+  --ui-text-muted: var(--dv-text-muted);
+  --ui-text-dimmed: var(--dv-text-muted);
+
+  /* Administration rail. Kept dark for module orientation, but built from the
+     shared neutral ramp instead of one-off greys. */
+  --admin-rail-background: var(--dv-neutral-900);
+  --admin-rail-border: var(--dv-neutral-800);
+  --admin-rail-foreground: var(--dv-neutral-100);
+  --admin-rail-muted: var(--dv-neutral-400);
+  --admin-rail-hover: var(--dv-neutral-800);
+  --admin-rail-width: 264px;
+}",
+    "shared": ":root {
+  /*
+   * Colour scheme. \`light dark\` means the operating-system preference decides;
+   * \`data-dosvit-color-scheme\` overrides it for people who want to choose.
+   * Every scheme-dependent token below is a \`light-dark()\` pair, so this one
+   * declaration is what switches the whole product.
+   */
+  color-scheme: light dark;
+
+  /* ---------------------------------------------------------------- ramps */
+  --dv-neutral-0: #ffffff;
+  --dv-neutral-25: #fafbfc;
+  --dv-neutral-50: #f4f6f8;
+  --dv-neutral-100: #e9edf1;
+  --dv-neutral-200: #d8dee5;
+  --dv-neutral-300: #bcc5cf;
+  --dv-neutral-400: #93a0ad;
+  /* Carries --dv-text-muted. Dark enough to clear 4.5:1 on the surface, the
+     sunken band and the muted chip fill, which is every place it lands. */
+  --dv-neutral-500: #626c79;
+  --dv-neutral-600: #515c69;
+  --dv-neutral-700: #3c4653;
+  --dv-neutral-800: #2a323c;
+  --dv-neutral-900: #1a2028;
+  --dv-neutral-950: #10151b;
+
+  /* Brand ramp. \`-600\` and darker are the only values safe under white text. */
+  --dv-green-50: #eaf7ef;
+  --dv-green-100: #cdecd8;
+  --dv-green-300: #6fd693;
+  --dv-green-500: #20bf55;
+  --dv-green-600: #147a38;
+  --dv-green-700: #0f602c;
+
+  --dv-red-50: #fdeced;
+  --dv-red-100: #f9d3d5;
+  /* Ink for a dark panel: #de2329 clears 3.9:1 on --dv-neutral-900, short of
+     the 4.5:1 body-text threshold. */
+  --dv-red-300: #ff9ea2;
+  --dv-red-500: #de2329;
+  --dv-red-600: #b4232c;
+  --dv-red-700: #8d1a21;
+
+  --dv-amber-50: #fff5e8;
+  --dv-amber-100: #ffe6c7;
+  /* Status ink for a dark canvas; the 500 and 600 are too dark there. */
+  --dv-amber-300: #ffc46b;
+  --dv-amber-500: #fb861e;
+  --dv-amber-600: #9a4b00;
+
+  --dv-blue-50: #ecf4f9;
+  --dv-blue-100: #cfe3ef;
+  /* Link ink for a dark canvas; the 500 is too dark to clear 4.5:1 there. */
+  --dv-blue-300: #7fc2e6;
+  --dv-blue-500: #2589bd;
+  --dv-blue-600: #1d6c95;
+
+  /* ------------------------------------------------------------- spacing */
+  --dv-space-1: 0.25rem;
+  --dv-space-2: 0.5rem;
+  --dv-space-3: 0.75rem;
+  --dv-space-4: 1rem;
+  --dv-space-5: 1.25rem;
+  --dv-space-6: 1.5rem;
+  --dv-space-8: 2rem;
+  --dv-space-10: 2.5rem;
+  --dv-space-12: 3rem;
+  --dv-space-16: 4rem;
+  --dv-space-20: 5rem;
+
+  /* Vertical rhythm between page-level sections. */
+  --dv-section-gap: clamp(2.5rem, 5vw, 4rem);
+  --dv-page-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  --dv-page-bottom: clamp(3rem, 6vw, 5rem);
+
+  /* ---------------------------------------------------------- typography */
+  --dv-font-sans: "Montserrat", "Helvetica Neue", system-ui, sans-serif;
+
+  --dv-text-2xs: 0.6875rem;
+  --dv-text-xs: 0.75rem;
+  --dv-text-sm: 0.875rem;
+  --dv-text-md: 1rem;
+  --dv-text-lg: 1.125rem;
+  --dv-text-xl: 1.25rem;
+  --dv-text-2xl: 1.5rem;
+  --dv-text-3xl: 1.875rem;
+  --dv-text-4xl: 2.25rem;
+  --dv-text-5xl: clamp(2.25rem, 4vw, 3rem);
+
+  /* Semantic type roles. A civic portal caps page titles well below the
+     display sizes an editorial site would use. */
+  --dv-title-page: clamp(1.75rem, 3.2vw, 2.25rem);
+  --dv-title-section: 1.375rem;
+  --dv-title-card: 1.0625rem;
+  --dv-title-hero: clamp(1.875rem, 4vw, 2.75rem);
+
+  --dv-leading-tight: 1.2;
+  --dv-leading-snug: 1.4;
+  --dv-leading-normal: 1.6;
+  --dv-leading-relaxed: 1.7;
+
+  --dv-tracking-tight: -0.015em;
+  --dv-tracking-normal: 0;
+  --dv-tracking-wide: 0.04em;
+  --dv-tracking-caps: 0.08em;
+
+  --dv-weight-regular: 400;
+  --dv-weight-medium: 500;
+  --dv-weight-semibold: 600;
+  --dv-weight-bold: 700;
+
+  /* -------------------------------------------------------------- shape */
+  --dv-radius-xs: 3px;
+  --dv-radius-sm: 6px;
+  --dv-radius-md: 10px;
+  --dv-radius-lg: 14px;
+  --dv-radius-pill: 999px;
+
+  --dv-border-width: 1px;
+
+  --dv-shadow-xs: 0 1px 2px rgb(16 21 27 / 6%);
+  --dv-shadow-sm: 0 1px 3px rgb(16 21 27 / 8%), 0 1px 2px rgb(16 21 27 / 4%);
+  --dv-shadow-md: 0 4px 12px rgb(16 21 27 / 8%), 0 1px 3px rgb(16 21 27 / 5%);
+  --dv-shadow-lg: 0 12px 28px rgb(16 21 27 / 12%), 0 2px 6px rgb(16 21 27 / 6%);
+
+  /* ------------------------------------------------------------- layout */
+  --dv-content-width: 1200px;
+  --dv-content-narrow: 760px;
+  --dv-gutter: clamp(1rem, 3vw, 2rem);
+
+  /* ------------------------------------------------------------ motion */
+  --dv-duration-fast: 120ms;
+  --dv-duration-base: 180ms;
+  --dv-ease: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* --------------------------------------------------------- semantics
+     Every colour that differs between the two schemes is written once, as
+     \`light-dark(light, dark)\`. Which branch applies is decided by the
+     \`color-scheme\` set at the top of this file, so there is no second copy of
+     the palette to keep in sync. */
+  --dv-canvas: light-dark(var(--dv-neutral-50), #10151b);
+  --dv-surface: light-dark(var(--dv-neutral-0), #1a2028);
+  --dv-surface-raised: light-dark(var(--dv-neutral-0), #222a34);
+  /* A step away from the canvas, not the same value: a sunken band that
+     matches the page background is not a band at all. */
+  --dv-surface-sunken: light-dark(var(--dv-neutral-100), #161c23);
+  --dv-surface-muted: light-dark(var(--dv-neutral-100), #222a34);
+  --dv-surface-inverse: light-dark(var(--dv-neutral-900), var(--dv-neutral-0));
+
+  /* The loading placeholder needs a fill that reads against whatever surface
+     it sits on, which an accent tint at 10% opacity never did on a dark one. */
+  --dv-skeleton: light-dark(var(--dv-neutral-200), #2f3944);
+  --dv-skeleton-sheen: light-dark(var(--dv-neutral-100), #3a4652);
+
+  --dv-text: light-dark(var(--dv-neutral-900), #e7ecf2);
+  --dv-text-strong: light-dark(var(--dv-neutral-950), var(--dv-neutral-0));
+  --dv-text-subtle: light-dark(var(--dv-neutral-600), #b3bdc9);
+  --dv-text-muted: light-dark(var(--dv-neutral-500), #97a3b1);
+  --dv-text-inverse: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-text-inverse-muted: light-dark(
+    var(--dv-neutral-300),
+    var(--dv-neutral-700)
+  );
+
+  --dv-border: light-dark(var(--dv-neutral-200), #2f3944);
+  --dv-border-strong: light-dark(var(--dv-neutral-300), #3f4a57);
+  --dv-border-subtle: light-dark(var(--dv-neutral-100), #262f39);
+
+  --dv-link: light-dark(var(--dv-blue-600), var(--dv-blue-300));
+  --dv-link-hover: light-dark(var(--dv-blue-500), var(--dv-blue-100));
+
+  /*
+   * Theme-driven accent. Every theme override must keep white text on
+   * --dv-accent-base above 4.5:1; tooling asserts this.
+   *
+   * --dv-accent-base is the brand fill and never follows the scheme: a
+   * service tile is a large saturated block and stays solid in both. The
+   * --dv-accent it feeds is the interactive accent, which lightens in dark so
+   * that accent ink still reads on a dark panel.
+   */
+  --dv-accent-base: var(--dv-green-600);
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-accent-hover: light-dark(
+    var(--dv-green-700),
+    var(--dv-accent-soft-contrast)
+  );
+  --dv-accent-soft: light-dark(
+    var(--dv-green-50),
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(
+    var(--dv-green-600),
+    var(--dv-accent-decorative)
+  );
+  /* Themes restate the two lines above with their own hue. The dark tint is
+     mixed from the decorative accent instead, which every theme also sets, so
+     dark mode follows a new theme without another block. */
+  --dv-accent-decorative: var(--dv-green-500);
+
+  --dv-danger: light-dark(var(--dv-red-600), var(--dv-red-300));
+  --dv-danger-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-danger-soft: light-dark(
+    var(--dv-red-50),
+    color-mix(in oklab, var(--dv-danger-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-danger-decorative: var(--dv-red-500);
+
+  --dv-warning: light-dark(var(--dv-amber-600), var(--dv-amber-300));
+  --dv-warning-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-warning-soft: light-dark(
+    var(--dv-amber-50),
+    color-mix(in oklab, var(--dv-warning-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-warning-decorative: var(--dv-amber-500);
+
+  --dv-info: light-dark(var(--dv-blue-600), var(--dv-blue-300));
+  --dv-info-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-info-soft: light-dark(
+    var(--dv-blue-50),
+    color-mix(in oklab, var(--dv-blue-300) 16%, var(--dv-canvas))
+  );
+
+  --dv-success: light-dark(var(--dv-green-600), var(--dv-green-300));
+  --dv-success-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-success-soft: light-dark(
+    var(--dv-green-50),
+    color-mix(in oklab, var(--dv-green-300) 16%, var(--dv-canvas))
+  );
+
+  --dv-focus: var(--dv-blue-500);
+  --dv-focus-contrast: var(--dv-neutral-0);
+  --dv-focus-width: 3px;
+  --dv-focus-offset: 2px;
+
+  /* Site chrome. Header and footer are the only large inverse surfaces in
+     the civic layout. */
+  --dv-header-background: var(--dv-neutral-800);
+  --dv-header-foreground: var(--dv-neutral-0);
+  --dv-header-muted: var(--dv-neutral-300);
+  --dv-header-control-background: rgb(255 255 255 / 10%);
+  --dv-header-control-border: rgb(255 255 255 / 18%);
+  --dv-header-control-foreground: var(--dv-neutral-0);
+  --dv-header-active-background: var(--dv-accent);
+  --dv-header-active-foreground: var(--dv-accent-contrast);
+  --dv-header-height: 60px;
+
+  --dv-footer-background: var(--dv-neutral-900);
+  --dv-footer-foreground: var(--dv-neutral-300);
+  --dv-footer-heading: var(--dv-neutral-0);
+  --dv-footer-border: rgb(255 255 255 / 12%);
+
+  --dv-hero-background: var(--dv-neutral-800);
+  --dv-hero-foreground: var(--dv-neutral-0);
+  --dv-hero-scrim: linear-gradient(
+    180deg,
+    rgb(16 21 27 / 25%) 0%,
+    rgb(16 21 27 / 55%) 55%,
+    rgb(16 21 27 / 82%) 100%
+  );
+
+  --dv-gradient: linear-gradient(
+    135deg,
+    var(--dv-amber-500),
+    var(--dv-red-500)
+  );
+
+  /*
+   * Tinted fills in the dark scheme. They are mixed from the decorative
+   * variant of each hue — the one calibrated to read on a dark panel — so a
+   * new municipality theme gets a dark palette from the accent it already
+   * declares, with no second block to maintain.
+   */
+  /* --------------------------------------------- legacy compatibility
+     Existing feature stylesheets read these names. They resolve to the
+     semantic layer so a single token change reaches all 24 features. */
+  --dosvit-content-width: var(--dv-content-width);
+  --dosvit-ink: var(--dv-text);
+  --dosvit-copy: var(--dv-text);
+  --dosvit-admin-ink: var(--dv-text);
+  --dosvit-black: var(--dv-neutral-900);
+  --dosvit-muted: var(--dv-text-muted);
+  --dosvit-line: var(--dv-border);
+  --dosvit-paper: var(--dv-surface);
+  --dosvit-page: var(--dv-canvas);
+  --dosvit-soft: var(--dv-surface-sunken);
+  --dosvit-surface: var(--dv-surface);
+  --dosvit-surface-muted: var(--dv-surface-muted);
+  --dosvit-green: var(--dv-accent);
+  --dosvit-link: var(--dv-link);
+  --dosvit-blue: var(--dv-info);
+  --dosvit-orange: var(--dv-warning);
+  --dosvit-red: var(--dv-danger);
+  --dosvit-red-text: var(--dv-danger);
+  --dosvit-accent: var(--dv-accent);
+  --dosvit-accent-strong: var(--dv-accent);
+  --dosvit-hero-background: var(--dv-hero-background);
+  --dosvit-hero-foreground: var(--dv-hero-foreground);
+  --dosvit-gradient: var(--dv-gradient);
+  --dosvit-focus: var(--dv-focus);
+  --dosvit-focus-contrast: var(--dv-focus-contrast);
+  --dosvit-header-background: var(--dv-header-background);
+  --dosvit-header-foreground: var(--dv-header-foreground);
+  --dosvit-header-muted: var(--dv-header-muted);
+  --dosvit-header-control-background: var(--dv-header-control-background);
+  --dosvit-header-control-border: var(--dv-header-control-border);
+  --dosvit-header-control-foreground: var(--dv-header-control-foreground);
+  --dosvit-header-active-background: var(--dv-header-active-background);
+  --dosvit-header-active-foreground: var(--dv-header-active-foreground);
+  --dosvit-header-shadow: none;
+  --dosvit-footer-background: var(--dv-footer-background);
+  --dosvit-footer-foreground: var(--dv-footer-foreground);
+  --dosvit-footer-brand: var(--dv-footer-heading);
+}",
+    "themes": {
+      "aldebaran": "[data-dosvit-theme="aldebaran"] {
+  --dv-accent-base: #894ca6;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#6e3c85, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #f5eef8,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#894ca6, var(--dv-accent-decorative));
+  --dv-accent-decorative: #cf6cc9;
+  --dv-header-background: #2e2536;
+  --dv-footer-background: #221b28;
+  --dv-gradient: linear-gradient(135deg, #b465da, #ee609c);
+}",
+      "altair": "[data-dosvit-theme="altair"] {
+  --dv-accent-base: #315992;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#264674, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #edf2f9,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#315992, var(--dv-accent-decorative));
+  --dv-accent-decorative: #30cfd0;
+  --dv-header-background: #1d2233;
+  --dv-footer-background: #151927;
+  --dv-gradient: linear-gradient(135deg, #330867, #30cfd0);
+}",
+      "antares": "[data-dosvit-theme="antares"] {
+  --dv-accent-base: #046621;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#034e19, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #e9f5ec,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#046621, var(--dv-accent-decorative));
+  --dv-accent-decorative: #37cc68;
+  --dv-header-background: #24312c;
+  --dv-footer-background: #1a2420;
+  --dv-gradient: linear-gradient(135deg, #046621, #37cc68);
+}",
+      "arcturus": "[data-dosvit-theme="arcturus"] {
+  --dv-accent-base: #004bc1;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#003a97, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #eaf1fc,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#004bc1, var(--dv-accent-decorative));
+  --dv-accent-decorative: #ffe358;
+  --dv-header-background: #17233a;
+  --dv-footer-background: #101a2c;
+  --dv-gradient: linear-gradient(135deg, #ffe358, #ffc933);
+}",
+      "capella": "[data-dosvit-theme="capella"] {
+  --dv-accent-base: #ad0a13;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#8a080f, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #fcecec,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#ad0a13, var(--dv-accent-decorative));
+  --dv-accent-decorative: #ff4d57;
+  --dv-header-background: #332f2f;
+  --dv-footer-background: #241f1f;
+  --dv-gradient: linear-gradient(135deg, #fc1521, #ad0a13);
+}",
+      "rigel": "[data-dosvit-theme="rigel"] {
+  --dv-accent-base: #3c7929;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#316522, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #eef6e9,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#3c7929, var(--dv-accent-decorative));
+  --dv-accent-decorative: #56ab2f;
+  --dv-header-background: #38404f;
+  --dv-footer-background: #262d38;
+  --dv-gradient: linear-gradient(135deg, #a8e063, #56ab2f);
+}",
+      "sirius": "[data-dosvit-theme="sirius"] {
+  --dv-accent-base: #147a38;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#0f602c, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #eaf7ef,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#147a38, var(--dv-accent-decorative));
+  --dv-accent-decorative: #20bf55;
+  --dv-header-background: var(--dv-neutral-800);
+  --dv-footer-background: var(--dv-neutral-900);
+  --dv-gradient: linear-gradient(135deg, #fb861e, #de2329);
+}",
+      "vega": "[data-dosvit-theme="vega"] {
+  --dv-accent-base: #245bc9;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#1c489f, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #ecf1fc,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#245bc9, var(--dv-accent-decorative));
+  --dv-accent-decorative: #5b93ff;
+  --dv-header-background: #1b2a4a;
+  --dv-footer-background: #14203a;
+  --dv-gradient: linear-gradient(135deg, #2d71fd, #39b3ee);
+}",
+    },
+  },
+}
+`;
+
+exports[`DOSVIT design-foundation visual baselines > keeps representative public Sirius and high-contrast chrome deterministic 1`] = `
+{
+  "assets": {
+    "branding": [
+      "import dosvitLogoUrl from '@dosvit/design-assets/logo.svg?url'",
+      "logoUrl: municipality.value?.branding?.logoUrl ?? null,",
+      ":src="municipality.branding.logoUrl"",
+      "{ property: 'og:image', content: shareImageUrl },",
+      "<img class="site-platform__logo" :src="dosvitLogoUrl" alt="DOSVIT" />",
+      "<img class="site-footer__logo" :src="dosvitLogoUrl" alt="DOSVIT" />",
+    ],
+    "typography": [
+      "@import "@dosvit/design-system/index.css";",
+      "@import "@dosvit/design-assets/fonts.css";",
+      "url("./fonts/Montserrat-Light.woff") format("woff");",
+      "url("./fonts/Montserrat-Regular.woff") format("woff");",
+      "url("./fonts/Montserrat-Medium.woff") format("woff");",
+      "url("./fonts/Montserrat-Bold.woff") format("woff");",
+      "url("./fonts/Montserrat-ExtraBold.woff") format("woff");",
+      "url("./fonts/Montserrat-Black.woff") format("woff");",
+    ],
+  },
+  "chrome": {
+    "focus": ":focus-visible:not([data-slot]) {
+    outline: var(--dv-focus-width) solid var(--dv-focus);
+    outline-offset: var(--dv-focus-offset);
+    box-shadow: 0 0 0 calc(var(--dv-focus-width) + var(--dv-focus-offset))
+      var(--dv-focus-contrast);
+  }",
+    "header": ".site-header__inner {
+  display: flex;
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  min-height: var(--dv-header-height);
+  gap: var(--dv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+}",
+    "mobile": "@media (max-width: 720px) {
+  .site-utility__context {
+    display: none;
+  }
+
+  .site-utility__inner {
+    justify-content: flex-end;
+  }
+
+  .site-platform {
+    display: none;
+  }
+
+  .site-nav {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: 60vh;
+  }
+
+  .site-search-link span,
+  .site-accessibility-toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .search-page__controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-module-card__content {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .home-module-card i {
+    display: none;
+  }
+}",
+    "navigation": ".site-navigation-panel {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border-bottom: 1px solid var(--dv-border);
+  box-shadow: var(--dv-shadow-lg);
+}",
+  },
+  "scenarios": [
+    {
+      "accessibility": "default",
+      "route": "/",
+      "theme": "sirius",
+      "viewport": "1440x900",
+    },
+    {
+      "accessibility": "high-contrast",
+      "route": "/search",
+      "theme": "sirius",
+      "viewport": "390x844",
+    },
+  ],
+  "semantics": [
+    "<a class="skip-link" href="#main-content">",
+    "class="site-menu-toggle"",
+    "aria-controls="site-primary-navigation"",
+    ":aria-expanded="siteMenuOpen"",
+    "class="site-accessibility-toggle"",
+    ":aria-pressed="isHighContrast"",
+    "class="site-font-scale-controls"",
+    ":disabled="!canDecreaseFontScale"",
+    ":disabled="!canIncreaseFontScale"",
+    "<main id="main-content" class="site-content" tabindex="-1">",
+  ],
+  "tokens": {
+    "base": ":root {
+  /*
+   * Colour scheme. \`light dark\` means the operating-system preference decides;
+   * \`data-dosvit-color-scheme\` overrides it for people who want to choose.
+   * Every scheme-dependent token below is a \`light-dark()\` pair, so this one
+   * declaration is what switches the whole product.
+   */
+  color-scheme: light dark;
+
+  /* ---------------------------------------------------------------- ramps */
+  --dv-neutral-0: #ffffff;
+  --dv-neutral-25: #fafbfc;
+  --dv-neutral-50: #f4f6f8;
+  --dv-neutral-100: #e9edf1;
+  --dv-neutral-200: #d8dee5;
+  --dv-neutral-300: #bcc5cf;
+  --dv-neutral-400: #93a0ad;
+  /* Carries --dv-text-muted. Dark enough to clear 4.5:1 on the surface, the
+     sunken band and the muted chip fill, which is every place it lands. */
+  --dv-neutral-500: #626c79;
+  --dv-neutral-600: #515c69;
+  --dv-neutral-700: #3c4653;
+  --dv-neutral-800: #2a323c;
+  --dv-neutral-900: #1a2028;
+  --dv-neutral-950: #10151b;
+
+  /* Brand ramp. \`-600\` and darker are the only values safe under white text. */
+  --dv-green-50: #eaf7ef;
+  --dv-green-100: #cdecd8;
+  --dv-green-300: #6fd693;
+  --dv-green-500: #20bf55;
+  --dv-green-600: #147a38;
+  --dv-green-700: #0f602c;
+
+  --dv-red-50: #fdeced;
+  --dv-red-100: #f9d3d5;
+  /* Ink for a dark panel: #de2329 clears 3.9:1 on --dv-neutral-900, short of
+     the 4.5:1 body-text threshold. */
+  --dv-red-300: #ff9ea2;
+  --dv-red-500: #de2329;
+  --dv-red-600: #b4232c;
+  --dv-red-700: #8d1a21;
+
+  --dv-amber-50: #fff5e8;
+  --dv-amber-100: #ffe6c7;
+  /* Status ink for a dark canvas; the 500 and 600 are too dark there. */
+  --dv-amber-300: #ffc46b;
+  --dv-amber-500: #fb861e;
+  --dv-amber-600: #9a4b00;
+
+  --dv-blue-50: #ecf4f9;
+  --dv-blue-100: #cfe3ef;
+  /* Link ink for a dark canvas; the 500 is too dark to clear 4.5:1 there. */
+  --dv-blue-300: #7fc2e6;
+  --dv-blue-500: #2589bd;
+  --dv-blue-600: #1d6c95;
+
+  /* ------------------------------------------------------------- spacing */
+  --dv-space-1: 0.25rem;
+  --dv-space-2: 0.5rem;
+  --dv-space-3: 0.75rem;
+  --dv-space-4: 1rem;
+  --dv-space-5: 1.25rem;
+  --dv-space-6: 1.5rem;
+  --dv-space-8: 2rem;
+  --dv-space-10: 2.5rem;
+  --dv-space-12: 3rem;
+  --dv-space-16: 4rem;
+  --dv-space-20: 5rem;
+
+  /* Vertical rhythm between page-level sections. */
+  --dv-section-gap: clamp(2.5rem, 5vw, 4rem);
+  --dv-page-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  --dv-page-bottom: clamp(3rem, 6vw, 5rem);
+
+  /* ---------------------------------------------------------- typography */
+  --dv-font-sans: "Montserrat", "Helvetica Neue", system-ui, sans-serif;
+
+  --dv-text-2xs: 0.6875rem;
+  --dv-text-xs: 0.75rem;
+  --dv-text-sm: 0.875rem;
+  --dv-text-md: 1rem;
+  --dv-text-lg: 1.125rem;
+  --dv-text-xl: 1.25rem;
+  --dv-text-2xl: 1.5rem;
+  --dv-text-3xl: 1.875rem;
+  --dv-text-4xl: 2.25rem;
+  --dv-text-5xl: clamp(2.25rem, 4vw, 3rem);
+
+  /* Semantic type roles. A civic portal caps page titles well below the
+     display sizes an editorial site would use. */
+  --dv-title-page: clamp(1.75rem, 3.2vw, 2.25rem);
+  --dv-title-section: 1.375rem;
+  --dv-title-card: 1.0625rem;
+  --dv-title-hero: clamp(1.875rem, 4vw, 2.75rem);
+
+  --dv-leading-tight: 1.2;
+  --dv-leading-snug: 1.4;
+  --dv-leading-normal: 1.6;
+  --dv-leading-relaxed: 1.7;
+
+  --dv-tracking-tight: -0.015em;
+  --dv-tracking-normal: 0;
+  --dv-tracking-wide: 0.04em;
+  --dv-tracking-caps: 0.08em;
+
+  --dv-weight-regular: 400;
+  --dv-weight-medium: 500;
+  --dv-weight-semibold: 600;
+  --dv-weight-bold: 700;
+
+  /* -------------------------------------------------------------- shape */
+  --dv-radius-xs: 3px;
+  --dv-radius-sm: 6px;
+  --dv-radius-md: 10px;
+  --dv-radius-lg: 14px;
+  --dv-radius-pill: 999px;
+
+  --dv-border-width: 1px;
+
+  --dv-shadow-xs: 0 1px 2px rgb(16 21 27 / 6%);
+  --dv-shadow-sm: 0 1px 3px rgb(16 21 27 / 8%), 0 1px 2px rgb(16 21 27 / 4%);
+  --dv-shadow-md: 0 4px 12px rgb(16 21 27 / 8%), 0 1px 3px rgb(16 21 27 / 5%);
+  --dv-shadow-lg: 0 12px 28px rgb(16 21 27 / 12%), 0 2px 6px rgb(16 21 27 / 6%);
+
+  /* ------------------------------------------------------------- layout */
+  --dv-content-width: 1200px;
+  --dv-content-narrow: 760px;
+  --dv-gutter: clamp(1rem, 3vw, 2rem);
+
+  /* ------------------------------------------------------------ motion */
+  --dv-duration-fast: 120ms;
+  --dv-duration-base: 180ms;
+  --dv-ease: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* --------------------------------------------------------- semantics
+     Every colour that differs between the two schemes is written once, as
+     \`light-dark(light, dark)\`. Which branch applies is decided by the
+     \`color-scheme\` set at the top of this file, so there is no second copy of
+     the palette to keep in sync. */
+  --dv-canvas: light-dark(var(--dv-neutral-50), #10151b);
+  --dv-surface: light-dark(var(--dv-neutral-0), #1a2028);
+  --dv-surface-raised: light-dark(var(--dv-neutral-0), #222a34);
+  /* A step away from the canvas, not the same value: a sunken band that
+     matches the page background is not a band at all. */
+  --dv-surface-sunken: light-dark(var(--dv-neutral-100), #161c23);
+  --dv-surface-muted: light-dark(var(--dv-neutral-100), #222a34);
+  --dv-surface-inverse: light-dark(var(--dv-neutral-900), var(--dv-neutral-0));
+
+  /* The loading placeholder needs a fill that reads against whatever surface
+     it sits on, which an accent tint at 10% opacity never did on a dark one. */
+  --dv-skeleton: light-dark(var(--dv-neutral-200), #2f3944);
+  --dv-skeleton-sheen: light-dark(var(--dv-neutral-100), #3a4652);
+
+  --dv-text: light-dark(var(--dv-neutral-900), #e7ecf2);
+  --dv-text-strong: light-dark(var(--dv-neutral-950), var(--dv-neutral-0));
+  --dv-text-subtle: light-dark(var(--dv-neutral-600), #b3bdc9);
+  --dv-text-muted: light-dark(var(--dv-neutral-500), #97a3b1);
+  --dv-text-inverse: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-text-inverse-muted: light-dark(
+    var(--dv-neutral-300),
+    var(--dv-neutral-700)
+  );
+
+  --dv-border: light-dark(var(--dv-neutral-200), #2f3944);
+  --dv-border-strong: light-dark(var(--dv-neutral-300), #3f4a57);
+  --dv-border-subtle: light-dark(var(--dv-neutral-100), #262f39);
+
+  --dv-link: light-dark(var(--dv-blue-600), var(--dv-blue-300));
+  --dv-link-hover: light-dark(var(--dv-blue-500), var(--dv-blue-100));
+
+  /*
+   * Theme-driven accent. Every theme override must keep white text on
+   * --dv-accent-base above 4.5:1; tooling asserts this.
+   *
+   * --dv-accent-base is the brand fill and never follows the scheme: a
+   * service tile is a large saturated block and stays solid in both. The
+   * --dv-accent it feeds is the interactive accent, which lightens in dark so
+   * that accent ink still reads on a dark panel.
+   */
+  --dv-accent-base: var(--dv-green-600);
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-accent-hover: light-dark(
+    var(--dv-green-700),
+    var(--dv-accent-soft-contrast)
+  );
+  --dv-accent-soft: light-dark(
+    var(--dv-green-50),
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(
+    var(--dv-green-600),
+    var(--dv-accent-decorative)
+  );
+  /* Themes restate the two lines above with their own hue. The dark tint is
+     mixed from the decorative accent instead, which every theme also sets, so
+     dark mode follows a new theme without another block. */
+  --dv-accent-decorative: var(--dv-green-500);
+
+  --dv-danger: light-dark(var(--dv-red-600), var(--dv-red-300));
+  --dv-danger-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-danger-soft: light-dark(
+    var(--dv-red-50),
+    color-mix(in oklab, var(--dv-danger-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-danger-decorative: var(--dv-red-500);
+
+  --dv-warning: light-dark(var(--dv-amber-600), var(--dv-amber-300));
+  --dv-warning-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-warning-soft: light-dark(
+    var(--dv-amber-50),
+    color-mix(in oklab, var(--dv-warning-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-warning-decorative: var(--dv-amber-500);
+
+  --dv-info: light-dark(var(--dv-blue-600), var(--dv-blue-300));
+  --dv-info-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-info-soft: light-dark(
+    var(--dv-blue-50),
+    color-mix(in oklab, var(--dv-blue-300) 16%, var(--dv-canvas))
+  );
+
+  --dv-success: light-dark(var(--dv-green-600), var(--dv-green-300));
+  --dv-success-contrast: light-dark(var(--dv-neutral-0), var(--dv-neutral-950));
+  --dv-success-soft: light-dark(
+    var(--dv-green-50),
+    color-mix(in oklab, var(--dv-green-300) 16%, var(--dv-canvas))
+  );
+
+  --dv-focus: var(--dv-blue-500);
+  --dv-focus-contrast: var(--dv-neutral-0);
+  --dv-focus-width: 3px;
+  --dv-focus-offset: 2px;
+
+  /* Site chrome. Header and footer are the only large inverse surfaces in
+     the civic layout. */
+  --dv-header-background: var(--dv-neutral-800);
+  --dv-header-foreground: var(--dv-neutral-0);
+  --dv-header-muted: var(--dv-neutral-300);
+  --dv-header-control-background: rgb(255 255 255 / 10%);
+  --dv-header-control-border: rgb(255 255 255 / 18%);
+  --dv-header-control-foreground: var(--dv-neutral-0);
+  --dv-header-active-background: var(--dv-accent);
+  --dv-header-active-foreground: var(--dv-accent-contrast);
+  --dv-header-height: 60px;
+
+  --dv-footer-background: var(--dv-neutral-900);
+  --dv-footer-foreground: var(--dv-neutral-300);
+  --dv-footer-heading: var(--dv-neutral-0);
+  --dv-footer-border: rgb(255 255 255 / 12%);
+
+  --dv-hero-background: var(--dv-neutral-800);
+  --dv-hero-foreground: var(--dv-neutral-0);
+  --dv-hero-scrim: linear-gradient(
+    180deg,
+    rgb(16 21 27 / 25%) 0%,
+    rgb(16 21 27 / 55%) 55%,
+    rgb(16 21 27 / 82%) 100%
+  );
+
+  --dv-gradient: linear-gradient(
+    135deg,
+    var(--dv-amber-500),
+    var(--dv-red-500)
+  );
+
+  /*
+   * Tinted fills in the dark scheme. They are mixed from the decorative
+   * variant of each hue — the one calibrated to read on a dark panel — so a
+   * new municipality theme gets a dark palette from the accent it already
+   * declares, with no second block to maintain.
+   */
+  /* --------------------------------------------- legacy compatibility
+     Existing feature stylesheets read these names. They resolve to the
+     semantic layer so a single token change reaches all 24 features. */
+  --dosvit-content-width: var(--dv-content-width);
+  --dosvit-ink: var(--dv-text);
+  --dosvit-copy: var(--dv-text);
+  --dosvit-admin-ink: var(--dv-text);
+  --dosvit-black: var(--dv-neutral-900);
+  --dosvit-muted: var(--dv-text-muted);
+  --dosvit-line: var(--dv-border);
+  --dosvit-paper: var(--dv-surface);
+  --dosvit-page: var(--dv-canvas);
+  --dosvit-soft: var(--dv-surface-sunken);
+  --dosvit-surface: var(--dv-surface);
+  --dosvit-surface-muted: var(--dv-surface-muted);
+  --dosvit-green: var(--dv-accent);
+  --dosvit-link: var(--dv-link);
+  --dosvit-blue: var(--dv-info);
+  --dosvit-orange: var(--dv-warning);
+  --dosvit-red: var(--dv-danger);
+  --dosvit-red-text: var(--dv-danger);
+  --dosvit-accent: var(--dv-accent);
+  --dosvit-accent-strong: var(--dv-accent);
+  --dosvit-hero-background: var(--dv-hero-background);
+  --dosvit-hero-foreground: var(--dv-hero-foreground);
+  --dosvit-gradient: var(--dv-gradient);
+  --dosvit-focus: var(--dv-focus);
+  --dosvit-focus-contrast: var(--dv-focus-contrast);
+  --dosvit-header-background: var(--dv-header-background);
+  --dosvit-header-foreground: var(--dv-header-foreground);
+  --dosvit-header-muted: var(--dv-header-muted);
+  --dosvit-header-control-background: var(--dv-header-control-background);
+  --dosvit-header-control-border: var(--dv-header-control-border);
+  --dosvit-header-control-foreground: var(--dv-header-control-foreground);
+  --dosvit-header-active-background: var(--dv-header-active-background);
+  --dosvit-header-active-foreground: var(--dv-header-active-foreground);
+  --dosvit-header-shadow: none;
+  --dosvit-footer-background: var(--dv-footer-background);
+  --dosvit-footer-foreground: var(--dv-footer-foreground);
+  --dosvit-footer-brand: var(--dv-footer-heading);
+}",
+    "highContrast": "[data-dosvit-accessibility="high-contrast"] {
+  --dv-canvas: light-dark(#ffffff, #000000);
+  --dv-surface: light-dark(#ffffff, #000000);
+  --dv-surface-raised: light-dark(#ffffff, #000000);
+  --dv-surface-sunken: light-dark(#ffffff, #000000);
+  --dv-surface-muted: light-dark(#f2f2f2, #1a1a1a);
+  --dv-surface-inverse: light-dark(#000000, #ffffff);
+
+  --dv-skeleton: light-dark(#e0e0e0, #303030);
+  --dv-skeleton-sheen: light-dark(#f2f2f2, #1a1a1a);
+
+  --dv-text: light-dark(#000000, #ffffff);
+  --dv-text-strong: light-dark(#000000, #ffffff);
+  --dv-text-subtle: light-dark(#1a1a1a, #f2f2f2);
+  --dv-text-muted: light-dark(#1f1f1f, #ededed);
+  --dv-text-inverse: light-dark(#ffffff, #000000);
+  --dv-text-inverse-muted: light-dark(#ffffff, #000000);
+
+  --dv-border: light-dark(#000000, #ffffff);
+  --dv-border-strong: light-dark(#000000, #ffffff);
+  --dv-border-subtle: light-dark(#000000, #ffffff);
+
+  --dv-link: light-dark(#1a1a1a, #ffffff);
+  --dv-link-hover: light-dark(#000000, #ededed);
+
+  --dv-accent: light-dark(#1a1a1a, #ffffff);
+  --dv-accent-contrast: light-dark(#ffffff, #000000);
+  --dv-accent-hover: light-dark(#000000, #ededed);
+  --dv-accent-soft: light-dark(#f2f2f2, #1a1a1a);
+  --dv-accent-soft-contrast: light-dark(#000000, #ffffff);
+  --dv-accent-decorative: light-dark(#1a1a1a, #ffffff);
+
+  --dv-danger: light-dark(#1a1a1a, #ffffff);
+  --dv-danger-soft: light-dark(#f2f2f2, #1a1a1a);
+  --dv-danger-decorative: light-dark(#1a1a1a, #ffffff);
+  --dv-warning: light-dark(#1a1a1a, #ffffff);
+  --dv-warning-soft: light-dark(#f2f2f2, #1a1a1a);
+  --dv-warning-decorative: light-dark(#1a1a1a, #ffffff);
+  --dv-info: light-dark(#1a1a1a, #ffffff);
+  --dv-info-soft: light-dark(#f2f2f2, #1a1a1a);
+  --dv-success: light-dark(#1a1a1a, #ffffff);
+  --dv-success-soft: light-dark(#f2f2f2, #1a1a1a);
+
+  --dv-focus: #ffde00;
+  --dv-focus-contrast: light-dark(#000000, #000000);
+
+  --dv-shadow-xs: none;
+  --dv-shadow-sm: none;
+  --dv-shadow-md: none;
+  --dv-shadow-lg: none;
+
+  --dv-header-background: light-dark(#000000, #000000);
+  --dv-header-foreground: #ffffff;
+  --dv-header-muted: #ffffff;
+  --dv-header-control-background: #000000;
+  --dv-header-control-border: #ffffff;
+  --dv-header-control-foreground: #ffffff;
+  --dv-header-active-background: #ffffff;
+  --dv-header-active-foreground: #000000;
+
+  --dv-footer-background: #000000;
+  --dv-footer-foreground: #ffffff;
+  --dv-footer-heading: #ffffff;
+  --dv-footer-border: #ffffff;
+
+  --dv-hero-background: #000000;
+  --dv-hero-foreground: #ffffff;
+  --dv-hero-scrim: linear-gradient(180deg, rgb(0 0 0 / 72%), rgb(0 0 0 / 92%));
+  --dv-gradient: none;
+}",
+    "hostBridge": "@theme inline {
+  --color-background: var(--dv-canvas);
+  --color-foreground: var(--dv-text);
+  --color-card: var(--dv-surface);
+  --color-card-foreground: var(--dv-text);
+  --color-popover: var(--dv-surface);
+  --color-popover-foreground: var(--dv-text);
+  --color-primary: var(--dv-accent);
+  --color-primary-foreground: var(--dv-accent-contrast);
+  /* Not the sunken surface: it is the same neutral as the canvas, so a
+     secondary button sitting on a page read as unstyled text. */
+  --color-secondary: var(--dv-surface-muted);
+  --color-secondary-foreground: var(--dv-text);
+  --color-muted: var(--dv-surface-muted);
+  --color-muted-foreground: var(--dv-text-muted);
+  --color-accent: var(--dv-accent-soft);
+  --color-accent-foreground: var(--dv-accent-soft-contrast);
+  --color-destructive: var(--dv-danger);
+  --color-destructive-foreground: var(--dv-danger-contrast);
+  --color-border: var(--dv-border);
+  --color-input: var(--dv-border-strong);
+  --color-ring: var(--dv-focus);
+  --font-sans: var(--dv-font-sans);
+  --radius-sm: var(--dv-radius-xs);
+  --radius-md: var(--dv-radius-sm);
+  --radius-lg: var(--dv-radius-md);
+  --radius-xl: var(--dv-radius-lg);
+}",
+    "largestText": "html[data-dosvit-font-scale="4"] {
+  font-size: 150%;
+  overflow-wrap: anywhere;
+}",
+    "themes": {
+      "aldebaran": "[data-dosvit-theme="aldebaran"] {
+  --dv-accent-base: #894ca6;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#6e3c85, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #f5eef8,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#894ca6, var(--dv-accent-decorative));
+  --dv-accent-decorative: #cf6cc9;
+  --dv-header-background: #2e2536;
+  --dv-footer-background: #221b28;
+  --dv-gradient: linear-gradient(135deg, #b465da, #ee609c);
+}",
+      "altair": "[data-dosvit-theme="altair"] {
+  --dv-accent-base: #315992;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#264674, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #edf2f9,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#315992, var(--dv-accent-decorative));
+  --dv-accent-decorative: #30cfd0;
+  --dv-header-background: #1d2233;
+  --dv-footer-background: #151927;
+  --dv-gradient: linear-gradient(135deg, #330867, #30cfd0);
+}",
+      "antares": "[data-dosvit-theme="antares"] {
+  --dv-accent-base: #046621;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#034e19, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #e9f5ec,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#046621, var(--dv-accent-decorative));
+  --dv-accent-decorative: #37cc68;
+  --dv-header-background: #24312c;
+  --dv-footer-background: #1a2420;
+  --dv-gradient: linear-gradient(135deg, #046621, #37cc68);
+}",
+      "arcturus": "[data-dosvit-theme="arcturus"] {
+  --dv-accent-base: #004bc1;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#003a97, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #eaf1fc,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#004bc1, var(--dv-accent-decorative));
+  --dv-accent-decorative: #ffe358;
+  --dv-header-background: #17233a;
+  --dv-footer-background: #101a2c;
+  --dv-gradient: linear-gradient(135deg, #ffe358, #ffc933);
+}",
+      "capella": "[data-dosvit-theme="capella"] {
+  --dv-accent-base: #ad0a13;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#8a080f, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #fcecec,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#ad0a13, var(--dv-accent-decorative));
+  --dv-accent-decorative: #ff4d57;
+  --dv-header-background: #332f2f;
+  --dv-footer-background: #241f1f;
+  --dv-gradient: linear-gradient(135deg, #fc1521, #ad0a13);
+}",
+      "rigel": "[data-dosvit-theme="rigel"] {
+  --dv-accent-base: #3c7929;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#316522, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #eef6e9,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#3c7929, var(--dv-accent-decorative));
+  --dv-accent-decorative: #56ab2f;
+  --dv-header-background: #38404f;
+  --dv-footer-background: #262d38;
+  --dv-gradient: linear-gradient(135deg, #a8e063, #56ab2f);
+}",
+      "sirius": "[data-dosvit-theme="sirius"] {
+  --dv-accent-base: #147a38;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#0f602c, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #eaf7ef,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#147a38, var(--dv-accent-decorative));
+  --dv-accent-decorative: #20bf55;
+  --dv-header-background: var(--dv-neutral-800);
+  --dv-footer-background: var(--dv-neutral-900);
+  --dv-gradient: linear-gradient(135deg, #fb861e, #de2329);
+}",
+      "vega": "[data-dosvit-theme="vega"] {
+  --dv-accent-base: #245bc9;
+  --dv-accent: light-dark(var(--dv-accent-base), var(--dv-accent-decorative));
+  --dv-accent-hover: light-dark(#1c489f, var(--dv-accent-soft-contrast));
+  --dv-accent-soft: light-dark(
+    #ecf1fc,
+    color-mix(in oklab, var(--dv-accent-decorative) 16%, var(--dv-canvas))
+  );
+  --dv-accent-soft-contrast: light-dark(#245bc9, var(--dv-accent-decorative));
+  --dv-accent-decorative: #5b93ff;
+  --dv-header-background: #1b2a4a;
+  --dv-footer-background: #14203a;
+  --dv-gradient: linear-gradient(135deg, #2d71fd, #39b3ee);
+}",
+    },
+  },
+}
+`;

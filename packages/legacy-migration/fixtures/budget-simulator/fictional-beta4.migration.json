@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000001",
+  "municipalityKey": "test-hromada",
+  "featureKey": "budget-simulator",
+  "source": {
+    "system": "legacy-budget-simulator-prisma1",
+    "database": "fictional_budget_simulator_beta4",
+    "version": "0.0.2-beta.4",
+    "exportChecksum": "23fcfde9db2b11cea5def80c95e33a3ae04c5d219bf1d176c5d84d610bdb52ee"
+  },
+  "importerVersion": "budget-simulator/1",
+  "batchSize": 1
+}

@@ -1,0 +1,57 @@
+{
+  "name": "@dosvit/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/contract.ts",
+    "./authorization": "./src/authorization.ts",
+    "./appeals": "./src/appeals.ts",
+    "./broadcasts": "./src/broadcasts.ts",
+    "./budget-simulator": "./src/budget-simulator.ts",
+    "./calendar": "./src/calendar.ts",
+    "./community-structure": "./src/community-structure.ts",
+    "./documents": "./src/documents.ts",
+    "./e-data-spending": "./src/e-data-spending.ts",
+    "./economic-profile": "./src/economic-profile.ts",
+    "./enterprises-registry": "./src/enterprises-registry.ts",
+    "./gender-equality": "./src/gender-equality.ts",
+    "./geocoding": "./src/geocoding.ts",
+    "./invest-projects": "./src/invest-projects.ts",
+    "./jobs": "./src/jobs.ts",
+    "./landing": "./src/landing.ts",
+    "./links": "./src/links.ts",
+    "./member-profile": "./src/member-profile.ts",
+    "./municipality-profile": "./src/municipality-profile.ts",
+    "./municipality-fresh-target": "./src/municipality-fresh-target.ts",
+    "./news": "./src/news.ts",
+    "./notifications": "./src/notifications.ts",
+    "./open-budget": "./src/open-budget.ts",
+    "./organization-membership": "./src/organization-membership.ts",
+    "./petitions": "./src/petitions.ts",
+    "./participation-budget": "./src/participation-budget.ts",
+    "./platform": "./src/platform.ts",
+    "./public-discussions": "./src/public-discussions.ts",
+    "./prozorro-tenders": "./src/prozorro-tenders.ts",
+    "./rich-text": "./src/rich-text.ts",
+    "./search": "./src/search.ts",
+    "./services": "./src/services.ts",
+    "./stored-objects": "./src/stored-objects.ts",
+    "./static-pages": "./src/static-pages.ts",
+    "./staff-profile": "./src/staff-profile.ts",
+    "./survey": "./src/survey.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@orpc/contract": "1.14.13",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

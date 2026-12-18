@@ -1,0 +1,298 @@
+groups:
+  - name: dosvit-api
+    interval: 30s
+    rules:
+      - alert: DosvitApiHighServerErrorRate
+        expr: |
+          (
+            sum(rate(dosvit_api_http_requests_total{http_response_status_code=~"5.."}[5m]))
+            /
+            sum(rate(dosvit_api_http_requests_total[5m]))
+          ) > 0.05
+          and sum(increase(dosvit_api_http_requests_total[5m])) >= 20
+        for: 10m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: DOSVIT API server error rate exceeds 5 percent
+          description: The API returned at least 20 responses and more than 5 percent were 5xx during the last 5 minutes.
+          runbook: docs/operators/observability-runbook.md#api-server-errors
+
+      - alert: DosvitApiHighP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le, http_route) (
+              rate(dosvit_api_http_request_duration_seconds_bucket[10m])
+            )
+          ) > 2
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: DOSVIT API p95 latency exceeds 2 seconds
+          description: A bounded API route has sustained p95 latency above 2 seconds for 15 minutes.
+          runbook: docs/operators/observability-runbook.md#api-latency
+
+  - name: dosvit-web-hosts
+    interval: 30s
+    rules:
+      - alert: DosvitNuxtHighServerErrorRate
+        expr: |
+          (
+            sum by (service_name) (
+              rate(dosvit_server_http_requests_total{http_response_status_code=~"5.."}[5m])
+            )
+            /
+            sum by (service_name) (
+              rate(dosvit_server_http_requests_total[5m])
+            )
+          ) > 0.05
+          and sum by (service_name) (
+            increase(dosvit_server_http_requests_total[5m])
+          ) >= 20
+        for: 10m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: A DOSVIT Nuxt host has an elevated server error rate
+          description: A public or administration host returned at least 20 responses and more than 5 percent were 5xx during the last 5 minutes.
+          runbook: docs/operators/observability-runbook.md#nuxt-server-errors
+
+  - name: dosvit-jobs
+    interval: 30s
+    rules:
+      - alert: DosvitJobFinalFailure
+        expr: |
+          sum by (operation_name) (
+            increase(dosvit_operation_executions_total{
+              operation_kind="job",
+              operation_outcome="error"
+            }[10m])
+          ) > 0
+        for: 1m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: A DOSVIT job exhausted its retries
+          description: The jobs worker reported at least one final function failure in the last 10 minutes.
+          runbook: docs/operators/observability-runbook.md#job-final-failures
+
+  - name: dosvit-upstreams
+    interval: 30s
+    rules:
+      - alert: DosvitUpstreamSynchronizationFailure
+        expr: |
+          sum by (upstream_system, sync_scope) (
+            increase(dosvit_jobs_upstream_sync_executions_total{
+              operation_outcome="error"
+            }[30m])
+          ) > 0
+        for: 1m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: DOSVIT {{ $labels.upstream_system }} {{ $labels.sync_scope }} synchronization failed
+          description: The labeled official-data synchronization threw or completed with at least one failed municipality target.
+          runbook: docs/operators/observability-runbook.md#official-data-sync-failures-and-staleness
+
+      - alert: DosvitProzorroSynchronizationStale
+        expr: |
+          time() - (
+            max(last_over_time(dosvit_jobs_upstream_sync_last_success_seconds{
+              upstream_system="prozorro"
+            }[7d]))
+            or on()
+            max(dosvit_jobs_upstream_sync_monitor_started_seconds{
+              upstream_system="prozorro"
+            })
+          ) > 10800
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: Prozorro fleet synchronization is stale
+          description: The periodic Prozorro fleet job has no complete successful synchronization within the 3-hour schedule and timeout allowance.
+          runbook: docs/operators/observability-runbook.md#official-data-sync-failures-and-staleness
+
+      - alert: DosvitEDataSpendingSynchronizationStale
+        expr: |
+          time() - (
+            max(last_over_time(dosvit_jobs_upstream_sync_last_success_seconds{
+              upstream_system="e-data-spending"
+            }[7d]))
+            or on()
+            max(dosvit_jobs_upstream_sync_monitor_started_seconds{
+              upstream_system="e-data-spending"
+            })
+          ) > 36000
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: E-data Spending fleet synchronization is stale
+          description: The periodic E-data Spending fleet job has no complete successful synchronization within the 10-hour schedule and timeout allowance.
+          runbook: docs/operators/observability-runbook.md#official-data-sync-failures-and-staleness
+
+      - alert: DosvitOpenBudgetSynchronizationStale
+        expr: |
+          time() - (
+            max(last_over_time(dosvit_jobs_upstream_sync_last_success_seconds{
+              upstream_system="open-budget"
+            }[7d]))
+            or on()
+            max(dosvit_jobs_upstream_sync_monitor_started_seconds{
+              upstream_system="open-budget"
+            })
+          ) > 108000
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: Open Budget fleet synchronization is stale
+          description: The periodic Open Budget fleet job has no complete successful synchronization within the 30-hour daily schedule allowance.
+          runbook: docs/operators/observability-runbook.md#official-data-sync-failures-and-staleness
+
+      - alert: DosvitExternalAdapterHighErrorRate
+        expr: |
+          (
+            sum by (operation_name) (
+              rate(dosvit_operation_executions_total{
+                operation_kind="external",
+                operation_outcome="error"
+              }[10m])
+            )
+            /
+            sum by (operation_name) (
+              rate(dosvit_operation_executions_total{
+                operation_kind="external"
+              }[10m])
+            )
+          ) > 0.20
+          and sum by (operation_name) (
+            increase(dosvit_operation_executions_total{
+              operation_kind="external"
+            }[10m])
+          ) >= 10
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: A DOSVIT upstream adapter error rate exceeds 20 percent
+          description: An allowlisted upstream adapter made at least 10 calls and more than 20 percent failed during the last 10 minutes.
+          runbook: docs/operators/observability-runbook.md#upstream-adapter-errors
+
+  - name: dosvit-notifications
+    interval: 30s
+    rules:
+      - alert: DosvitNotificationQueueObservationStale
+        expr: |
+          time() - (
+            max(last_over_time(dosvit_notification_queue_observed_seconds[7d]))
+            or on()
+            max(dosvit_notification_queue_monitor_started_seconds)
+          ) > 1800
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: The DOSVIT notification queue has not been observed for 30 minutes
+          description: The five-minute fleet queue scan has not completed within its schedule and timeout allowance, so backlog and age signals may be stale.
+          runbook: docs/operators/observability-runbook.md#notification-queue-backlog-and-age
+
+      - alert: DosvitNotificationQueueBacklogHigh
+        expr: max(dosvit_notification_queue_ready_backlog) > 100
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: The DOSVIT notification delivery backlog exceeds 100 requests
+          description: More than 100 due notification requests or expired delivery leases remained queued across the municipality fleet for 15 minutes.
+          runbook: docs/operators/observability-runbook.md#notification-queue-backlog-and-age
+
+      - alert: DosvitNotificationQueueOldestReadyTooOld
+        expr: |
+          max(dosvit_notification_queue_ready_backlog) > 0
+          and on()
+          time() - max(dosvit_notification_queue_oldest_ready_seconds) > 900
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: A ready DOSVIT notification has waited more than 15 minutes
+          description: At least one due notification request or expired delivery lease remained ready across consecutive fleet queue scans.
+          runbook: docs/operators/observability-runbook.md#notification-queue-backlog-and-age
+
+  - name: dosvit-search
+    interval: 30s
+    rules:
+      - alert: DosvitSearchIndexRebuildStale
+        expr: |
+          time() - (
+            max by (dosvit_feature_key) (
+              last_over_time(dosvit_jobs_search_index_last_rebuild_success_seconds[7d])
+            )
+            or on(dosvit_feature_key)
+            max by (dosvit_feature_key) (
+              dosvit_jobs_search_index_monitor_started_seconds
+            )
+          ) > 129600
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: DOSVIT {{ $labels.dosvit_feature_key }} search has not rebuilt within 36 hours
+          description: The code-owned feature label identifies a periodic Meilisearch index rebuild that has not completed successfully inside the daily schedule allowance.
+          runbook: docs/operators/observability-runbook.md#search-index-freshness
+
+  - name: dosvit-migrations
+    interval: 30s
+    rules:
+      - alert: DosvitTenantMigrationFailure
+        expr: |
+          sum(
+            increase(dosvit_operation_executions_total{
+              operation_kind="migration",
+              operation_outcome="error"
+            }[15m])
+          ) > 0
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: A DOSVIT tenant fleet migration failed
+          description: A fleet or per-municipality tenant migration reported an error during the last 15 minutes.
+          runbook: docs/operators/observability-runbook.md#tenant-migration-failures
+
+  - name: dosvit-database-pools
+    interval: 30s
+    rules:
+      - alert: DosvitTenantDatabasePoolSaturated
+        expr: |
+          sum by (service_name) (
+            increase(dosvit_database_tenant_pool_events_total{
+              database_pool_event="saturated"
+            }[5m])
+          ) > 0
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: A DOSVIT tenant database pool cache is saturated
+          description: All bounded tenant pool-cache entries were leased and a municipality database request could not acquire capacity.
+          runbook: docs/operators/observability-runbook.md#tenant-database-pool-saturation

@@ -1,0 +1,14 @@
+title = "DOSVIT repository secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exact non-secret identifiers that match the generic key rule"
+regexTarget = "secret"
+regexes = [
+  '''^02-low-complexity$''',
+  '''^DOSVIT_S3_SECRET_KEY$''',
+  '''^dosvit-appeals-notification-delivery-v1$''',
+  '''^organization/scope$''',
+]

@@ -1,0 +1,72 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dosvit-tenant-fleet-migration
+  labels:
+    app.kubernetes.io/name: dosvit-tenant-fleet-migration
+    app.kubernetes.io/component: database-migration
+  annotations:
+    dosvit.ua/promotion-gate: run-and-verify-before-workload-rollout
+    dosvit.ua/release-order: after-platform-migrations-before-identity-provision
+spec:
+  suspend: true
+  completions: 1
+  parallelism: 1
+  backoffLimit: 0
+  activeDeadlineSeconds: 3600
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: dosvit-tenant-fleet-migration
+        app.kubernetes.io/component: database-migration
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: fleet-migration
+          image: dosvit-api:unconfigured
+          imagePullPolicy: IfNotPresent
+          command:
+            - bun
+            - packages/database/src/run-production-tenant-fleet.ts
+          envFrom:
+            - configMapRef:
+                name: dosvit-fleet-migration-config
+          env:
+            - name: DOSVIT_PLATFORM_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-fleet-migration-secrets
+                  key: DOSVIT_PLATFORM_DATABASE_URL
+            - name: DOSVIT_TENANT_ADMIN_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-fleet-migration-secrets
+                  key: DOSVIT_TENANT_ADMIN_DATABASE_URL
+          volumeMounts:
+            - name: temporary-files
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: temporary-files
+          emptyDir:
+            sizeLimit: 128Mi

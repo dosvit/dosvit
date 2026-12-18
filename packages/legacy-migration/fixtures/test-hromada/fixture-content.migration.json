@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000001",
+  "municipalityKey": "test-hromada",
+  "featureKey": "fixture-content",
+  "source": {
+    "system": "legacy-prisma",
+    "database": "fixture_test_hromada_content_v1",
+    "version": "1.0.0",
+    "exportChecksum": "8db43486133ee4ce3bd2ee307205dbae9e69aab0358f7ffe74855a029c828a01"
+  },
+  "importerVersion": "fixture-content/1",
+  "batchSize": 2
+}

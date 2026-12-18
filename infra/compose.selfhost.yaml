@@ -1,0 +1,126 @@
+# Self-hosted single-server overlay with built-in Traefik reverse proxy,
+# automatic Let's Encrypt TLS, and optional background jobs / search / geocoding.
+#
+# Usage via helper script (recommended, does not require Bun on the host):
+#   ./infra/selfhost.sh init --host hromada.gov.ua --email it@hromada.gov.ua
+#   ./infra/selfhost.sh up
+#
+# Or directly with Docker Compose:
+#   docker compose \
+#     -f infra/compose.yaml \
+#     -f infra/compose.identity.local.yaml \
+#     -f infra/compose.preview.yaml \
+#     -f infra/compose.traefik.yaml \
+#     -f infra/compose.selfhost.yaml \
+#     --profile stack --profile identity-provision up --build -d
+
+networks:
+  dokploy-network:
+    external: false
+    name: ${DEPLOYMENT_NETWORK:-dokploy-network}
+
+services:
+  traefik:
+    profiles:
+      - stack
+    image: traefik:v3.3.4
+    restart: unless-stopped
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=${DEPLOYMENT_NETWORK:-dokploy-network}
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.${DEPLOYMENT_CERT_RESOLVER:-letsencrypt}.acme.email=${DEPLOYMENT_ACME_EMAIL:-admin@${DEPLOYMENT_HOST:-dosvit.orb.local}}
+      - --certificatesresolvers.${DEPLOYMENT_CERT_RESOLVER:-letsencrypt}.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.${DEPLOYMENT_CERT_RESOLVER:-letsencrypt}.acme.httpchallenge.entrypoint=web
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - default
+      - dokploy-network
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - dosvit-traefik-acme:/letsencrypt
+
+  dosvit-api:
+    restart: unless-stopped
+    environment:
+      DOSVIT_MEILISEARCH_URL: ${DOSVIT_MEILISEARCH_URL:-http://meilisearch:7700}
+      DOSVIT_MEILISEARCH_API_KEY: ${DOSVIT_MEILISEARCH_MASTER_KEY:-dosvit-local-search-master-key-not-for-production}
+      DOSVIT_PHOTON_URL: ${DOSVIT_PHOTON_URL:-http://photon:2322}
+
+  public-web:
+    restart: unless-stopped
+
+  admin-web:
+    restart: unless-stopped
+
+  oauth2-proxy:
+    restart: unless-stopped
+
+  logto:
+    restart: unless-stopped
+
+  postgres:
+    restart: unless-stopped
+
+  versity:
+    restart: unless-stopped
+
+  imagor:
+    restart: unless-stopped
+
+  dosvit-jobs:
+    profiles:
+      - jobs
+    build:
+      context: ..
+      target: jobs
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      inngest:
+        condition: service_healthy
+      dosvit-api:
+        condition: service_healthy
+    environment:
+      DOSVIT_POSTGRES_HOST: postgres
+      DOSVIT_POSTGRES_PORT: "5432"
+      DOSVIT_PLATFORM_PASSWORD: ${DOSVIT_PLATFORM_PASSWORD:-dosvit_platform_local}
+      DOSVIT_TEST_TENANT_PASSWORD: ${DOSVIT_TEST_TENANT_PASSWORD:-dosvit_test_hromada_local}
+      DOSVIT_TEST_TENANT_2_PASSWORD: ${DOSVIT_TEST_TENANT_2_PASSWORD:-dosvit_test_veselka_local}
+      DOSVIT_TEST_TENANT_3_PASSWORD: ${DOSVIT_TEST_TENANT_3_PASSWORD:-dosvit_test_obrii_local}
+      INNGEST_DEV: "1"
+      DOSVIT_INNGEST_GATEWAY_URL: ws://inngest:8289/v0/connect
+      DOSVIT_JOBS_HEALTH_HOST: 0.0.0.0
+      DOSVIT_JOBS_HEALTH_PORT: "8091"
+      DOSVIT_MEILISEARCH_URL: http://meilisearch:7700
+      DOSVIT_MEILISEARCH_API_KEY: ${DOSVIT_MEILISEARCH_MASTER_KEY:-dosvit-local-search-master-key-not-for-production}
+      DOSVIT_LOGTO_ENDPOINT: http://logto:3301
+      DOSVIT_LOGTO_API_RESOURCE: ${DOSVIT_LOGTO_API_RESOURCE:?set DOSVIT_LOGTO_API_RESOURCE in infra/.env}
+      DOSVIT_LOGTO_MANAGEMENT_API_RESOURCE: ${DOSVIT_LOGTO_MANAGEMENT_API_RESOURCE:-https://default.logto.app/api}
+      DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID: ${DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID:?set DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID in infra/.env}
+      DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET: ${DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET:?set DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET in infra/.env}
+      DOSVIT_NOTIFICATION_TRANSPORT: ${DOSVIT_NOTIFICATION_TRANSPORT:-capture}
+      DOSVIT_SMTP_HOST: ${DOSVIT_SMTP_HOST:-mailpit}
+      DOSVIT_SMTP_PORT: ${DOSVIT_SMTP_PORT:-1025}
+      DOSVIT_SMTP_SECURE: ${DOSVIT_SMTP_SECURE:-false}
+      DOSVIT_SMTP_FROM_ADDRESS: ${DOSVIT_SMTP_FROM_ADDRESS:-no-reply@dosvit.local}
+      DOSVIT_SMTP_FROM_NAME: ${DOSVIT_SMTP_FROM_NAME:-DOSVIT}
+      DOSVIT_SMTP_USERNAME: ${DOSVIT_SMTP_USERNAME:-}
+      DOSVIT_SMTP_PASSWORD: ${DOSVIT_SMTP_PASSWORD:-}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:8091/health >/dev/null
+      interval: 10s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  dosvit-traefik-acme:
+

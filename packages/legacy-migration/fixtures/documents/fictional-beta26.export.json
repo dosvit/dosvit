@@ -1,0 +1,451 @@
+{
+  "manifest": {
+    "format": "dosvit-documents-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "28000000-0000-4000-8000-000000000001",
+    "featureAssignment": "active",
+    "coreAssignment": {
+      "assignmentId": 280026,
+      "applicationVersionId": 1208,
+      "applicationRegistrationId": "abff072e-7f7d-4131-a01f-51629db64ae3",
+      "slug": "documents",
+      "status": "active",
+      "favorite": true,
+      "migrateFromAssignmentId": null,
+      "createdAt": "2021-08-26T12:46:20.000+03:00",
+      "updatedAt": "2021-08-26T12:48:49.000+03:00"
+    },
+    "sourceDatabase": "fictional_documents_beta26",
+    "sourceVersion": "0.1.1-beta.26",
+    "sourceCommit": "96aa4da1f9a791c68869b61ce13859ada9048852",
+    "sourceRootTree": "dcf74329ab0a99e4a2e4cc5ed00c2e48b5a0458b",
+    "datamodelTreeFingerprint": "a4c0b1e207026d94cde2ccded40060e8b45c04dd",
+    "datamodelBlobFingerprints": {
+      "archive.graphql": "65cb8b58a25cc476a5f9727631c510d0a4b5c528",
+      "attachment.graphql": "f45fed8fdcddf56406731c047d938a2249cee4c7",
+      "category.graphql": "6f48a50d4aa303ac67729cd5b1ce65015527d7d3",
+      "convocation.graphql": "a24c4ef5e42ee2d014f8cba70fda8809a4ac2afa",
+      "document.graphql": "2631fb5a10698b02dc9c60be82d0f083ce7ade6f",
+      "file.graphql": "bd808cb23ec7c36ad11751a241e5fdd6a0ba7e73",
+      "keyword.graphql": "d5cbf62cc24112ca14cdcf56017f6366b1f35bcf",
+      "session.graphql": "7a594cd8a0b7504bf763002ba3ac669f0ee261c3",
+      "status.graphql": "5d174e864f25fcdc0b50bf30d5b3aa7d011db752",
+      "tag.graphql": "cbc1886382db0c961e5218536b3114cf4002a65c",
+      "type.graphql": "db256511c3549278c19a4f4c1ad900a6691edd10"
+    },
+    "capturedAt": "2026-01-15T09:30:00.000+02:00",
+    "sourceTimezone": "Europe/Kyiv",
+    "objectStorageArea": "fictional-documents-objects",
+    "objectCutoff": "2026-01-15T09:00:00.000+02:00",
+    "schemaFingerprint": "d00c9d628cac7953d299a6df85f23e713176b028a475b80f4a3c357c218a8c3d",
+    "tableNames": [
+      "Archive",
+      "ArchiveAttachment",
+      "ArchiveTranslation",
+      "Attachment",
+      "AttachmentTranslation",
+      "Category",
+      "CategoryTranslation",
+      "CcStructureUnit",
+      "Convocation",
+      "Directory",
+      "Document",
+      "DocumentTranslation",
+      "File",
+      "Keyword",
+      "KeywordTranslation",
+      "Session",
+      "Status",
+      "StatusTranslation",
+      "Tag",
+      "TagTranslation",
+      "Type",
+      "TypeTranslation",
+      "_DocumentKeywords",
+      "_DocumentTags",
+      "_RelatedDocuments"
+    ],
+    "abandonedPrefixedTables": [],
+    "sourceCounts": {
+      "Archive": 1,
+      "ArchiveAttachment": 1,
+      "ArchiveTranslation": 1,
+      "Attachment": 1,
+      "AttachmentTranslation": 1,
+      "Category": 1,
+      "CategoryTranslation": 1,
+      "CcStructureUnit": 1,
+      "Convocation": 1,
+      "Directory": 2,
+      "Document": 2,
+      "DocumentTranslation": 2,
+      "File": 4,
+      "Keyword": 1,
+      "KeywordTranslation": 1,
+      "Session": 1,
+      "Status": 1,
+      "StatusTranslation": 1,
+      "Tag": 1,
+      "TagTranslation": 1,
+      "Type": 1,
+      "TypeTranslation": 1,
+      "_DocumentKeywords": 1,
+      "_DocumentTags": 2,
+      "_RelatedDocuments": 1
+    },
+    "recordsChecksum": "203d90e5761a89b21f2f2ff7f7d0ea42ac03dedfedc26340c56392b2a7d82066",
+    "objectsChecksum": "d7fd0d271aceff932d44c74065d4d3cc2fc6821495d431be53afa714ce72952a",
+    "decisionsChecksum": "8de5d90bbb4701e1fa714bf526da75779fdfbdb7a471d3804a6c31469034c986"
+  },
+  "records": {
+    "types": [
+      {
+        "id": "fictional-type-1",
+        "display": "ACTIVE",
+        "color": "#1257a6",
+        "sort": 1,
+        "translations": [
+          {
+            "id": "fictional-type-translation-1",
+            "lang": "uk",
+            "title": "Вигадане рішення",
+            "createdAt": "2021-08-01T10:00:00.000+03:00",
+            "updatedAt": "2021-08-01T10:00:00.000+03:00"
+          }
+        ],
+        "createdAt": "2021-08-01T10:00:00.000+03:00",
+        "updatedAt": "2021-08-01T10:00:00.000+03:00"
+      }
+    ],
+    "statuses": [
+      {
+        "id": "fictional-status-1",
+        "display": "ACTIVE",
+        "color": "#257a41",
+        "translations": [
+          {
+            "id": "fictional-status-translation-1",
+            "lang": "uk",
+            "title": "Вигаданий чинний статус",
+            "createdAt": "2021-08-01T10:01:00.000+03:00",
+            "updatedAt": "2021-08-01T10:01:00.000+03:00"
+          }
+        ],
+        "createdAt": "2021-08-01T10:01:00.000+03:00",
+        "updatedAt": "2021-08-01T10:01:00.000+03:00"
+      }
+    ],
+    "categories": [
+      {
+        "id": "fictional-category-1",
+        "display": "ACTIVE",
+        "sort": 2,
+        "translations": [
+          {
+            "id": "fictional-category-translation-1",
+            "lang": "uk",
+            "title": "Вигадана категорія",
+            "createdAt": "2021-08-01T10:02:00.000+03:00",
+            "updatedAt": "2021-08-01T10:02:00.000+03:00"
+          }
+        ],
+        "createdAt": "2021-08-01T10:02:00.000+03:00",
+        "updatedAt": "2021-08-01T10:02:00.000+03:00"
+      }
+    ],
+    "tags": [
+      {
+        "id": "fictional-tag-1",
+        "display": "ACTIVE",
+        "color": "#9b4dca",
+        "translations": [
+          {
+            "id": "fictional-tag-translation-1",
+            "lang": "uk",
+            "title": "Вигаданий тег",
+            "createdAt": "2021-08-01T10:03:00.000+03:00",
+            "updatedAt": "2021-08-01T10:03:00.000+03:00"
+          }
+        ],
+        "createdAt": "2021-08-01T10:03:00.000+03:00",
+        "updatedAt": "2021-08-01T10:03:00.000+03:00"
+      }
+    ],
+    "keywords": [
+      {
+        "id": "fictional-keyword-1",
+        "translations": [
+          {
+            "id": "fictional-keyword-translation-1",
+            "lang": "uk",
+            "title": "Вигадане ключове слово",
+            "createdAt": "2021-08-01T10:04:00.000+03:00",
+            "updatedAt": "2021-08-01T10:04:00.000+03:00"
+          }
+        ],
+        "createdAt": "2021-08-01T10:04:00.000+03:00",
+        "updatedAt": "2021-08-01T10:04:00.000+03:00"
+      }
+    ],
+    "convocations": [
+      {
+        "id": "fictional-convocation-1",
+        "title": "VIII",
+        "sort": 1,
+        "createdAt": "2021-08-01T10:05:00.000+03:00",
+        "updatedAt": "2021-08-01T10:05:00.000+03:00"
+      }
+    ],
+    "sessions": [
+      {
+        "id": "fictional-session-1",
+        "title": "Сьома сесія",
+        "sort": 7,
+        "convocationId": "fictional-convocation-1",
+        "documentId": "fictional-document-1",
+        "createdAt": "2021-08-01T10:06:00.000+03:00",
+        "updatedAt": "2021-08-01T10:06:00.000+03:00"
+      }
+    ],
+    "documents": [
+      {
+        "id": "fictional-document-1",
+        "number": " № 42 ",
+        "scalarSession": 7,
+        "scalarConvocation": "VIII",
+        "typeId": "fictional-type-1",
+        "statusId": "fictional-status-1",
+        "categoryId": "fictional-category-1",
+        "publishedAt": "2025-06-10T00:00:00.000+03:00",
+        "acceptedAt": "2025-06-11T00:00:00.000+03:00",
+        "expiresAt": "2026-06-11T00:00:00.000+03:00",
+        "display": "ACTIVE",
+        "responsibleScalarId": "fictional-community-unit-legacy",
+        "translations": [
+          {
+            "id": "fictional-document-translation-1",
+            "lang": "uk",
+            "title": "Вигаданий документ із файлами",
+            "createdAt": "2025-06-09T12:00:00.000+03:00",
+            "updatedAt": "2025-06-12T09:00:00.000+03:00"
+          }
+        ],
+        "createdAt": "2025-06-09T12:00:00.000+03:00",
+        "updatedAt": "2025-06-12T09:00:00.000+03:00"
+      },
+      {
+        "id": "fictional-document-2",
+        "number": "",
+        "scalarSession": 8,
+        "scalarConvocation": null,
+        "typeId": "fictional-type-1",
+        "statusId": "fictional-status-1",
+        "categoryId": null,
+        "publishedAt": "2025-07-01T00:00:00.000+03:00",
+        "acceptedAt": null,
+        "expiresAt": null,
+        "display": "INACTIVE",
+        "responsibleScalarId": null,
+        "translations": [
+          {
+            "id": "fictional-document-translation-2",
+            "lang": "uk",
+            "title": "Вигаданий проєкт документа",
+            "createdAt": "2025-06-30T10:00:00.000+03:00",
+            "updatedAt": "2025-06-30T10:00:00.000+03:00"
+          }
+        ],
+        "createdAt": "2025-06-30T10:00:00.000+03:00",
+        "updatedAt": "2025-06-30T10:00:00.000+03:00"
+      }
+    ],
+    "files": [
+      {
+        "id": "fictional-file-main",
+        "path": "fictional/documents/main.pdf",
+        "filename": "vyhadane-rishennia.pdf",
+        "mimetype": "application/pdf",
+        "encoding": "7bit",
+        "legacySize": 49,
+        "archiveAttachmentId": null,
+        "directoryId": null,
+        "attachmentId": null,
+        "documentId": "fictional-document-1",
+        "sourceObject": {
+          "storageArea": "fictional-documents-objects",
+          "objectKey": "beta26/main.pdf",
+          "byteSize": 49,
+          "sha256": "22a5c438370b01e2197963c403098312e77d885e9e7ebac69fc42d2013aa63f8",
+          "detectedMediaType": "application/pdf"
+        },
+        "createdAt": "2025-06-09T12:01:00.000+03:00",
+        "updatedAt": "2025-06-09T12:01:00.000+03:00"
+      },
+      {
+        "id": "fictional-file-attachment",
+        "path": "fictional/documents/attachment.docx",
+        "filename": "dodatok.docx",
+        "mimetype": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "encoding": "7bit",
+        "legacySize": 31,
+        "archiveAttachmentId": null,
+        "directoryId": null,
+        "attachmentId": "fictional-attachment-1",
+        "documentId": null,
+        "sourceObject": {
+          "storageArea": "fictional-documents-objects",
+          "objectKey": "beta26/attachment.docx",
+          "byteSize": 31,
+          "sha256": "944f593182d47f51a06f29653aaf77b24312af582455b8f4a004472b5c602b0c",
+          "detectedMediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        },
+        "createdAt": "2025-06-09T12:02:00.000+03:00",
+        "updatedAt": "2025-06-09T12:02:00.000+03:00"
+      },
+      {
+        "id": "fictional-file-archive",
+        "path": "fictional/documents/archive.pdf",
+        "filename": "arhivnyi-dokument.pdf",
+        "mimetype": "application/pdf",
+        "encoding": "7bit",
+        "legacySize": 47,
+        "archiveAttachmentId": "fictional-archive-attachment-1",
+        "directoryId": null,
+        "attachmentId": null,
+        "documentId": null,
+        "sourceObject": {
+          "storageArea": "fictional-documents-objects",
+          "objectKey": "beta26/archive.pdf",
+          "byteSize": 47,
+          "sha256": "17f7a57374677212c177a020ea7a6287a5cf03a65f63d05def00ac3f608af79c",
+          "detectedMediaType": "application/pdf"
+        },
+        "createdAt": "2024-01-05T11:00:00.000+02:00",
+        "updatedAt": "2024-01-05T11:00:00.000+02:00"
+      },
+      {
+        "id": "fictional-file-directory",
+        "path": "fictional/documents/directory.xls",
+        "filename": "reiestr.xls",
+        "mimetype": "application/vnd.ms-excel",
+        "encoding": "7bit",
+        "legacySize": 30,
+        "archiveAttachmentId": null,
+        "directoryId": "fictional-directory-child",
+        "attachmentId": null,
+        "documentId": null,
+        "sourceObject": {
+          "storageArea": "fictional-documents-objects",
+          "objectKey": "beta26/directory.xls",
+          "byteSize": 30,
+          "sha256": "67397730c1fe4d5d8215cd33894ae20591c8fb35cbf32e5c896e1b4f4d51a82e",
+          "detectedMediaType": "application/vnd.ms-excel"
+        },
+        "createdAt": "2024-01-05T11:01:00.000+02:00",
+        "updatedAt": "2024-01-05T11:01:00.000+02:00"
+      }
+    ],
+    "attachments": [
+      {
+        "id": "fictional-attachment-1",
+        "documentId": "fictional-document-1",
+        "order": 2,
+        "translations": [
+          {
+            "id": "fictional-attachment-translation-1",
+            "lang": "uk",
+            "title": "Вигаданий додаток",
+            "createdAt": "2025-06-09T12:02:00.000+03:00",
+            "updatedAt": "2025-06-09T12:02:00.000+03:00"
+          }
+        ],
+        "createdAt": "2025-06-09T12:02:00.000+03:00",
+        "updatedAt": "2025-06-09T12:02:00.000+03:00"
+      }
+    ],
+    "archives": [
+      {
+        "id": "fictional-archive-1",
+        "slug": "fictional-archive",
+        "year": 2024,
+        "display": "ACTIVE",
+        "order": 1,
+        "translations": [
+          {
+            "id": "fictional-archive-translation-1",
+            "lang": "uk",
+            "title": "Вигаданий архів",
+            "createdAt": "2024-01-01T10:00:00.000+02:00",
+            "updatedAt": "2024-01-01T10:00:00.000+02:00"
+          }
+        ],
+        "createdAt": "2024-01-01T10:00:00.000+02:00",
+        "updatedAt": "2024-01-01T10:00:00.000+02:00"
+      }
+    ],
+    "archiveAttachments": [
+      {
+        "id": "fictional-archive-attachment-1",
+        "archiveId": "fictional-archive-1",
+        "createdAt": "2024-01-05T11:00:00.000+02:00",
+        "updatedAt": "2024-01-05T11:00:00.000+02:00"
+      }
+    ],
+    "directories": [
+      {
+        "id": "fictional-directory-root",
+        "parentId": null,
+        "parentArchiveId": "fictional-archive-1",
+        "order": 0,
+        "createdAt": "2024-01-02T10:00:00.000+02:00",
+        "updatedAt": "2024-01-02T10:00:00.000+02:00"
+      },
+      {
+        "id": "fictional-directory-child",
+        "parentId": "fictional-directory-root",
+        "parentArchiveId": null,
+        "order": 1,
+        "createdAt": "2024-01-03T10:00:00.000+02:00",
+        "updatedAt": "2024-01-03T10:00:00.000+02:00"
+      }
+    ],
+    "responsibleUnits": [
+      {
+        "entityId": "fictional-responsible-mirror-1",
+        "externalId": "fictional-community-unit-legacy",
+        "documentId": "fictional-document-1",
+        "createdAt": "2021-08-01T10:07:00.000+03:00",
+        "updatedAt": "2021-08-01T10:07:00.000+03:00"
+      }
+    ],
+    "documentTags": [
+      { "a": "fictional-document-1", "b": "fictional-tag-1" },
+      { "a": "fictional-document-2", "b": "fictional-tag-1" }
+    ],
+    "documentKeywords": [
+      { "a": "fictional-document-1", "b": "fictional-keyword-1" }
+    ],
+    "relatedDocuments": [
+      { "a": "fictional-document-1", "b": "fictional-document-2" }
+    ]
+  },
+  "decisions": {
+    "relatedDocumentsOrientation": "A_IS_SOURCE_B_IS_TARGET_REVERSE_READ_VERIFIED",
+    "responsibleUnits": [
+      {
+        "externalLegacyId": "fictional-community-unit-legacy",
+        "targetId": "28000000-0000-4000-8000-000000000101",
+        "targetKind": "department",
+        "title": "Вигаданий відділ документів",
+        "slug": "fictional-documents-department"
+      }
+    ],
+    "sessionTitleToScalar": [
+      { "sessionLegacyId": "fictional-session-1", "scalar": 7 }
+    ],
+    "colorMappings": [],
+    "orderMappings": [],
+    "archiveSlugMappings": [],
+    "filelessPublishedDocuments": []
+  }
+}

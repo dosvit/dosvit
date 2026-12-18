@@ -1,0 +1,256 @@
+# Authentication overlay for preview/shared deployments.
+#
+# The base `stack` remains an explicit loopback-only unauthenticated developer
+# mode. This overlay turns the same application images into the authenticated
+# release graph and is always used by the routed Traefik deployment.
+
+x-authenticated-identity-environment: &authenticated-identity-environment
+  DOSVIT_PLATFORM_DATABASE_URL: ${DOSVIT_PLATFORM_DATABASE_URL:?set the TLS-verified platform owner database URL}
+  DOSVIT_LOGTO_ENDPOINT: ${DOSVIT_LOGTO_ENDPOINT:-https://id.dosvit.preview.dev.terion.pro}
+  DOSVIT_LOGTO_API_RESOURCE: ${DOSVIT_LOGTO_API_RESOURCE:?set the DOSVIT Logto API resource indicator}
+  DOSVIT_LOGTO_MANAGEMENT_API_RESOURCE: ${DOSVIT_LOGTO_MANAGEMENT_API_RESOURCE:-https://default.logto.app/api}
+  DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID: ${DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID:?set the Logto Management API client ID}
+  DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET: ${DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET:?set the Logto Management API client secret}
+  DOSVIT_LOGTO_PUBLIC_APPLICATION_ID: ${DOSVIT_LOGTO_PUBLIC_APPLICATION_ID:?set the public Logto application ID}
+  DOSVIT_LOGTO_ADMIN_APPLICATION_ID: ${DOSVIT_LOGTO_ADMIN_APPLICATION_ID:?set the oauth2-proxy Logto application ID}
+  DOSVIT_LOGTO_PUBLIC_REDIRECT_URIS: ${DOSVIT_LOGTO_PUBLIC_REDIRECT_URIS:?set exact public callback URIs}
+  DOSVIT_LOGTO_PUBLIC_POST_LOGOUT_REDIRECT_URIS: ${DOSVIT_LOGTO_PUBLIC_POST_LOGOUT_REDIRECT_URIS:?set exact public logout URIs}
+  DOSVIT_LOGTO_ADMIN_REDIRECT_URIS: ${DOSVIT_LOGTO_ADMIN_REDIRECT_URIS:?set exact admin callback URIs}
+  DOSVIT_LOGTO_ADMIN_POST_LOGOUT_REDIRECT_URIS: ${DOSVIT_LOGTO_ADMIN_POST_LOGOUT_REDIRECT_URIS:?set exact admin logout URIs}
+  DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID: ${DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID:?set the immutable DOSVIT system organization ID}
+  DOSVIT_IDENTITY_MUNICIPALITY_IDS: ${DOSVIT_IDENTITY_MUNICIPALITY_IDS:?set the explicit production municipality UUID list}
+  DOSVIT_PROVISION_OPERATOR_ID: ${DOSVIT_PROVISION_OPERATOR_ID:?set the provisioning operator UUID}
+  DOSVIT_PROVISION_OPERATOR_SUBJECT: ${DOSVIT_PROVISION_OPERATOR_SUBJECT:?set the provisioning operator Logto subject}
+  DOSVIT_PROVISION_OPERATOR_ORGANIZATION_ID: ${DOSVIT_PROVISION_OPERATOR_ORGANIZATION_ID:?set the operator organization ID}
+  DOSVIT_PROVISION_OPERATOR_DISPLAY_NAME: ${DOSVIT_PROVISION_OPERATOR_DISPLAY_NAME:-Compose identity release}
+
+x-logto-database-environment: &logto-database-environment
+  DOSVIT_POSTGRES_ADMIN_DATABASE: ${DOSVIT_POSTGRES_ADMIN_DATABASE:-postgres}
+  DOSVIT_POSTGRES_ADMIN_USER: ${DOSVIT_POSTGRES_ADMIN_USER:-postgres}
+  DOSVIT_POSTGRES_ADMIN_PASSWORD: ${DOSVIT_POSTGRES_ADMIN_PASSWORD:?set the PostgreSQL administrator password}
+  DOSVIT_LOGTO_DATABASE: ${DOSVIT_LOGTO_DATABASE:-dosvit_logto}
+  DOSVIT_LOGTO_DATABASE_USER: ${DOSVIT_LOGTO_DATABASE_USER:-dosvit_logto}
+  DOSVIT_LOGTO_DATABASE_PASSWORD: ${DOSVIT_LOGTO_DATABASE_PASSWORD:?set the dedicated Logto database password}
+
+services:
+  logto-database-bootstrap:
+    profiles: [stack]
+    image: postgres:17-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *logto-database-environment
+      DOSVIT_LOGTO_DATABASE_LIFECYCLE: bootstrap
+    command: ["/opt/dosvit/logto-database-lifecycle.sh"]
+    restart: "no"
+    volumes:
+      - ./logto-database-lifecycle.sh:/opt/dosvit/logto-database-lifecycle.sh:ro
+
+  platform-migration:
+    profiles: [stack]
+    build:
+      context: ..
+      target: seed
+    depends_on:
+      logto-database-bootstrap:
+        condition: service_completed_successfully
+    command: ["bun", "infra/run-platform-migrations.ts"]
+    environment:
+      DOSVIT_PLATFORM_DATABASE_URL: ${DOSVIT_PLATFORM_DATABASE_URL:?set the TLS-verified platform owner database URL}
+    restart: "no"
+
+  logto-migration:
+    profiles: [stack]
+    image: svhd/logto:1.39.0
+    depends_on:
+      platform-migration:
+        condition: service_completed_successfully
+    entrypoint: ["npm"]
+    command: ["run", "cli", "db", "seed", "--", "--swe"]
+    environment:
+      DB_URL: postgresql://${DOSVIT_LOGTO_DATABASE_USER:-dosvit_logto}:${DOSVIT_LOGTO_DATABASE_PASSWORD:?set the dedicated Logto database password}@postgres:5432/${DOSVIT_LOGTO_DATABASE:-dosvit_logto}
+    restart: "no"
+
+  logto-database-lockdown:
+    profiles: [stack]
+    image: postgres:17-alpine
+    depends_on:
+      logto-migration:
+        condition: service_completed_successfully
+    environment:
+      <<: *logto-database-environment
+      DOSVIT_LOGTO_DATABASE_LIFECYCLE: lockdown
+    command: ["/opt/dosvit/logto-database-lifecycle.sh"]
+    restart: "no"
+    volumes:
+      - ./logto-database-lifecycle.sh:/opt/dosvit/logto-database-lifecycle.sh:ro
+
+  logto:
+    profiles: [identity, stack]
+    depends_on:
+      logto-database-lockdown:
+        condition: service_completed_successfully
+    environment:
+      DB_URL: postgresql://${DOSVIT_LOGTO_DATABASE_USER:-dosvit_logto}:${DOSVIT_LOGTO_DATABASE_PASSWORD:?set the dedicated Logto database password}@postgres:5432/${DOSVIT_LOGTO_DATABASE:-dosvit_logto}
+      ENDPOINT: ${DOSVIT_LOGTO_ENDPOINT:-https://id.dosvit.preview.dev.terion.pro}
+      ADMIN_ENDPOINT: ${DOSVIT_LOGTO_ADMIN_ENDPOINT:-http://logto:3302}
+      PORT: "3301"
+      ADMIN_PORT: "3302"
+      TRUST_PROXY_HEADER: "1"
+    ports: !override []
+
+  identity-dry-run:
+    profiles: [stack]
+    build:
+      context: ..
+      target: seed
+    depends_on:
+      logto:
+        condition: service_healthy
+    command: ["bun", "packages/database/src/provision-logto-identity.ts"]
+    environment:
+      <<: *authenticated-identity-environment
+    restart: "no"
+
+  identity-apply:
+    profiles: [stack]
+    build:
+      context: ..
+      target: seed
+    depends_on:
+      identity-dry-run:
+        condition: service_completed_successfully
+    command:
+      - bun
+      - packages/database/src/provision-logto-identity.ts
+      - --apply
+      - --confirm
+      - RECONCILE_DOSVIT_LOGTO_IDENTITY
+    environment:
+      <<: *authenticated-identity-environment
+    restart: "no"
+
+  identity-unchanged:
+    profiles: [stack]
+    build:
+      context: ..
+      target: seed
+    depends_on:
+      identity-apply:
+        condition: service_completed_successfully
+    entrypoint: ["sh", "-ec"]
+    command:
+      - >-
+        output="$$(bun packages/database/src/provision-logto-identity.ts
+        --apply --confirm RECONCILE_DOSVIT_LOGTO_IDENTITY)";
+        printf '%s\n' "$$output";
+        printf '%s\n' "$$output" | grep -F '"status":"succeeded"' >/dev/null;
+        printf '%s\n' "$$output" | grep -F '"outcome":"unchanged"' >/dev/null
+    environment:
+      <<: *authenticated-identity-environment
+    restart: "no"
+
+  seed:
+    depends_on:
+      identity-unchanged:
+        condition: service_completed_successfully
+    command: ["bun", "packages/database/src/run-production-tenant-fleet.ts"]
+    environment:
+      DOSVIT_PLATFORM_DATABASE_URL: ${DOSVIT_PLATFORM_DATABASE_URL:?set the TLS-verified platform runtime database URL}
+      DOSVIT_TENANT_DATABASE_CREDENTIALS_FILE: /run/secrets/dosvit-tenant-databases.json
+      DOSVIT_TENANT_DATABASE_MAX_CACHED_POOLS: ${DOSVIT_TENANT_DATABASE_MAX_CACHED_POOLS:-16}
+    volumes:
+      - ${DOSVIT_TENANT_DATABASE_CREDENTIALS_FILE:?set the host path to the tenant database credential document}:/run/secrets/dosvit-tenant-databases.json:ro
+
+  dosvit-api:
+    environment:
+      DOSVIT_DATABASE_RUNTIME: production
+      DOSVIT_PLATFORM_DATABASE_URL: ${DOSVIT_PLATFORM_DATABASE_URL:?set the TLS-verified platform runtime database URL}
+      DOSVIT_TENANT_DATABASE_CREDENTIALS_FILE: /run/secrets/dosvit-tenant-databases.json
+      DOSVIT_TENANT_DATABASE_MAX_CACHED_POOLS: ${DOSVIT_TENANT_DATABASE_MAX_CACHED_POOLS:-16}
+      DOSVIT_LOGTO_ENDPOINT: ${DOSVIT_LOGTO_ENDPOINT:-https://id.dosvit.preview.dev.terion.pro}
+      DOSVIT_LOGTO_API_RESOURCE: ${DOSVIT_LOGTO_API_RESOURCE:?set the DOSVIT Logto API resource indicator}
+      DOSVIT_LOGTO_ADMIN_APPLICATION_ID: ${DOSVIT_LOGTO_ADMIN_APPLICATION_ID:?set the oauth2-proxy Logto application ID}
+      DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID: ${DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID:?set the immutable DOSVIT system organization ID}
+      DOSVIT_LOGTO_MANAGEMENT_API_RESOURCE: ${DOSVIT_LOGTO_MANAGEMENT_API_RESOURCE:-https://default.logto.app/api}
+      DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID: ${DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID:?set the Logto Management API client ID}
+      DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET: ${DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET:?set the Logto Management API client secret}
+    volumes:
+      - ${DOSVIT_TENANT_DATABASE_CREDENTIALS_FILE:?set the host path to the tenant database credential document}:/run/secrets/dosvit-tenant-databases.json:ro
+
+  public-web:
+    build:
+      args:
+        DOSVIT_PUBLIC_AUTH_ENABLED: "true"
+    environment:
+      DOSVIT_PUBLIC_AUTH_ENABLED: "true"
+      DOSVIT_LOGTO_ENDPOINT: ${DOSVIT_LOGTO_ENDPOINT:-https://id.dosvit.preview.dev.terion.pro}
+      DOSVIT_LOGTO_API_RESOURCE: ${DOSVIT_LOGTO_API_RESOURCE:?set the DOSVIT Logto API resource indicator}
+      DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID: ${DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID:?set the immutable DOSVIT system organization ID}
+      DOSVIT_PUBLIC_PUBLIC_ORIGIN: ${DOSVIT_PUBLIC_PUBLIC_ORIGIN:?set the exact public HTTPS origin}
+      DOSVIT_PUBLIC_LOGTO_APP_ID: ${DOSVIT_LOGTO_PUBLIC_APPLICATION_ID:?set the public Logto application ID}
+      DOSVIT_PUBLIC_LOGTO_APP_SECRET: ${DOSVIT_PUBLIC_LOGTO_APP_SECRET:?set the public Logto application secret}
+      DOSVIT_PUBLIC_LOGTO_COOKIE_ENCRYPTION_KEY: ${DOSVIT_PUBLIC_LOGTO_COOKIE_ENCRYPTION_KEY:?set a dedicated random public session key}
+
+  admin-web:
+    build:
+      args:
+        DOSVIT_ADMIN_AUTH_ENABLED: "true"
+    environment:
+      DOSVIT_ADMIN_AUTH_ENABLED: "true"
+    ports: !override []
+
+  oauth2-proxy:
+    profiles: [stack]
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.4
+    depends_on:
+      admin-web:
+        condition: service_healthy
+      identity-unchanged:
+        condition: service_completed_successfully
+    environment:
+      OAUTH2_PROXY_PROVIDER: oidc
+      OAUTH2_PROXY_OIDC_ISSUER_URL: ${DOSVIT_LOGTO_ENDPOINT:-https://id.dosvit.preview.dev.terion.pro}/oidc
+      OAUTH2_PROXY_CLIENT_ID: ${DOSVIT_LOGTO_ADMIN_APPLICATION_ID:?set the oauth2-proxy Logto application ID}
+      OAUTH2_PROXY_CLIENT_SECRET: ${DOSVIT_LOGTO_ADMIN_APPLICATION_SECRET:?set the oauth2-proxy Logto application secret}
+      OAUTH2_PROXY_COOKIE_SECRET: ${DOSVIT_OAUTH2_PROXY_COOKIE_SECRET:?set a 16, 24, or 32-byte base64 cookie secret}
+      OAUTH2_PROXY_COOKIE_SECURE: "true"
+      OAUTH2_PROXY_COOKIE_HTTPONLY: "true"
+      OAUTH2_PROXY_COOKIE_SAMESITE: lax
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
+      OAUTH2_PROXY_REDIRECT_URL: ${DOSVIT_ADMIN_PUBLIC_ORIGIN:?set the exact admin HTTPS origin}/oauth2/callback
+      OAUTH2_PROXY_REVERSE_PROXY: "true"
+      OAUTH2_PROXY_SCOPE: openid profile email offline_access urn:logto:scope:organizations urn:logto:scope:organization_roles
+      # The API verifies the ID token this proxy forwards, expiry included, and
+      # Logto's expire after an hour. Refreshing well inside that window keeps
+      # a working session working; without it every request failed an hour in
+      # until the browser's cookies were cleared. `offline_access` above is what
+      # makes Logto issue the refresh token this relies on.
+      OAUTH2_PROXY_COOKIE_REFRESH: 5m
+      OAUTH2_PROXY_COOKIE_EXPIRE: 8h
+      # One CSRF cookie per sign-in attempt rather than one shared cookie that
+      # the most recent attempt overwrites. The shared cookie is what produced
+      # "Unable to find a valid CSRF token" on a first sign-in: a background
+      # request started its own attempt while the page's was still at Logto.
+      OAUTH2_PROXY_COOKIE_CSRF_PER_REQUEST: "true"
+      # RPC calls are made by script, which cannot follow a redirect to the
+      # identity provider. Answering them 401 leaves the sign-in to the page,
+      # and stops them from starting sign-in attempts of their own.
+      OAUTH2_PROXY_API_ROUTES: ^/rpc/
+      OAUTH2_PROXY_PASS_AUTHORIZATION_HEADER: "true"
+      OAUTH2_PROXY_PASS_BASIC_AUTH: "false"
+      OAUTH2_PROXY_PASS_USER_HEADERS: "true"
+      OAUTH2_PROXY_SKIP_AUTH_STRIP_HEADERS: "false"
+      OAUTH2_PROXY_INSECURE_OIDC_SKIP_NONCE: "false"
+      OAUTH2_PROXY_UPSTREAMS: http://admin-web:3000
+      OAUTH2_PROXY_WHITELIST_DOMAINS: ${DOSVIT_ADMIN_WHITELIST_DOMAINS:?set exact admin redirect domains}
+    ports:
+      - "127.0.0.1:${DOSVIT_OAUTH2_PROXY_PORT:-4180}:4180"
+    healthcheck:
+      test: ["CMD", "/bin/oauth2-proxy", "--version"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 5s

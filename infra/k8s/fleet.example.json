@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "apiHostname": "api.dosvit.example.com",
+  "identityHostname": "id.dosvit.preview.dev.terion.pro",
+  "logtoPublicApplicationId": "dosvit-public-preview",
+  "logtoAdminApplicationId": "dosvit-admin-oauth2-proxy-preview",
+  "logtoAdminIdTokenAudience": "dosvit-admin-oauth2-proxy-preview",
+  "logtoSystemOrganizationId": "dosvit-system-preview",
+  "municipalities": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "key": "veselka",
+      "primaryHostname": "veselka.dosvit.example.com",
+      "publicHostnames": [
+        "veselka.dosvit.example.com",
+        "www.veselka.dosvit.example.com"
+      ],
+      "adminHostname": "veselka.admin.dosvit.example.com"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "key": "obrii",
+      "primaryHostname": "obrii.dosvit.example.com",
+      "publicHostnames": ["obrii.dosvit.example.com"],
+      "adminHostname": "obrii.admin.dosvit.example.com"
+    }
+  ]
+}

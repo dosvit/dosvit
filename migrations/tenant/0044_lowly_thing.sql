@@ -1,0 +1,5 @@
+ALTER TABLE "petition_outbox_intents" DROP CONSTRAINT "petition_outbox_intents_timestamp_check";--> statement-breakpoint
+ALTER TABLE "petition_outbox_intents" ADD COLUMN "processed_at" timestamp with time zone;--> statement-breakpoint
+CREATE INDEX "petition_outbox_intents_deadline_queue_index" ON "petition_outbox_intents" USING btree ("available_at","id") WHERE "petition_outbox_intents"."kind" = 'deadline-evaluation' and "petition_outbox_intents"."processed_at" is null;--> statement-breakpoint
+ALTER TABLE "petition_outbox_intents" ADD CONSTRAINT "petition_outbox_intents_timestamp_check" CHECK ("petition_outbox_intents"."available_at" >= "petition_outbox_intents"."created_at"
+        and ("petition_outbox_intents"."processed_at" is null or "petition_outbox_intents"."processed_at" >= "petition_outbox_intents"."created_at"));

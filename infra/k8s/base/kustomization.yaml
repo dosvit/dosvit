@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dosvit
+resources:
+  - namespace.yaml
+  - configmaps.yaml
+  - api.yaml
+  - jobs.yaml
+  - public-web.yaml
+  - admin-web.yaml
+  - logto.yaml
+  - oauth2-proxy.yaml
+  - ingresses.yaml
+  - fleet-migration-job.yaml
+  - identity-provision-job.yaml
+  - network-policies.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: dosvit
+    includeSelectors: false
+images:
+  - name: dosvit-api
+    newName: registry.example.invalid/dosvit/api
+    newTag: sha-replace-me
+  - name: dosvit-jobs
+    newName: registry.example.invalid/dosvit/jobs
+    newTag: sha-replace-me
+  - name: dosvit-public-web
+    newName: registry.example.invalid/dosvit/public-web
+    newTag: sha-replace-me
+  - name: dosvit-admin-web
+    newName: registry.example.invalid/dosvit/admin-web
+    newTag: sha-replace-me

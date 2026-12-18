@@ -1,0 +1,20 @@
+export const petitionsFeatureDefinition = {
+  key: 'petitions',
+  label: 'Електронні петиції',
+  publicPath: '/petitions',
+  adminPath: '/petitions',
+  objectOwnerFeature: 'petitions',
+  permissions: {
+    submit: 'petitions:submit',
+    sign: 'petitions:sign',
+    readAdmin: 'petitions:read-admin',
+    moderate: 'petitions:moderate',
+    answer: 'petitions:answer',
+    configure: 'petitions:configure',
+    dictionaries: 'petitions:manage-dictionaries',
+    readSigners: 'petitions:read-signers',
+    exportSensitive: 'petitions:export-sensitive',
+    replayNotifications: 'petitions:replay-notifications',
+  },
+  authoritativeLegacyVersions: ['0.1.1-beta.9', '0.1.1-beta.11'],
+} as const

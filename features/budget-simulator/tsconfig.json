@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "types": ["@types/bun", "nuxt", "vue"]
+  },
+  "include": [
+    "definition.ts",
+    "nuxt/**/*.ts",
+    "runtime/**/*.ts",
+    "runtime/**/*.vue"
+  ],
+  "exclude": ["runtime/**/*.test.ts"]
+}

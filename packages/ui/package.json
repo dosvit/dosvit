@@ -1,0 +1,31 @@
+{
+  "name": "@dosvit/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./components/*": "./src/components/*/index.ts",
+    "./filters/*": "./src/filters/*.vue",
+    "./lib/*": "./src/lib/*.ts"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.2",
+    "@vueuse/core": "14.4.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "reka-ui": "2.10.1",
+    "tailwind-merge": "3.6.0"
+  },
+  "peerDependencies": {
+    "vue": "3.5.40"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vue": "3.5.40",
+    "vue-tsc": "^3.2.4"
+  }
+}

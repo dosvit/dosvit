@@ -1,0 +1,18 @@
+/*
+ * DOSVIT design system entry point.
+ * Import order is significant: tokens define the values that base and
+ * primitives consume.
+ *
+ * Base and primitives are assigned to cascade layers. Hosts declare the order
+ * `theme, base, dosvit-base, dosvit-components, components, utilities` before
+ * importing Tailwind, which is the only arrangement correct in both
+ * directions: DOSVIT document defaults have to survive Tailwind's preflight,
+ * and a utility class on a kit component has to still beat a primitive.
+ *
+ * Tokens stay unlayered — custom properties do not participate in the cascade
+ * the way declarations do, and the theme selectors have to reach every layer.
+ */
+@import "@dosvit/design-assets/fonts.css";
+@import "./tokens.css";
+@import "./base.css" layer(dosvit-base);
+@import "./primitives.css" layer(dosvit-components);

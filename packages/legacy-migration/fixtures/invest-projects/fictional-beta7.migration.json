@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000001",
+  "municipalityKey": "test-hromada",
+  "featureKey": "invest-projects",
+  "source": {
+    "system": "legacy-invest-projects-prisma1",
+    "database": "fictional_test_hromada_invest_projects",
+    "version": "2.1.2-beta.7",
+    "exportChecksum": "a54b3b0ba9e32d9645025d8d9f83595834372d3acecb51e3752caa3287e5751c"
+  },
+  "importerVersion": "invest-projects/1",
+  "batchSize": 4
+}

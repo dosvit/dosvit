@@ -1,0 +1,47 @@
+{
+  "name": "@dosvit/enterprises-registry",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./definition": "./definition.ts",
+    "./nuxt/public": "./nuxt/public.ts",
+    "./nuxt/admin": "./nuxt/admin.ts",
+    "./server": "./server/index.ts",
+    "./server/schema": "./server/schema.ts",
+    "./server/test-fixture": "./server/test-fixture.ts"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "typecheck": "bun run typecheck:browser && bun run typecheck:server",
+    "typecheck:browser": "vue-tsc --noEmit -p tsconfig.json",
+    "typecheck:server": "tsc --noEmit -p tsconfig.server.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dosvit/admin-forms": "workspace:*",
+    "@dosvit/contracts": "workspace:*",
+    "@dosvit/geocoding-ui": "workspace:*",
+    "@dosvit/localization": "workspace:*",
+    "@dosvit/map-ui": "workspace:*",
+    "@dosvit/nuxt-orpc": "workspace:*",
+    "@dosvit/search-meilisearch": "workspace:*",
+    "@dosvit/stored-objects": "workspace:*",
+    "@dosvit/ui": "workspace:*",
+    "@nuxt/kit": "4.5.1",
+    "@orpc/server": "1.14.13",
+    "drizzle-orm": "^0.45.2"
+  },
+  "peerDependencies": {
+    "nuxt": "4.5.1",
+    "vue": "3.5.40",
+    "vue-router": "5.2.0"
+  },
+  "devDependencies": {
+    "nuxt": "4.5.1",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.10",
+    "vue": "3.5.40",
+    "vue-tsc": "^3.2.4"
+  }
+}

@@ -1,0 +1,900 @@
+/* Cascade order shared with the public host: DOSVIT document defaults survive
+   Tailwind's preflight, and a utility class still beats a primitive. */
+@layer theme,
+  base,
+  dosvit-base,
+  dosvit-components,
+  dosvit-focus,
+  components,
+  utilities;
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@dosvit/design-system/index.css";
+
+/*
+ * Administration host stylesheet.
+ *
+ * Design tokens, document defaults and the shared component vocabulary live in
+ * @dosvit/design-system. This file only contains the administration chrome —
+ * module rail, topbar, dashboard — plus the Nuxt UI bridge.
+ */
+
+/* Nuxt UI reads these names; map them onto the DOSVIT semantic layer so a
+   Nuxt UI control and a feature-authored surface cannot drift apart. */
+:root {
+  --ui-radius: var(--dv-radius-sm);
+  --ui-primary: var(--dv-accent);
+  --ui-secondary: var(--dv-warning);
+  --ui-success: var(--dv-success);
+  --ui-info: var(--dv-info);
+  --ui-warning: var(--dv-warning);
+  --ui-error: var(--dv-danger);
+  --ui-bg: var(--dv-canvas);
+  --ui-bg-elevated: var(--dv-surface);
+  --ui-bg-muted: var(--dv-surface-sunken);
+  --ui-border: var(--dv-border);
+  --ui-border-accented: var(--dv-border-strong);
+  --ui-text: var(--dv-text);
+  --ui-text-highlighted: var(--dv-text-strong);
+  --ui-text-toned: var(--dv-text-subtle);
+  --ui-text-muted: var(--dv-text-muted);
+  --ui-text-dimmed: var(--dv-text-muted);
+
+  /* Administration rail. Kept dark for module orientation, but built from the
+     shared neutral ramp instead of one-off greys. */
+  --admin-rail-background: var(--dv-neutral-900);
+  --admin-rail-border: var(--dv-neutral-800);
+  --admin-rail-foreground: var(--dv-neutral-100);
+  --admin-rail-muted: var(--dv-neutral-400);
+  --admin-rail-hover: var(--dv-neutral-800);
+  --admin-rail-width: 264px;
+}
+
+/*
+ * A control fills the form field it belongs to.
+ *
+ * Nuxt UI draws inputs, selects and textareas `inline-flex`, sized to their
+ * content, so inside a full-width field they sat at 150–200px — a title field a
+ * third the width of its column, a slug truncated after twelve characters. A
+ * sweep of every administration route found 93 of them on 35 pages.
+ *
+ * Layered below utilities, and scoped CSS is unlayered, so a control a page
+ * sizes on purpose (`class="w-40"`, a date beside its time) keeps that size.
+ * Buttons are left out: an upload button in a field is not a text box.
+ */
+@layer components {
+  [data-slot="root"][data-orientation]
+    > div
+    > :where(
+      [data-slot="root"],
+      input[data-slot="base"],
+      textarea[data-slot="base"],
+      button[role="combobox"]
+    ) {
+    width: 100%;
+  }
+}
+
+/*
+ * Controls written as plain HTML look like the Nuxt UI ones beside them.
+ *
+ * Several features build forms from native `<select>`, `<input>` and
+ * `<textarea>`: 58 selects and 94 inputs on 30 pages, each styled by its page or
+ * not at all — OS popups, 42px boxes next to 32px ones, hairline borders next to
+ * rings. This restates Nuxt UI's measurements (32px, 6px × 10px, 9px radius,
+ * 14/20 type, accented edge) for any native control that has not been given a
+ * look of its own. In the base layer, so every page rule still wins; a border
+ * rather than Nuxt UI's inset ring, so a page that sets its own border replaces
+ * this one instead of doubling it.
+ */
+@layer dosvit-base {
+  :where(
+    select,
+    textarea,
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"],
+      [type="range"],
+      [type="color"],
+      [type="hidden"],
+      [type="submit"],
+      [type="button"],
+      [type="reset"],
+      [type="image"]
+    )
+  ):not([data-slot]) {
+    box-sizing: border-box;
+    min-height: 2rem;
+    padding: 5px 9px;
+    border: 1px solid var(--ui-border-accented);
+    border-radius: calc(var(--ui-radius) * 1.5);
+    background-color: var(--ui-bg);
+    color: var(--ui-text-highlighted);
+    font: inherit;
+    font-size: var(--dv-text-sm);
+    line-height: 1.25rem;
+  }
+
+  /*
+   * The native arrow stays. A drawn chevron needs `appearance: none`, and a
+   * page that restates `background` then wipes the chevron while the native
+   * arrow stays hidden — a select that no longer looks like one.
+   */
+  :where(select):not([data-slot], [multiple]) {
+    padding-right: 4px;
+  }
+
+  :where(select, textarea, input):not([data-slot]):disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+  }
+
+  /*
+   * Checkboxes and radios in the brand colour. Left to `auto`, Chromium takes
+   * the operating system's accent, so the same page rendered orange on one
+   * machine and grey on the next.
+   */
+  :where(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--ui-primary);
+  }
+}
+
+/*
+ * Nuxt UI's soft and subtle variants paint text on a 10–25% tint of a semantic
+ * colour. Those tints sit close enough to paper that both the muted ink and the
+ * brand accent land just under 4.5:1 on them — 4.26:1 and 4.39:1 measured. A
+ * tinted surface therefore restates its ink one step darker. Backgrounds are
+ * left alone; only the ink moves.
+ */
+:where(
+  [class*="bg-primary/1"],
+  [class*="bg-primary/2"],
+  [class*="bg-secondary/1"],
+  [class*="bg-secondary/2"],
+  [class*="bg-success/1"],
+  [class*="bg-success/2"],
+  [class*="bg-info/1"],
+  [class*="bg-info/2"],
+  [class*="bg-warning/1"],
+  [class*="bg-warning/2"],
+  [class*="bg-error/1"],
+  [class*="bg-error/2"]
+) {
+  --ui-text-muted: var(--dv-text-subtle);
+  --ui-text-dimmed: var(--dv-text-subtle);
+}
+
+/* Muted ink is usually inherited from an ancestor, so remapping the token on
+   the tint alone does not reach it. Surfaces that state their own ink through
+   a `text-*` utility are left to the rules below. */
+:where(
+  [class*="bg-primary/1"],
+  [class*="bg-primary/2"],
+  [class*="bg-secondary/1"],
+  [class*="bg-secondary/2"],
+  [class*="bg-success/1"],
+  [class*="bg-success/2"],
+  [class*="bg-info/1"],
+  [class*="bg-info/2"],
+  [class*="bg-warning/1"],
+  [class*="bg-warning/2"],
+  [class*="bg-error/1"],
+  [class*="bg-error/2"]
+):not([class*="text-"]) {
+  color: var(--dv-text-subtle);
+}
+
+/*
+ * Same surfaces, semantic ink: a status colour is calibrated against paper, and
+ * on a tint of itself it loses roughly a tenth of its contrast. Mixing it
+ * toward the page ink recovers that in both colour schemes — on a dark scheme
+ * the page ink is light, so the same rule lightens instead of darkening.
+ */
+:where([class*="bg-primary/1"], [class*="bg-primary/2"]).text-primary,
+:where([class*="bg-primary/1"], [class*="bg-primary/2"]) .text-primary {
+  color: var(--dv-accent-hover);
+}
+
+:where([class*="bg-success/1"], [class*="bg-success/2"]).text-success,
+:where([class*="bg-success/1"], [class*="bg-success/2"]) .text-success {
+  color: color-mix(in oklab, var(--dv-success) 74%, var(--dv-text));
+}
+
+:where([class*="bg-warning/1"], [class*="bg-warning/2"]).text-warning,
+:where([class*="bg-warning/1"], [class*="bg-warning/2"]) .text-warning {
+  color: color-mix(in oklab, var(--dv-warning) 74%, var(--dv-text));
+}
+
+:where([class*="bg-info/1"], [class*="bg-info/2"]).text-info,
+:where([class*="bg-info/1"], [class*="bg-info/2"]) .text-info {
+  color: color-mix(in oklab, var(--dv-info) 74%, var(--dv-text));
+}
+
+:where([class*="bg-error/1"], [class*="bg-error/2"]).text-error,
+:where([class*="bg-error/1"], [class*="bg-error/2"]) .text-error {
+  color: color-mix(in oklab, var(--dv-danger) 74%, var(--dv-text));
+}
+
+:where([class*="bg-secondary/1"], [class*="bg-secondary/2"]).text-secondary,
+:where([class*="bg-secondary/1"], [class*="bg-secondary/2"]) .text-secondary {
+  color: color-mix(in oklab, var(--dv-warning) 74%, var(--dv-text));
+}
+
+html,
+body,
+#__nuxt {
+  min-height: 100%;
+}
+
+body {
+  background: var(--dv-canvas);
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--dv-space-2);
+  left: var(--dv-space-2);
+  z-index: 1000;
+  padding: var(--dv-space-3) var(--dv-space-4);
+  color: var(--dv-text-inverse);
+  background: var(--dv-surface-inverse);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--dv-space-4)));
+}
+
+.skip-link:focus-visible {
+  color: var(--dv-text-inverse);
+  transform: translateY(0);
+}
+
+/* ========================================================== bootstrap */
+
+.admin-bootstrap-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: var(--dv-space-8) var(--dv-gutter);
+  background: var(--dv-canvas);
+}
+
+.admin-bootstrap-card {
+  width: min(100%, 34rem);
+  border-radius: var(--dv-radius-md);
+  box-shadow: var(--dv-shadow-md);
+}
+
+.admin-bootstrap-card h1 {
+  margin-bottom: var(--dv-space-2);
+  font-size: var(--dv-text-xl);
+}
+
+.admin-bootstrap-card p {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-sm);
+}
+
+.admin-bootstrap-card__heading {
+  display: flex;
+  gap: var(--dv-space-4);
+  align-items: center;
+}
+
+.admin-bootstrap-card__mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  border-radius: var(--dv-radius-sm);
+}
+
+.admin-bootstrap-card__title {
+  width: 14rem;
+  height: var(--dv-space-4);
+  margin-bottom: var(--dv-space-2);
+}
+
+.admin-bootstrap-card__description {
+  width: 18rem;
+  max-width: 100%;
+  height: var(--dv-space-3);
+}
+
+.admin-bootstrap-card__lines {
+  display: grid;
+  gap: var(--dv-space-3);
+  margin-top: var(--dv-space-6);
+}
+
+.admin-bootstrap-card__lines > * {
+  height: var(--dv-space-4);
+}
+
+.admin-bootstrap-card__lines > :nth-child(2) {
+  width: 78%;
+}
+
+.admin-bootstrap-card__lines > :nth-child(3) {
+  width: 56%;
+}
+
+/* ============================================================== shell */
+
+.admin-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: var(--admin-rail-width) minmax(0, 1fr);
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  color: var(--admin-rail-foreground);
+  background: var(--admin-rail-background);
+}
+
+.admin-brand {
+  display: flex;
+  min-height: var(--dv-space-16);
+  gap: var(--dv-space-3);
+  align-items: center;
+  padding-inline: var(--dv-space-5);
+  color: var(--admin-rail-foreground);
+  border-bottom: 1px solid var(--admin-rail-border);
+  text-decoration: none;
+}
+
+.admin-brand:hover {
+  color: var(--admin-rail-foreground);
+}
+
+.admin-brand__logo {
+  width: 72px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.admin-brand small {
+  display: block;
+  color: var(--admin-rail-muted);
+  font-size: var(--dv-text-2xs);
+}
+
+.admin-menu-toggle {
+  display: none;
+  min-height: 2.25rem;
+  gap: var(--dv-space-2);
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--dv-space-3);
+  color: var(--admin-rail-foreground);
+  background: var(--admin-rail-hover);
+  border: 1px solid var(--admin-rail-border);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  cursor: pointer;
+}
+
+.admin-menu-toggle > span:last-child {
+  display: grid;
+  place-items: center;
+  font-size: var(--dv-text-lg);
+  line-height: 1;
+}
+
+/* ========================================================= module rail */
+
+.admin-nav {
+  min-height: 0;
+  flex: 1;
+  padding: var(--dv-space-4) var(--dv-space-3);
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+}
+
+.admin-nav p {
+  margin: var(--dv-space-5) var(--dv-space-2) var(--dv-space-2);
+  color: var(--admin-rail-muted);
+  font-size: var(--dv-text-2xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-caps);
+  text-transform: uppercase;
+}
+
+.admin-nav p:first-child {
+  margin-top: 0;
+}
+
+.admin-nav a {
+  display: flex;
+  gap: var(--dv-space-3);
+  align-items: center;
+  padding: var(--dv-space-2) var(--dv-space-3);
+  color: var(--admin-rail-foreground);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-medium);
+  text-decoration: none;
+  transition:
+    color var(--dv-duration-fast) var(--dv-ease),
+    background var(--dv-duration-fast) var(--dv-ease);
+}
+
+.admin-nav__link {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.admin-nav a:hover {
+  color: var(--dv-neutral-0);
+  background: var(--admin-rail-hover);
+}
+
+.admin-nav a.router-link-active {
+  color: var(--dv-neutral-0);
+  background: var(--dv-accent);
+  font-weight: var(--dv-weight-semibold);
+}
+
+.admin-nav a span {
+  width: var(--dv-space-5);
+  color: var(--admin-rail-muted);
+  font-size: var(--dv-text-md);
+  text-align: center;
+}
+
+.admin-nav a:hover span,
+.admin-nav a.router-link-active span {
+  color: inherit;
+}
+
+.admin-sidebar__municipality {
+  display: flex;
+  gap: var(--dv-space-3);
+  align-items: center;
+  padding: var(--dv-space-4) var(--dv-space-5);
+  border-top: 1px solid var(--admin-rail-border);
+}
+
+.admin-sidebar__avatar {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--dv-accent-contrast);
+  background: var(--dv-accent);
+  border-radius: var(--dv-radius-pill);
+  font-size: var(--dv-text-2xs);
+  font-weight: var(--dv-weight-bold);
+}
+
+.admin-sidebar__municipality strong,
+.admin-sidebar__municipality small {
+  display: block;
+}
+
+.admin-sidebar__municipality strong {
+  font-size: var(--dv-text-xs);
+}
+
+.admin-sidebar__municipality small {
+  margin-top: 2px;
+  color: var(--admin-rail-muted);
+  font-size: var(--dv-text-2xs);
+}
+
+/* =========================================================== workspace */
+
+.admin-workspace {
+  min-width: 0;
+}
+
+.admin-topbar {
+  display: flex;
+  min-width: 0;
+  min-height: 3.5rem;
+  gap: var(--dv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--dv-space-8);
+  background: var(--dv-surface);
+  border-bottom: 1px solid var(--dv-border);
+}
+
+.admin-topbar__context {
+  display: flex;
+  min-width: 0;
+  gap: var(--dv-space-2);
+  align-items: center;
+}
+
+.admin-topbar__context > span:last-child {
+  overflow: hidden;
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-topbar__municipality {
+  text-align: right;
+}
+
+.admin-topbar__right {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--dv-space-4);
+  align-items: center;
+}
+
+.admin-topbar__municipality strong,
+.admin-topbar__municipality small {
+  display: block;
+}
+
+.admin-topbar__municipality strong {
+  font-size: var(--dv-text-xs);
+}
+
+.admin-topbar__municipality small {
+  margin-top: 2px;
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-2xs);
+}
+
+.admin-content {
+  padding: var(--dv-space-8);
+  scroll-margin-top: var(--dv-space-4);
+}
+
+/* =========================================================== dashboard */
+
+.dashboard {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+}
+
+.dashboard__heading {
+  display: flex;
+  gap: var(--dv-space-6);
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-bottom: var(--dv-space-5);
+  margin-bottom: var(--dv-space-6);
+  border-bottom: 1px solid var(--dv-border);
+}
+
+.dashboard__heading p,
+.dashboard-modules__header p {
+  margin-bottom: var(--dv-space-2);
+  color: var(--dv-accent);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-caps);
+  text-transform: uppercase;
+}
+
+.dashboard__heading h1 {
+  margin-bottom: var(--dv-space-2);
+  font-size: var(--dv-title-page);
+}
+
+.dashboard__heading > div > span {
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-sm);
+}
+
+.dashboard__date {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+}
+
+.dashboard__summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dv-space-4);
+  margin-bottom: var(--dv-space-8);
+}
+
+.dashboard-summary-card {
+  min-width: 0;
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius-md);
+  box-shadow: var(--dv-shadow-xs);
+}
+
+.dashboard-summary-card > div,
+.dashboard-summary-card [data-slot="body"] {
+  display: grid;
+  gap: var(--dv-space-2);
+  align-content: space-between;
+  min-height: 7rem;
+  padding: var(--dv-space-5);
+}
+
+.dashboard-summary-card span:first-child {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-wide);
+  text-transform: uppercase;
+}
+
+.dashboard-summary-card strong {
+  font-size: var(--dv-text-2xl);
+  letter-spacing: var(--dv-tracking-tight);
+}
+
+.dashboard-summary-card small {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+  line-height: var(--dv-leading-snug);
+}
+
+.dashboard__active {
+  display: inline-flex;
+  width: fit-content;
+  gap: var(--dv-space-2);
+  align-items: center;
+  color: var(--dv-success);
+  font-size: var(--dv-text-xl);
+  font-weight: var(--dv-weight-bold);
+}
+
+.dashboard__modules {
+  overflow: hidden;
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius-md);
+  box-shadow: var(--dv-shadow-xs);
+}
+
+.dashboard__modules > [data-slot="header"],
+.dashboard__modules > [data-slot="body"] {
+  padding: 0;
+}
+
+.dashboard-modules__header {
+  display: flex;
+  gap: var(--dv-space-4);
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: var(--dv-space-5);
+  border-bottom: 1px solid var(--dv-border);
+}
+
+.dashboard-modules__header h2 {
+  font-size: var(--dv-title-section);
+}
+
+.dashboard-modules__header > span {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-sm);
+}
+
+.dashboard-module-list {
+  display: grid;
+}
+
+.dashboard-module {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transition: background var(--dv-duration-fast) var(--dv-ease);
+}
+
+.dashboard-module + .dashboard-module {
+  border-top: 1px solid var(--dv-border-subtle);
+}
+
+.dashboard-module > [data-slot="body"] {
+  padding: 0;
+}
+
+.dashboard-module__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: var(--dv-space-4);
+  align-items: center;
+  padding: var(--dv-space-4) var(--dv-space-5);
+}
+
+.dashboard-module:hover {
+  background: var(--dv-surface-sunken);
+}
+
+.dashboard-module__icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  color: var(--dv-accent);
+  background: var(--dv-accent-soft);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-md);
+}
+
+.dashboard-module strong,
+.dashboard-module small {
+  display: block;
+}
+
+.dashboard-module strong {
+  margin-bottom: 2px;
+  font-size: var(--dv-text-sm);
+}
+
+.dashboard-module small,
+.dashboard-module__route {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+}
+
+.dashboard-module__route {
+  padding: 2px var(--dv-space-2);
+  background: var(--dv-surface-sunken);
+  border-radius: var(--dv-radius-xs);
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+}
+
+.dashboard-module i {
+  color: var(--dv-accent);
+  font-style: normal;
+}
+
+/* See the public host: the halo sits above the primitives and below the
+   utilities so a control that draws its own focus ring can suppress it. */
+@layer dosvit-focus {
+  :focus-visible:not([data-slot]) {
+    outline: var(--dv-focus-width) solid var(--dv-focus);
+    outline-offset: var(--dv-focus-offset);
+    box-shadow: 0 0 0 calc(var(--dv-focus-width) + var(--dv-focus-offset))
+      var(--dv-focus-contrast);
+  }
+}
+
+/* ========================================================== responsive */
+
+@media (max-width: 1100px) {
+  .admin-shell {
+    --admin-rail-width: 224px;
+  }
+
+  .dashboard__summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .admin-content {
+    padding: var(--dv-space-6);
+  }
+
+  .dashboard__summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-shell {
+    display: block;
+  }
+
+  .admin-sidebar {
+    position: static;
+    display: grid;
+    width: 100%;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .admin-brand {
+    justify-content: flex-start;
+    min-height: 3.5rem;
+    padding-inline: var(--dv-space-4);
+    border: 0;
+  }
+
+  .admin-menu-toggle {
+    display: inline-flex;
+    margin-right: var(--dv-space-4);
+  }
+
+  .admin-nav {
+    display: none;
+    max-height: min(62vh, 30rem);
+    grid-column: 1 / -1;
+    padding: var(--dv-space-2) var(--dv-space-4) var(--dv-space-4);
+    border-top: 1px solid var(--admin-rail-border);
+  }
+
+  .admin-nav[data-open="true"] {
+    display: block;
+  }
+
+  .admin-sidebar__municipality {
+    display: none;
+  }
+
+  .admin-nav a {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .admin-topbar {
+    min-height: 3.25rem;
+    padding-inline: var(--dv-space-4);
+  }
+
+  .admin-topbar__municipality strong {
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-topbar__context > span:last-child,
+  .admin-topbar__municipality {
+    display: none;
+  }
+
+  .admin-content {
+    padding: var(--dv-space-5) var(--dv-space-4) var(--dv-space-10);
+  }
+
+  .dashboard__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-module__body {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: var(--dv-space-4);
+  }
+
+  .dashboard-module__route {
+    display: none;
+  }
+}
+
+@layer dosvit-focus {
+  @media (forced-colors: active) {
+    :focus-visible:not([data-slot]) {
+      outline: var(--dv-focus-width) solid Highlight;
+      box-shadow: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .admin-menu-toggle,
+  .skip-link {
+    border: 2px solid CanvasText;
+  }
+}
+
+/*
+ * Nuxt UI marks a disabled control by dropping the whole row to 75% opacity.
+ * Its description is already muted ink, and the two compound: measured 3.55:1
+ * on the sunken surface, which is a serious violation rather than the
+ * "inactive component" WCAG exempts, because the row is a real form control.
+ *
+ * The row keeps its faded look; the description gets page ink, which survives
+ * the fade at roughly 7:1.
+ */
+:where([class*="cursor-not-allowed"], [class*="opacity-75"])
+:where([data-slot="description"]),
+:where([data-slot="description"])[class*="cursor-not-allowed"] {
+  color: var(--dv-text);
+}

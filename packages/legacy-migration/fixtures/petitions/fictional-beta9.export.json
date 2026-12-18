@@ -1,0 +1,298 @@
+{
+  "manifest": {
+    "format": "dosvit-petitions-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000000001",
+    "featureAssignment": "active",
+    "sourceDatabase": "fictional_petitions_beta9",
+    "sourceVersion": "0.1.1-beta.9",
+    "capturedAt": "2026-01-15T12:00:00.000Z",
+    "sourceTimezone": "Europe/Kyiv",
+    "schemaFingerprint": "6904efd4582a3f8be7d2d94f43df6b94e801d36b60196bd4aa18023de0ab915e",
+    "tableNames": [
+      "Attachment",
+      "Category",
+      "CategoryTranslation",
+      "File",
+      "GeocodingAddress",
+      "Help",
+      "HelpTranslation",
+      "History",
+      "Petition",
+      "PetitionsRestrictions",
+      "PetitionsRestrictionsRequirements",
+      "ReceptionPoint",
+      "ReceptionPointTranslation",
+      "ReceptionPoint_emails",
+      "ReceptionPoint_phones",
+      "Schedule",
+      "Schedule_workingTime",
+      "Settings",
+      "UserDataRestrictions",
+      "UsersUser",
+      "Vote",
+      "_AttachmentFile",
+      "_CategoryTranslation",
+      "_HelpTranslation",
+      "_PetitionAttachments",
+      "_PetitionCategory",
+      "_PetitionGallery",
+      "_PetitionHistory",
+      "_PetitionPhoto",
+      "_PetitionToUsersUser",
+      "_PetitionVotes",
+      "_ReceptionPointToSchedule",
+      "_ReceptionPointTranslation",
+      "_ResponsePetitionAttachments",
+      "_UnitGeoPoint",
+      "_UsersUserToVote"
+    ],
+    "abandonedPrefixedTables": [],
+    "auditSnapshotFormat": "basic",
+    "rolloutHistory": [],
+    "sourceCounts": {
+      "Settings": 1,
+      "Help": 1,
+      "HelpTranslation": 1,
+      "Category": 1,
+      "CategoryTranslation": 1,
+      "UsersUser": 2,
+      "Petition": 1,
+      "Vote": 0,
+      "History": 1,
+      "File": 2,
+      "Attachment": 1,
+      "ReceptionPoint": 1,
+      "ReceptionPointTranslation": 1,
+      "Schedule": 1,
+      "ReceptionPointPhone": 1,
+      "ReceptionPointEmail": 1,
+      "ScheduleWorkingTime": 2
+    },
+    "recordsChecksum": "c22eb5da2581d8e67a694307f19ab528594623fd2b8341091c9f47d335f81c93",
+    "objectsChecksum": "9fcbd07ad8c5b095a6306e2a93a9da2329180219397f9998e4a0d0b71cf7f23c"
+  },
+  "records": {
+    "settings": [
+      {
+        "id": "settings-beta9",
+        "daysForSignature": 30,
+        "numbersOfSignatures": 100,
+        "documentsTag": null,
+        "newsTag": null,
+        "restrictions": {
+          "appliesTo": "NONE",
+          "address": {
+            "lat": false,
+            "lon": false,
+            "postcode": false,
+            "country": false,
+            "countryCode": false,
+            "city": false,
+            "state": false,
+            "district": false,
+            "street": false,
+            "building": false,
+            "apartment": false
+          },
+          "userData": { "birth": false, "phone": true, "email": true }
+        },
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-02T09:00:00.000Z"
+      }
+    ],
+    "help": [
+      {
+        "id": "help-beta9",
+        "translations": [
+          {
+            "id": "help-beta9-uk",
+            "lang": "uk",
+            "body": "<p>Як подати вигадану петицію для перевірки.</p>",
+            "createdAt": "2025-01-01T09:00:00.000Z",
+            "updatedAt": "2025-01-02T09:00:00.000Z"
+          }
+        ],
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-02T09:00:00.000Z"
+      }
+    ],
+    "categories": [
+      {
+        "id": "category-beta9-public-space",
+        "color": "#336699",
+        "display": "ACTIVE",
+        "translations": [
+          {
+            "id": "category-beta9-public-space-uk",
+            "lang": "uk",
+            "name": "Вигаданий благоустрій",
+            "createdAt": "2025-01-01T09:00:00.000Z",
+            "updatedAt": "2025-01-02T09:00:00.000Z"
+          }
+        ],
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-02T09:00:00.000Z"
+      }
+    ],
+    "users": [
+      {
+        "entityId": "user-beta9-author",
+        "externalId": "fictional-author-beta9",
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-01T09:00:00.000Z"
+      },
+      {
+        "entityId": "user-beta9-signer",
+        "externalId": "fictional-signer-beta9",
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-01T09:00:00.000Z"
+      }
+    ],
+    "actorMappings": [
+      {
+        "userEntityId": "user-beta9-author",
+        "externalId": "fictional-author-beta9",
+        "targetActorId": "10000000-0000-4000-8000-000000000001",
+        "displayName": "Fictional Beta Nine Author",
+        "email": "author.beta9@fictional.test",
+        "phone": "+380000000001"
+      },
+      {
+        "userEntityId": "user-beta9-signer",
+        "externalId": "fictional-signer-beta9",
+        "targetActorId": "10000000-0000-4000-8000-000000000002",
+        "displayName": "Fictional Beta Nine Signer",
+        "email": "signer.beta9@fictional.test",
+        "phone": "+380000000002"
+      }
+    ],
+    "petitions": [
+      {
+        "id": "petition-beta9-one",
+        "userEntityId": "user-beta9-author",
+        "userTemp": "fictional-author-beta9",
+        "source": "CLIENT",
+        "no": 9,
+        "noBak": 9,
+        "title": "Вигадана петиція beta.9",
+        "status": "ON_MODERATION",
+        "categoryId": "category-beta9-public-space",
+        "publicationDate": null,
+        "body": "<p>Це повністю вигаданий текст петиції для автоматизованої перевірки.</p>",
+        "signatureRequired": 100,
+        "signatureDays": 30,
+        "responsibleType": null,
+        "responsible": null,
+        "response": null,
+        "responseDate": null,
+        "votesCount": 0,
+        "photoFileId": "file-beta9-cover",
+        "galleryAttachmentIds": [],
+        "attachmentIds": ["attachment-beta9-document"],
+        "responseAttachmentIds": [],
+        "createdAt": "2025-02-01T10:00:00.000Z",
+        "updatedAt": "2025-02-02T10:00:00.000Z"
+      }
+    ],
+    "votes": [],
+    "histories": [
+      {
+        "id": "history-beta9-moderation",
+        "petitionId": "petition-beta9-one",
+        "status": "ON_MODERATION",
+        "createdAt": "2025-02-01T10:00:00.000Z",
+        "updatedAt": "2025-02-01T10:00:00.000Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "file-beta9-cover",
+        "path": "/fictional/beta9/cover.png",
+        "filename": "fictional-cover-beta9.png",
+        "mimetype": "image/png",
+        "encoding": "7bit",
+        "legacySize": 27,
+        "sourceObject": {
+          "storageArea": "fictional-petitions-beta9",
+          "objectKey": "cover.png",
+          "byteSize": 27,
+          "sha256": "0a51507c323997c339d53ea04b17bf1c72b8dea8a83aabd1bc8199ecf110a587"
+        },
+        "createdAt": "2025-02-01T10:00:00.000Z",
+        "updatedAt": "2025-02-01T10:00:00.000Z"
+      },
+      {
+        "id": "file-beta9-document",
+        "path": "/fictional/beta9/document.pdf",
+        "filename": "fictional-document-beta9.pdf",
+        "mimetype": "application/pdf",
+        "encoding": "7bit",
+        "legacySize": 30,
+        "sourceObject": {
+          "storageArea": "fictional-petitions-beta9",
+          "objectKey": "document.pdf",
+          "byteSize": 30,
+          "sha256": "bc2200dcd618f3ac9cd4893f3cbe9f0c459420444db02c8bce099ecc8cdcf9bd"
+        },
+        "createdAt": "2025-02-01T10:00:00.000Z",
+        "updatedAt": "2025-02-01T10:00:00.000Z"
+      }
+    ],
+    "attachments": [
+      {
+        "id": "attachment-beta9-document",
+        "title": "Вигаданий документ",
+        "fileId": "file-beta9-document",
+        "createdAt": "2025-02-01T10:00:00.000Z",
+        "updatedAt": "2025-02-01T10:00:00.000Z"
+      }
+    ],
+    "receptionPoints": [
+      {
+        "id": "reception-beta9-one",
+        "order": 0,
+        "display": "ACTIVE",
+        "geoAddress": {
+          "lat": 49.0,
+          "lon": 24.0,
+          "postcode": "00000",
+          "country": "Fictionland",
+          "countryCode": "XX",
+          "city": "Example City",
+          "state": "Example Region",
+          "district": null,
+          "street": "Test Street",
+          "building": "1",
+          "apartment": null
+        },
+        "schedules": [
+          {
+            "id": "schedule-beta9-one",
+            "dayOfWeek": "MONDAY",
+            "workingDays": "Понеділок",
+            "workingTime": ["09:00", "17:00"],
+            "createdAt": "2025-01-01T09:00:00.000Z",
+            "updatedAt": "2025-01-01T09:00:00.000Z"
+          }
+        ],
+        "phones": ["+380000000009"],
+        "emails": ["reception.beta9@fictional.test"],
+        "translations": [
+          {
+            "id": "reception-beta9-one-uk",
+            "lang": "uk",
+            "name": "Вигадана приймальня",
+            "createdAt": "2025-01-01T09:00:00.000Z",
+            "updatedAt": "2025-01-01T09:00:00.000Z"
+          }
+        ],
+        "createdAt": "2025-01-01T09:00:00.000Z",
+        "updatedAt": "2025-01-01T09:00:00.000Z"
+      }
+    ],
+    "responsibilityMappings": [],
+    "relatedNewsMappings": [],
+    "relatedDocumentMappings": []
+  }
+}

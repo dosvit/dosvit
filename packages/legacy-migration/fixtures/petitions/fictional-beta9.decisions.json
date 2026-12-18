@@ -1,0 +1,22 @@
+{
+  "format": "dosvit-petitions-decisions/v1",
+  "sourceVersion": "0.1.1-beta.9",
+  "consent": {
+    "version": "fictional-beta9-consent-v1",
+    "effectiveAt": "2025-01-01T00:00:00.000Z",
+    "contentHtml": "<p>Вигадана згода на обробку тестових даних.</p>"
+  },
+  "prohibitAuthorSignature": true,
+  "help": {
+    "version": "fictional-beta9-help-v1",
+    "effectiveAt": "2025-01-01T00:00:00.000Z"
+  },
+  "unknownHistoryActor": {
+    "targetActorId": "10000000-0000-4000-8000-000000000099",
+    "displayName": "Fictional Legacy History Actor"
+  },
+  "deadlines": [],
+  "adminSubmitters": [],
+  "duplicateVoteSelections": [],
+  "expiredCollectingReviews": []
+}

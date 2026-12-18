@@ -1,0 +1,29 @@
+{
+  "name": "@dosvit/nuxt-orpc",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./vue-safe-client": "./src/vue-safe-client.ts"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dosvit/contracts": "workspace:*",
+    "@orpc/client": "1.14.13",
+    "@orpc/contract": "1.14.13"
+  },
+  "peerDependencies": {
+    "nuxt": "4.5.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "nuxt": "4.5.1",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

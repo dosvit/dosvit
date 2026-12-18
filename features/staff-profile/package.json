@@ -1,0 +1,40 @@
+{
+  "name": "@dosvit/staff-profile",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./nuxt/admin": "./nuxt/admin.ts",
+    "./runtime/client": "./runtime/staff-profile-client.ts",
+    "./server": "./server/index.ts"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "typecheck": "bun run typecheck:browser && bun run typecheck:server",
+    "typecheck:browser": "vue-tsc --noEmit -p tsconfig.json",
+    "typecheck:server": "tsc --noEmit -p tsconfig.server.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dosvit/admin-forms": "workspace:*",
+    "@dosvit/contracts": "workspace:*",
+    "@dosvit/database": "workspace:*",
+    "@dosvit/nuxt-orpc": "workspace:*",
+    "@nuxt/kit": "4.5.1",
+    "@orpc/client": "1.14.13",
+    "@orpc/server": "1.14.13"
+  },
+  "peerDependencies": {
+    "nuxt": "4.5.1",
+    "vue": "3.5.40",
+    "vue-router": "5.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "nuxt": "4.5.1",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.10",
+    "vue": "3.5.40",
+    "vue-tsc": "^3.2.4"
+  }
+}

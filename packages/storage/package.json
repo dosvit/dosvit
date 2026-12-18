@@ -1,0 +1,29 @@
+{
+  "name": "@dosvit/storage",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./backup-restore": "./src/verify-local-backup-restore.ts",
+    "./config": "./src/config.ts",
+    "./imagor": "./src/imagor.ts",
+    "./local-environment": "./src/local-environment.ts",
+    "./object-key": "./src/object-key.ts",
+    "./object-storage": "./src/object-storage.ts",
+    "./storage-error": "./src/storage-error.ts"
+  },
+  "scripts": {
+    "bootstrap:local": "bun src/bootstrap-local-storage.ts",
+    "build": "bun run typecheck",
+    "test": "vitest run",
+    "test:backup-restore": "bun src/verify-local-backup-restore.ts",
+    "test:integration": "bun src/verify-local-storage.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

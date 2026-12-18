@@ -1,0 +1,189 @@
+{
+  "manifest": {
+    "format": "dosvit-participation-budget-export/v2",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000000001",
+    "coreAssignment": {
+      "id": "3101",
+      "moduleKey": "pb-integration",
+      "state": "active",
+      "servingVersion": "0.0.3-beta.3"
+    },
+    "sourceDatabase": "fictional_pb_active",
+    "sourceVersion": "0.0.3-beta.3",
+    "sourceCommit": "d93d9203f41f6334ebef0308ea6835c929816f73",
+    "datamodelBlobGitOid": "60f212c786a7b14345bb375e43519dcb106ef8eb",
+    "capturedAt": "2026-01-04T11:00:00.000Z",
+    "schemaFingerprint": "40ea663a1ebd071df18554db779c20a386e436004ec39da15e5b55705c910f67",
+    "businessTableNames": ["Link"],
+    "unexpectedBusinessTables": [],
+    "abandonedPrefixedTables": [],
+    "historyCoverage": {
+      "linkChanges": "partial",
+      "providerSnapshots": "sampled"
+    },
+    "providerState": {
+      "status": "available",
+      "checkedAt": "2026-01-04T10:58:00.000Z",
+      "checkedProviderBaseUrl": "https://participation.example.test",
+      "failureCode": null,
+      "selectedSnapshotId": "capture-current-2026"
+    },
+    "sourceCounts": {
+      "Link": 1,
+      "LinkChange": 2,
+      "ProviderSnapshot": 2,
+      "ProviderStage": 7,
+      "ProviderProject": 5
+    },
+    "recordsChecksum": "62760478a9270e5a4f03f08e315c6d01436becb1ee95f61c0e2c229709258402"
+  },
+  "schemaInventory": {
+    "tables": {
+      "Link": {
+        "columns": [
+          {
+            "name": "id",
+            "prismaType": "ID",
+            "nullable": false,
+            "identity": "primary-key"
+          },
+          {
+            "name": "slug",
+            "prismaType": "String",
+            "nullable": false,
+            "identity": "none"
+          }
+        ],
+        "relations": []
+      }
+    },
+    "enums": {}
+  },
+  "records": {
+    "links": [
+      {
+        "id": "legacy-participation-budget-link-1",
+        "slug": "https://participation.example.test"
+      }
+    ],
+    "linkChanges": [
+      {
+        "id": "core-log-4101",
+        "sequence": 0,
+        "linkId": "legacy-participation-budget-link-1",
+        "appVersion": "0.0.2-beta.5",
+        "occurredAt": "2025-01-10T08:20:00.000Z",
+        "previousSlug": "https://old-participation.example.test",
+        "nextSlug": "https://participation.example.test/"
+      },
+      {
+        "id": "core-log-4102",
+        "sequence": 1,
+        "linkId": "legacy-participation-budget-link-1",
+        "appVersion": "0.0.3-beta.3",
+        "occurredAt": "2025-06-15T09:30:00.000Z",
+        "previousSlug": "https://participation.example.test/",
+        "nextSlug": "https://participation.example.test"
+      }
+    ],
+    "providerSnapshots": [
+      {
+        "id": "capture-archive-2025",
+        "providerBaseUrl": "https://old-participation.example.test/",
+        "capturedAt": "2025-01-09T17:00:00.000Z",
+        "projection": {
+          "start": "2025-01-01T08:00:00.000Z",
+          "stages": [
+            { "name": "submission", "ends": "2025-02-01T20:00:00.000Z" },
+            { "name": "voting", "ends": "2025-03-01T20:00:00.000Z" }
+          ],
+          "projectsCount": 1,
+          "budget": 125000,
+          "projects": [
+            {
+              "name": "Архівний вигаданий простір",
+              "code": "OLD-1",
+              "createdAt": "2025-01-03T10:00:00.000Z",
+              "category": { "name": "Простір", "color": "oslo-gray" },
+              "link": "https://old-participation.example.test/projects/old-1",
+              "status": "deleted",
+              "author": "Автор Архівний",
+              "budget": 125000,
+              "votes": 17
+            }
+          ]
+        }
+      },
+      {
+        "id": "capture-current-2026",
+        "providerBaseUrl": "https://participation.example.test",
+        "capturedAt": "2026-01-04T10:58:00.000Z",
+        "projection": {
+          "start": "2026-02-01T08:00:00.000Z",
+          "stages": [
+            { "name": "submission", "ends": "2026-03-15T21:59:59.000Z" },
+            { "name": "review", "ends": "2026-04-30T21:59:59.000Z" },
+            { "name": "voting", "ends": "2026-06-15T21:59:59.000Z" },
+            { "name": "decision", "ends": "2026-07-01T21:59:59.000Z" },
+            { "name": "implementation", "ends": "2026-12-31T21:59:59.000Z" }
+          ],
+          "projectsCount": 17,
+          "budget": 3250000,
+          "projects": [
+            {
+              "name": "Затишна набережна для громади",
+              "code": "PB-101",
+              "createdAt": "2026-02-12T10:15:00.000Z",
+              "category": {
+                "name": "Громадський простір",
+                "color": "blaze-orange"
+              },
+              "link": "https://participation.example.test/projects/pb-101",
+              "status": "participant",
+              "author": "Олена Вигадана",
+              "budget": 480000,
+              "votes": 81
+            },
+            {
+              "name": "Майстерня велосипедного руху",
+              "code": "PB-102",
+              "createdAt": "2026-02-18T12:30:00.000Z",
+              "category": { "name": "Мобільність", "color": "persian-green" },
+              "link": "https://participation.example.test/projects/pb-102",
+              "status": "implementation",
+              "author": "Тарас Тестовий",
+              "budget": 275500,
+              "votes": 64
+            },
+            {
+              "name": "Відкрита лабораторія природничих наук",
+              "code": "PB-103",
+              "createdAt": "2026-02-22T09:45:00.000Z",
+              "category": { "name": "Освіта", "color": "purple-heart" },
+              "link": "https://participation.example.test/projects/pb-103",
+              "status": "rejected",
+              "author": "Ірина Прикладна",
+              "budget": 630000,
+              "votes": 39
+            },
+            {
+              "name": "Тиха кімната у молодіжному центрі",
+              "code": "PB-104",
+              "createdAt": "2026-02-25T16:00:00.000Z",
+              "category": {
+                "name": "Молодь",
+                "color": "future-provider-token"
+              },
+              "link": "https://participation.example.test/projects/pb-104",
+              "status": "winner-pending-contract",
+              "author": "Марія Прикладна",
+              "budget": 198750,
+              "votes": 52
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

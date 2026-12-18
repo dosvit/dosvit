@@ -1,0 +1,103 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dosvit-public-web
+  labels:
+    app.kubernetes.io/name: dosvit-public-web
+    dosvit.ua/trust-boundary: public-browser
+  annotations:
+    dosvit.ua/edge-policy-required: tls-rate-limits-security-headers
+spec:
+  tls:
+    - hosts:
+        - public.example.invalid
+      secretName: dosvit-public-web-tls
+  rules:
+    - host: public.example.invalid
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dosvit-public-web
+                port:
+                  name: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dosvit-admin-web
+  labels:
+    app.kubernetes.io/name: dosvit-admin-web
+    dosvit.ua/trust-boundary: authenticated-browser
+  annotations:
+    dosvit.ua/edge-policy-required: tls-rate-limits-security-headers
+spec:
+  tls:
+    - hosts:
+        - admin.example.invalid
+      secretName: dosvit-admin-web-tls
+  rules:
+    - host: admin.example.invalid
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dosvit-oauth2-proxy
+                port:
+                  name: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dosvit-logto
+  labels:
+    app.kubernetes.io/name: dosvit-logto
+    dosvit.ua/trust-boundary: public-identity
+  annotations:
+    dosvit.ua/edge-policy-required: tls-rate-limits-security-headers
+spec:
+  tls:
+    - hosts:
+        - identity.example.invalid
+      secretName: dosvit-logto-tls
+  rules:
+    - host: identity.example.invalid
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dosvit-logto
+                port:
+                  name: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dosvit-api
+  labels:
+    app.kubernetes.io/name: dosvit-api
+    dosvit.ua/trust-boundary: restricted-integration-api
+  annotations:
+    dosvit.ua/edge-policy-required: tls-authentication-rate-limits-request-size
+spec:
+  tls:
+    - hosts:
+        - api.example.invalid
+      secretName: dosvit-api-tls
+  rules:
+    - host: api.example.invalid
+      http:
+        paths:
+          - path: /rpc
+            pathType: Prefix
+            backend:
+              service:
+                name: dosvit-api
+                port:
+                  name: http

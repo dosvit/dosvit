@@ -1,0 +1,89 @@
+{
+  "manifest": {
+    "format": "dosvit-links-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000000001",
+    "featureAssignment": "active",
+    "sourceDatabase": "fictional_links_beta2",
+    "sourceVersion": "2.1.0-beta.2",
+    "capturedAt": "2026-01-02T08:00:00.000Z",
+    "sourceTimezone": "Europe/Kyiv",
+    "schemaFingerprint": "2840427e0a02de0a53ef00e52415ef7df1039e3f3aa223fbfa42acf01ae64fe4",
+    "tableNames": ["Link", "LinkTranslation", "_LinkTranslations"],
+    "abandonedPrefixedTables": [],
+    "sourceCounts": {
+      "Link": 3,
+      "LinkTranslation": 4,
+      "LinkTranslations": 4
+    },
+    "recordsChecksum": "8bb6b895ff4aa96103231886f3b11c385067548026d54a039ee1a5034271b2a6"
+  },
+  "records": {
+    "links": [
+      {
+        "id": "legacy-link-beta2-1",
+        "status": "ACTIVE",
+        "color": "BlueGreen",
+        "url": "https://services.test-hromada.test/catalog?lang=uk#start",
+        "createdAt": "2024-01-01T10:00:00+02:00",
+        "updatedAt": "2024-02-01T10:00:00+02:00"
+      },
+      {
+        "id": "legacy-link-beta2-2",
+        "status": "ACTIVE",
+        "color": "Orange",
+        "url": "http://data.test-hromada.test/",
+        "createdAt": "2024-01-02T10:00:00+02:00",
+        "updatedAt": "2024-02-02T10:00:00+02:00"
+      },
+      {
+        "id": "legacy-link-beta2-3",
+        "status": "INACTIVE",
+        "color": "GreyDark",
+        "url": "https://archive.test-hromada.test/",
+        "createdAt": "2024-01-03T10:00:00+02:00",
+        "updatedAt": "2024-02-03T10:00:00+02:00"
+      }
+    ],
+    "translations": [
+      {
+        "id": "legacy-link-translation-beta2-1-uk",
+        "lang": "uk",
+        "label": "  Портал послуг тестової громади  "
+      },
+      {
+        "id": "legacy-link-translation-beta2-1-en",
+        "lang": "en",
+        "label": "Fictional municipality services"
+      },
+      {
+        "id": "legacy-link-translation-beta2-2-uk",
+        "lang": "uk",
+        "label": "Відкриті дані тестової громади"
+      },
+      {
+        "id": "legacy-link-translation-beta2-3-uk",
+        "lang": "uk",
+        "label": "Архівний сервіс тестової громади"
+      }
+    ],
+    "relations": [
+      {
+        "linkId": "legacy-link-beta2-1",
+        "translationId": "legacy-link-translation-beta2-1-uk"
+      },
+      {
+        "linkId": "legacy-link-beta2-1",
+        "translationId": "legacy-link-translation-beta2-1-en"
+      },
+      {
+        "linkId": "legacy-link-beta2-2",
+        "translationId": "legacy-link-translation-beta2-2-uk"
+      },
+      {
+        "linkId": "legacy-link-beta2-3",
+        "translationId": "legacy-link-translation-beta2-3-uk"
+      }
+    ]
+  }
+}

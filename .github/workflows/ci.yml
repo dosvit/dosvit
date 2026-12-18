@@ -1,0 +1,403 @@
+name: Validate rewrite
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.3.14
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Validate Compose and Kubernetes deployment definitions
+        run: bun run deployment:validate
+
+      - name: Check formatting, lint, types, and unit tests
+        run: bun run check
+
+      - name: Provision and migrate local database fleet
+        run: bun run db:bootstrap
+
+      - name: Verify database isolation and API integration
+        run: bun run integration:test
+
+      - name: Build production applications
+        run: bun run build
+
+  browser-regression:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.3.14
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Prepare local-only environment
+        run: cp .env.example .env
+
+      - name: Verify browser inventory and harness types
+        run: >-
+          bun run test:browser:typecheck &&
+          bun run test:browser:contracts
+
+      - name: Run deterministic browser regression
+        run: bun run test:browser
+
+      - name: Upload browser diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: browser-regression-diagnostics
+          path: |
+            playwright-report/
+            test-results/browser-regression/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  capability-integration:
+    needs: validate
+    name: Integrate ${{ matrix.capability }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - capability: Logto identity bootstrap
+            command: bun run identity:bootstrap
+          - capability: object and image storage
+            command: |
+              bun run storage:up
+              bun run storage:bootstrap
+              bun run storage:test:integration
+          - capability: search
+            command: |
+              bun run search:up
+              bun run search:test:integration
+          - capability: SMTP notifications
+            command: |
+              bun run notifications:up
+              bun run notifications:test:smtp
+          - capability: observability routing
+            command: |
+              bun run observability:validate
+              bun run observability:up
+              bun run observability:verify
+              bun run observability:verify:applications
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.3.14
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Prepare local-only environment
+        run: cp .env.example .env
+
+      - name: Exercise ${{ matrix.capability }}
+        run: ${{ matrix.command }}
+
+      - name: Show capability service state
+        if: failure()
+        continue-on-error: true
+        run: docker compose -f infra/compose.yaml ps --all
+
+      - name: Show capability service logs
+        if: failure()
+        continue-on-error: true
+        run: docker compose -f infra/compose.yaml logs --no-color
+
+      - name: Remove capability services and data
+        if: always()
+        continue-on-error: true
+        run: >-
+          docker compose -f infra/compose.yaml down
+          --volumes --remove-orphans
+
+  jobs-worker-integration:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.3.14
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Prepare local-only environment
+        run: cp .env.example .env
+
+      - name: Provision and migrate local database fleet
+        run: bun run db:bootstrap
+
+      - name: Start the Inngest development service
+        run: bun run jobs:up
+
+      - name: Verify worker registration and connection-backed readiness
+        run: bun run jobs:test:integration
+
+      - name: Show Inngest service state
+        if: failure()
+        continue-on-error: true
+        run: docker compose -f infra/compose.yaml ps --all inngest
+
+      - name: Show Inngest service logs
+        if: failure()
+        continue-on-error: true
+        run: docker compose -f infra/compose.yaml logs --no-color inngest
+
+      - name: Remove Inngest service data
+        if: always()
+        continue-on-error: true
+        run: >-
+          docker compose -f infra/compose.yaml down
+          --volumes --remove-orphans
+
+  secret-scan:
+    name: Scan newly introduced repository secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out complete source history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Select exact reviewed history baseline
+        id: secret-range
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PULL_REQUEST_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          zero_sha=0000000000000000000000000000000000000000
+          if [ "$EVENT_NAME" = pull_request ]; then
+            baseline_sha=$PULL_REQUEST_BASE_SHA
+          else
+            baseline_sha=$PUSH_BEFORE_SHA
+          fi
+
+          if printf '%s' "$baseline_sha" | grep -Eq '^[0-9a-f]{40}$' \
+            && [ "$baseline_sha" != "$zero_sha" ] \
+            && git cat-file -e "$baseline_sha^{commit}" 2>/dev/null; then
+            printf 'log_opts=%s..%s\n' "$baseline_sha" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          else
+            printf 'log_opts=%s\n' "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Scan commits since the reviewed baseline with pinned Gitleaks
+        env:
+          GITLEAKS_LOG_OPTS: ${{ steps.secret-range.outputs.log_opts }}
+        run: |
+          mkdir -p supply-chain/gitleaks
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --volume "$GITHUB_WORKSPACE:/repo:ro" \
+            --volume "$GITHUB_WORKSPACE/supply-chain/gitleaks:/reports" \
+            --workdir /repo \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git . \
+            --log-opts="$GITLEAKS_LOG_OPTS" \
+            --config=/repo/.gitleaks.toml \
+            --redact=100 \
+            --report-format=sarif \
+            --report-path=/reports/gitleaks.sarif \
+            --exit-code=1 \
+            --no-banner
+
+      - name: Upload redacted secret-scan report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: repository-secret-scan
+          path: supply-chain/gitleaks/gitleaks.sarif
+          if-no-files-found: warn
+          retention-days: 14
+
+  container-supply-chain:
+    needs: validate
+    name: Build and scan ${{ matrix.target }} image
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: api
+            image: api
+          - target: jobs
+            image: jobs
+          - target: public-web
+            image: public-web
+          - target: admin-web
+            image: admin-web
+
+    env:
+      IMAGE_REF: local/dosvit-${{ matrix.image }}:sha-${{ github.sha }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Derive deterministic source metadata
+        id: source
+        run: |
+          echo "epoch=$(git show -s --format=%ct "$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
+          echo "created=$(git show -s --format=%cI "$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      - name: Build production image without publishing
+        id: build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: Dockerfile
+          target: ${{ matrix.target }}
+          load: true
+          pull: true
+          push: false
+          tags: ${{ env.IMAGE_REF }}
+          build-args: |
+            SOURCE_DATE_EPOCH=${{ steps.source.outputs.epoch }}
+          labels: |
+            org.opencontainers.image.created=${{ steps.source.outputs.created }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.title=dosvit-${{ matrix.image }}
+            org.opencontainers.image.version=sha-${{ github.sha }}
+
+      - name: Verify source-epoch provenance in the built image
+        id: verify-source-epoch
+        env:
+          EXPECTED_SOURCE_EPOCH: ${{ steps.source.outputs.epoch }}
+        run: |
+          actual_source_epoch=$(docker image inspect \
+            --format '{{range .Config.Env}}{{println .}}{{end}}' "$IMAGE_REF" \
+            | sed -n 's/^SOURCE_DATE_EPOCH=//p')
+          test "$actual_source_epoch" = "$EXPECTED_SOURCE_EPOCH"
+
+      - name: Prepare supply-chain evidence directory
+        run: mkdir -p "supply-chain/${{ matrix.image }}"
+
+      - name: Generate CycloneDX SBOM with pinned Syft
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
+        with:
+          image: ${{ env.IMAGE_REF }}
+          format: cyclonedx-json
+          output-file: supply-chain/${{ matrix.image }}/sbom.cdx.json
+          syft-version: v1.50.0
+          dependency-snapshot: false
+          upload-artifact: false
+          upload-release-assets: false
+
+      - name: Scan SBOM for high and critical vulnerabilities
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
+        with:
+          sbom: supply-chain/${{ matrix.image }}/sbom.cdx.json
+          fail-build: true
+          severity-cutoff: high
+          only-fixed: false
+          output-format: json
+          output-file: supply-chain/${{ matrix.image }}/vulnerabilities.json
+          grype-version: v0.116.1
+
+      - name: Record immutable image metadata
+        if: always() && steps.build.outcome == 'success'
+        env:
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+          SOURCE_CREATED: ${{ steps.source.outputs.created }}
+        run: |
+          jq -n \
+            --arg target "${{ matrix.target }}" \
+            --arg image "$IMAGE_REF" \
+            --arg digest "$IMAGE_DIGEST" \
+            --arg revision "$GITHUB_SHA" \
+            --arg created "$SOURCE_CREATED" \
+            '{target: $target, image: $image, digest: $digest, revision: $revision, created: $created}' \
+            > "supply-chain/${{ matrix.image }}/image-metadata.json"
+
+      - name: Upload image supply-chain evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: supply-chain-${{ matrix.image }}-${{ github.sha }}
+          path: supply-chain/${{ matrix.image }}/
+          if-no-files-found: error
+          retention-days: 14

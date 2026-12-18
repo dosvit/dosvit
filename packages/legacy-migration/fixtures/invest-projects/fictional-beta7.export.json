@@ -1,0 +1,495 @@
+{
+  "manifest": {
+    "format": "dosvit-invest-projects-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000000001",
+    "featureAssignment": "active",
+    "sourceDatabase": "fictional_test_hromada_invest_projects",
+    "sourceVersion": "2.1.2-beta.7",
+    "capturedAt": "2025-04-10T10:00:00+03:00",
+    "sourceTimezone": "Europe/Kyiv",
+    "schemaFingerprint": "658110299684c1718ee30285aa54004d920bad5d6e382a83a513d441da6c22b1",
+    "tableNames": [
+      "Address",
+      "Category",
+      "CategoryTranslation",
+      "Document",
+      "DocumentTranslation",
+      "File",
+      "Funding",
+      "FundingTranslation",
+      "Gallery",
+      "GalleryItem",
+      "GalleryItemTranslation",
+      "Project",
+      "ProjectTranslation",
+      "Tag",
+      "TagTranslation",
+      "_Tags"
+    ],
+    "abandonedPrefixedTables": [],
+    "sourceCounts": {
+      "Address": 5,
+      "Category": 2,
+      "CategoryTranslation": 3,
+      "Document": 1,
+      "DocumentTranslation": 1,
+      "File": 4,
+      "Funding": 2,
+      "FundingTranslation": 2,
+      "Gallery": 1,
+      "GalleryItem": 1,
+      "GalleryItemTranslation": 1,
+      "Project": 3,
+      "ProjectTranslation": 4,
+      "Tag": 2,
+      "TagTranslation": 2,
+      "_Tags": 3
+    },
+    "recordsChecksum": "a2705e737c5426f0801024c3a289981fce8ce10e09f033bb4ce2d1b785adf6d4",
+    "objectsChecksum": "8e6cd9ba57be9df52f2757f6899df42700b9ff3a6197ef062ea5ab99d4d74b30"
+  },
+  "records": {
+    "categories": [
+      {
+        "id": "legacy-category-green",
+        "slug": "zelena-enerhiia",
+        "color": "#168a5b",
+        "display": "ACTIVE",
+        "translations": [
+          {
+            "id": "legacy-category-green-uk",
+            "lang": "uk",
+            "name": "Зелена енергія",
+            "createdAt": "2024-01-01T08:00:00+02:00",
+            "updatedAt": "2024-01-02T08:00:00+02:00"
+          },
+          {
+            "id": "legacy-category-green-en",
+            "lang": "en",
+            "name": "Green energy",
+            "createdAt": "2024-01-01T08:00:00+02:00",
+            "updatedAt": "2024-01-02T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-01-01T08:00:00+02:00",
+        "updatedAt": "2024-01-02T08:00:00+02:00"
+      },
+      {
+        "id": "legacy-category-hidden",
+        "slug": "prykhovana-katehoriia",
+        "color": null,
+        "display": "INACTIVE",
+        "translations": [
+          {
+            "id": "legacy-category-hidden-uk",
+            "lang": "uk",
+            "name": "Прихована категорія",
+            "createdAt": "2024-01-03T08:00:00+02:00",
+            "updatedAt": "2024-01-03T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-01-03T08:00:00+02:00",
+        "updatedAt": "2024-01-03T08:00:00+02:00"
+      }
+    ],
+    "fundingSources": [
+      {
+        "id": "legacy-funding-local",
+        "display": "ACTIVE",
+        "translations": [
+          {
+            "id": "legacy-funding-local-uk",
+            "lang": "uk",
+            "name": "Тестовий місцевий бюджет",
+            "createdAt": "2024-01-04T08:00:00+02:00",
+            "updatedAt": "2024-01-04T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-01-04T08:00:00+02:00",
+        "updatedAt": "2024-01-04T08:00:00+02:00"
+      },
+      {
+        "id": "legacy-funding-hidden",
+        "display": "INACTIVE",
+        "translations": [
+          {
+            "id": "legacy-funding-hidden-uk",
+            "lang": "uk",
+            "name": "Неактивне тестове фінансування",
+            "createdAt": "2024-01-05T08:00:00+02:00",
+            "updatedAt": "2024-01-05T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-01-05T08:00:00+02:00",
+        "updatedAt": "2024-01-05T08:00:00+02:00"
+      }
+    ],
+    "tags": [
+      {
+        "id": "legacy-tag-energy",
+        "translations": [
+          {
+            "id": "legacy-tag-energy-uk",
+            "lang": "uk",
+            "name": "Енергія",
+            "createdAt": "2024-01-06T08:00:00+02:00",
+            "updatedAt": "2024-01-06T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-01-06T08:00:00+02:00",
+        "updatedAt": "2024-01-06T08:00:00+02:00"
+      },
+      {
+        "id": "legacy-tag-community",
+        "translations": [
+          {
+            "id": "legacy-tag-community-uk",
+            "lang": "uk",
+            "name": "Громада",
+            "createdAt": "2024-01-07T08:00:00+02:00",
+            "updatedAt": "2024-01-07T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-01-07T08:00:00+02:00",
+        "updatedAt": "2024-01-07T08:00:00+02:00"
+      }
+    ],
+    "projects": [
+      {
+        "id": "legacy-project-solar",
+        "no": "IP-TEST-001",
+        "creationDate": "2025-01-01T23:30:00+02:00",
+        "implementationDate": "2025-02-01T00:30:00+02:00",
+        "completionDate": "2025-12-31T12:00:00+02:00",
+        "slug": "soniachna-testova-stantsiia",
+        "categoryId": "legacy-category-green",
+        "fundingSourceId": "legacy-funding-local",
+        "budget": 1500000,
+        "profitability": 17,
+        "returnTerm": 48,
+        "author": "Вигаданий відділ розвитку",
+        "territorialUnit": "legacy-city-promin",
+        "active": true,
+        "state": "IMPLEMENTING",
+        "translations": [
+          {
+            "id": "legacy-project-solar-uk",
+            "lang": "uk",
+            "title": "Сонячна тестова станція",
+            "description": "<p>Повністю вигаданий <strong>інвестиційний проєкт</strong>.</p>",
+            "introduction": "Чиста енергія для тестів",
+            "keySteps": "<ol><li><p>Підготовка</p></li><li><p>Запуск</p></li></ol>",
+            "createdAt": "2025-01-01T09:00:00+02:00",
+            "updatedAt": "2025-03-01T09:00:00+02:00"
+          },
+          {
+            "id": "legacy-project-solar-en",
+            "lang": "en",
+            "title": "Fictional solar station",
+            "description": "<p>Fictional evidence-only translation.</p>",
+            "introduction": null,
+            "keySteps": null,
+            "createdAt": "2025-01-01T09:00:00+02:00",
+            "updatedAt": "2025-03-01T09:00:00+02:00"
+          }
+        ],
+        "createdAt": "2025-01-01T09:00:00+02:00",
+        "updatedAt": "2025-03-01T09:00:00+02:00"
+      },
+      {
+        "id": "legacy-project-draft",
+        "no": null,
+        "creationDate": null,
+        "implementationDate": null,
+        "completionDate": null,
+        "slug": "chernetka-bez-finansuvannia",
+        "categoryId": "legacy-category-green",
+        "fundingSourceId": null,
+        "budget": 0,
+        "profitability": 0,
+        "returnTerm": 0,
+        "author": null,
+        "territorialUnit": null,
+        "active": false,
+        "state": "NOT_STARTED",
+        "translations": [
+          {
+            "id": "legacy-project-draft-uk",
+            "lang": "uk",
+            "title": "Тестова чернетка",
+            "description": "<p>Чернетка без фінансування.</p>",
+            "introduction": null,
+            "keySteps": null,
+            "createdAt": "2025-02-01T09:00:00+02:00",
+            "updatedAt": "2025-02-01T09:00:00+02:00"
+          }
+        ],
+        "createdAt": "2025-02-01T09:00:00+02:00",
+        "updatedAt": "2025-02-01T09:00:00+02:00"
+      },
+      {
+        "id": "legacy-project-hidden",
+        "no": "IP-TEST-003",
+        "creationDate": "2024-01-01T08:00:00+02:00",
+        "implementationDate": "2024-02-01T08:00:00+02:00",
+        "completionDate": "2024-03-01T08:00:00+02:00",
+        "slug": "prykhovanyi-testovyi-proiekt",
+        "categoryId": "legacy-category-hidden",
+        "fundingSourceId": "legacy-funding-hidden",
+        "budget": 750000,
+        "profitability": 9,
+        "returnTerm": 24,
+        "author": null,
+        "territorialUnit": "legacy-city-obrii",
+        "active": true,
+        "state": "COMPLETED",
+        "translations": [
+          {
+            "id": "legacy-project-hidden-uk",
+            "lang": "uk",
+            "title": "Прихований тестовий проєкт",
+            "description": "<p>Приховано словником.</p>",
+            "introduction": null,
+            "keySteps": null,
+            "createdAt": "2024-01-01T08:00:00+02:00",
+            "updatedAt": "2024-03-01T08:00:00+02:00"
+          }
+        ],
+        "createdAt": "2024-01-01T08:00:00+02:00",
+        "updatedAt": "2024-03-01T08:00:00+02:00"
+      }
+    ],
+    "addresses": [
+      {
+        "id": "legacy-address-promin",
+        "lat": "49.123400",
+        "lon": "31.567800",
+        "postcode": "12345",
+        "country": "Україна",
+        "countryCode": "UA",
+        "city": "Промінь",
+        "cityId": "legacy-city-promin",
+        "region": "Тестова область",
+        "district": "Вигаданий район",
+        "street": "вул. Сонячна",
+        "building": "1",
+        "apartment": null,
+        "singularProjectId": null,
+        "pluralProjectId": "legacy-project-solar",
+        "createdAt": "2025-01-02T09:00:00+02:00",
+        "updatedAt": "2025-01-02T09:00:00+02:00"
+      },
+      {
+        "id": "legacy-address-manual",
+        "lat": "49.220000",
+        "lon": "31.660000",
+        "postcode": null,
+        "country": "Україна",
+        "countryCode": "UA",
+        "city": "Ручне тестове поле",
+        "cityId": null,
+        "region": "Тестова область",
+        "district": null,
+        "street": "Польова дорога",
+        "building": null,
+        "apartment": null,
+        "singularProjectId": null,
+        "pluralProjectId": "legacy-project-solar",
+        "createdAt": "2025-01-03T09:00:00+02:00",
+        "updatedAt": "2025-01-03T09:00:00+02:00"
+      },
+      {
+        "id": "legacy-address-promin-singular",
+        "lat": "49.123400",
+        "lon": "31.567800",
+        "postcode": "12345",
+        "country": "Україна",
+        "countryCode": "UA",
+        "city": "Промінь",
+        "cityId": "legacy-city-promin",
+        "region": "Тестова область",
+        "district": "Вигаданий район",
+        "street": "вул. Сонячна",
+        "building": "1",
+        "apartment": null,
+        "singularProjectId": "legacy-project-solar",
+        "pluralProjectId": null,
+        "createdAt": "2025-01-02T09:00:00+02:00",
+        "updatedAt": "2025-01-02T09:00:00+02:00"
+      },
+      {
+        "id": "legacy-address-draft",
+        "lat": null,
+        "lon": null,
+        "postcode": null,
+        "country": "Україна",
+        "countryCode": "UA",
+        "city": "Чернеткове",
+        "cityId": "legacy-city-draft",
+        "region": null,
+        "district": null,
+        "street": "вул. Тестова",
+        "building": "2",
+        "apartment": null,
+        "singularProjectId": "legacy-project-draft",
+        "pluralProjectId": null,
+        "createdAt": "2025-02-02T09:00:00+02:00",
+        "updatedAt": "2025-02-02T09:00:00+02:00"
+      },
+      {
+        "id": "legacy-address-orphan",
+        "lat": null,
+        "lon": null,
+        "postcode": null,
+        "country": null,
+        "countryCode": null,
+        "city": "Осиротілий запис",
+        "cityId": null,
+        "region": null,
+        "district": null,
+        "street": null,
+        "building": null,
+        "apartment": null,
+        "singularProjectId": null,
+        "pluralProjectId": null,
+        "createdAt": "2024-01-01T08:00:00+02:00",
+        "updatedAt": "2024-01-01T08:00:00+02:00"
+      }
+    ],
+    "projectTags": [
+      { "projectId": "legacy-project-solar", "tagId": "legacy-tag-energy" },
+      { "projectId": "legacy-project-solar", "tagId": "legacy-tag-community" },
+      { "projectId": "legacy-project-draft", "tagId": "legacy-tag-community" }
+    ],
+    "galleries": [
+      {
+        "id": "legacy-gallery-solar",
+        "projectId": "legacy-project-solar",
+        "createdAt": "2025-01-10T09:00:00+02:00",
+        "updatedAt": "2025-01-10T09:00:00+02:00"
+      }
+    ],
+    "galleryItems": [
+      {
+        "id": "legacy-gallery-item-solar",
+        "galleryId": "legacy-gallery-solar",
+        "translations": [
+          {
+            "id": "legacy-gallery-item-solar-uk",
+            "lang": "uk",
+            "title": "Вигадана панель",
+            "createdAt": "2025-01-11T09:00:00+02:00",
+            "updatedAt": "2025-01-11T09:00:00+02:00"
+          }
+        ],
+        "createdAt": "2025-01-11T09:00:00+02:00",
+        "updatedAt": "2025-01-11T09:00:00+02:00"
+      }
+    ],
+    "documents": [
+      {
+        "id": "legacy-document-solar",
+        "projectId": "legacy-project-solar",
+        "translations": [
+          {
+            "id": "legacy-document-solar-uk",
+            "lang": "uk",
+            "title": "Тестове технічне обґрунтування",
+            "createdAt": "2025-01-12T09:00:00+02:00",
+            "updatedAt": "2025-01-12T09:00:00+02:00"
+          }
+        ],
+        "createdAt": "2025-01-12T09:00:00+02:00",
+        "updatedAt": "2025-01-12T09:00:00+02:00"
+      }
+    ],
+    "files": [
+      {
+        "id": "legacy-file-cover-beta7",
+        "path": "legacy/fictional/cover-beta7.svg",
+        "filename": "cover-beta7.svg",
+        "mimetype": "image/svg+xml",
+        "encoding": "7bit",
+        "legacySize": 71,
+        "documentId": null,
+        "galleryItemId": null,
+        "projectId": "legacy-project-solar",
+        "sourceObject": {
+          "storageArea": "fictional-invest-projects",
+          "objectKey": "beta7/cover.svg",
+          "byteSize": 71,
+          "sha256": "f9a144bbd83511d9223eab016b6c0c724c9f2dcd2d1793d0fbb9348119eb36a5"
+        },
+        "createdAt": "2025-01-09T09:00:00+02:00",
+        "updatedAt": "2025-01-09T09:00:00+02:00"
+      },
+      {
+        "id": "legacy-file-gallery-beta7",
+        "path": "legacy/fictional/gallery-beta7.svg",
+        "filename": "gallery-beta7.svg",
+        "mimetype": "image/svg+xml",
+        "encoding": "7bit",
+        "legacySize": 73,
+        "documentId": null,
+        "galleryItemId": "legacy-gallery-item-solar",
+        "projectId": null,
+        "sourceObject": {
+          "storageArea": "fictional-invest-projects",
+          "objectKey": "beta7/gallery.svg",
+          "byteSize": 73,
+          "sha256": "9b044b235025a5f085c326452751f6ebdcc28638c765218344e06327d202b0b5"
+        },
+        "createdAt": "2025-01-11T09:00:00+02:00",
+        "updatedAt": "2025-01-11T09:00:00+02:00"
+      },
+      {
+        "id": "legacy-file-document-beta7",
+        "path": "legacy/fictional/document-beta7.txt",
+        "filename": "document-beta7.txt",
+        "mimetype": "text/plain",
+        "encoding": "7bit",
+        "legacySize": 25,
+        "documentId": "legacy-document-solar",
+        "galleryItemId": null,
+        "projectId": null,
+        "sourceObject": {
+          "storageArea": "fictional-invest-projects",
+          "objectKey": "beta7/document.txt",
+          "byteSize": 25,
+          "sha256": "e968c8259d13350e90741b5b61f4cf09e6b3f99710febdee415b2488405fbc1e"
+        },
+        "createdAt": "2025-01-12T09:00:00+02:00",
+        "updatedAt": "2025-01-12T09:00:00+02:00"
+      },
+      {
+        "id": "legacy-file-orphan-beta7",
+        "path": "legacy/fictional/orphan.txt",
+        "filename": "orphan.txt",
+        "mimetype": "text/plain",
+        "encoding": "7bit",
+        "legacySize": null,
+        "documentId": null,
+        "galleryItemId": null,
+        "projectId": null,
+        "sourceObject": null,
+        "createdAt": "2024-01-01T08:00:00+02:00",
+        "updatedAt": "2024-01-01T08:00:00+02:00"
+      }
+    ],
+    "resolvedTerritorialUnits": [
+      {
+        "legacyId": "legacy-city-promin",
+        "targetId": "21000000-0000-4000-8000-000000000001"
+      },
+      {
+        "legacyId": "legacy-city-draft",
+        "targetId": "21000000-0000-4000-8000-000000000002"
+      },
+      {
+        "legacyId": "legacy-city-obrii",
+        "targetId": "21000000-0000-4000-8000-000000000003"
+      }
+    ]
+  }
+}

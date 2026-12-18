@@ -1,0 +1,37 @@
+{
+  "format": "dosvit-petitions-decisions/v1",
+  "sourceVersion": "0.1.1-beta.11",
+  "consent": {
+    "version": "fictional-beta11-consent-v1",
+    "effectiveAt": "2025-01-01T00:00:00.000Z",
+    "contentHtml": "<p>Вигадана згода для перевірки імпорту beta.11.</p>"
+  },
+  "prohibitAuthorSignature": true,
+  "help": {
+    "version": "fictional-beta11-help-v1",
+    "effectiveAt": "2025-01-01T00:00:00.000Z"
+  },
+  "unknownHistoryActor": {
+    "targetActorId": "11000000-0000-4000-8000-000000000099",
+    "displayName": "Fictional Legacy History Actor"
+  },
+  "deadlines": [
+    {
+      "petitionId": "petition-beta11-one",
+      "signatureDeadlineAt": "2025-02-14T10:00:00.000Z"
+    }
+  ],
+  "adminSubmitters": [
+    {
+      "petitionId": "petition-beta11-one",
+      "targetActorId": "11000000-0000-4000-8000-000000000001"
+    }
+  ],
+  "duplicateVoteSelections": [
+    {
+      "petitionId": "petition-beta11-one",
+      "retainedVoteIds": ["vote-beta11-retained"]
+    }
+  ],
+  "expiredCollectingReviews": []
+}

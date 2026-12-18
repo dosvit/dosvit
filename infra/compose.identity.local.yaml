@@ -1,0 +1,155 @@
+# Local-only identity convergence graph. Production uses compose.authenticated.yaml.
+
+x-local-identity-database-environment: &local-identity-database-environment
+  DOSVIT_POSTGRES_HOST: postgres
+  DOSVIT_POSTGRES_PORT: "5432"
+  DOSVIT_POSTGRES_SSLMODE: disable
+  DOSVIT_POSTGRES_ADMIN_DATABASE: ${DOSVIT_POSTGRES_ADMIN_DATABASE:-postgres}
+  DOSVIT_POSTGRES_ADMIN_USER: ${DOSVIT_POSTGRES_ADMIN_USER:-postgres}
+  DOSVIT_POSTGRES_ADMIN_PASSWORD: ${DOSVIT_POSTGRES_ADMIN_PASSWORD:-postgres}
+  DOSVIT_LOGTO_DATABASE: ${DOSVIT_LOGTO_DATABASE:-dosvit_logto}
+  DOSVIT_LOGTO_DATABASE_USER: ${DOSVIT_LOGTO_DATABASE_USER:-dosvit_logto}
+  DOSVIT_LOGTO_DATABASE_PASSWORD: ${DOSVIT_LOGTO_DATABASE_PASSWORD:-dosvit_logto_local}
+  DOSVIT_PLATFORM_DATABASE: ${DOSVIT_PLATFORM_DATABASE:-dosvit_platform}
+  DOSVIT_PLATFORM_OWNER: ${DOSVIT_PLATFORM_OWNER:-dosvit_platform_owner}
+  DOSVIT_PLATFORM_USER: ${DOSVIT_PLATFORM_USER:-dosvit_platform}
+  DOSVIT_PLATFORM_PASSWORD: ${DOSVIT_PLATFORM_PASSWORD:-dosvit_platform_local}
+  DOSVIT_TEST_TENANT_DATABASE: ${DOSVIT_TEST_TENANT_DATABASE:-dosvit_test_hromada}
+  DOSVIT_TEST_TENANT_OWNER: ${DOSVIT_TEST_TENANT_OWNER:-dosvit_test_hromada_owner}
+  DOSVIT_TEST_TENANT_USER: ${DOSVIT_TEST_TENANT_USER:-dosvit_test_hromada}
+  DOSVIT_TEST_TENANT_PASSWORD: ${DOSVIT_TEST_TENANT_PASSWORD:-dosvit_test_hromada_local}
+  DOSVIT_TEST_TENANT_2_DATABASE: ${DOSVIT_TEST_TENANT_2_DATABASE:-dosvit_test_veselka}
+  DOSVIT_TEST_TENANT_2_OWNER: ${DOSVIT_TEST_TENANT_2_OWNER:-dosvit_test_veselka_owner}
+  DOSVIT_TEST_TENANT_2_USER: ${DOSVIT_TEST_TENANT_2_USER:-dosvit_test_veselka}
+  DOSVIT_TEST_TENANT_2_PASSWORD: ${DOSVIT_TEST_TENANT_2_PASSWORD:-dosvit_test_veselka_local}
+  DOSVIT_TEST_TENANT_3_DATABASE: ${DOSVIT_TEST_TENANT_3_DATABASE:-dosvit_test_obrii}
+  DOSVIT_TEST_TENANT_3_OWNER: ${DOSVIT_TEST_TENANT_3_OWNER:-dosvit_test_obrii_owner}
+  DOSVIT_TEST_TENANT_3_USER: ${DOSVIT_TEST_TENANT_3_USER:-dosvit_test_obrii}
+  DOSVIT_TEST_TENANT_3_PASSWORD: ${DOSVIT_TEST_TENANT_3_PASSWORD:-dosvit_test_obrii_local}
+
+x-local-identity-management-environment: &local-identity-management-environment
+  <<: *local-identity-database-environment
+  DOSVIT_LOGTO_ENDPOINT: http://logto:3301
+  DOSVIT_LOGTO_API_RESOURCE: ${DOSVIT_LOGTO_API_RESOURCE:-http://localhost:4000}
+  DOSVIT_LOGTO_MANAGEMENT_API_RESOURCE: ${DOSVIT_LOGTO_MANAGEMENT_API_RESOURCE:-https://default.logto.app/api}
+  DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID: ${DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID:?set DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID in ignored infra/.env}
+  DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET: ${DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET:?set DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET in ignored infra/.env}
+  DOSVIT_LOGTO_EMAIL_RECOVERY_ENABLED: "false"
+  DOSVIT_PUBLIC_PUBLIC_ORIGIN: ${DOSVIT_PUBLIC_PUBLIC_ORIGIN:-http://localhost:3000}
+  DOSVIT_ADMIN_PUBLIC_ORIGIN: ${DOSVIT_ADMIN_PUBLIC_ORIGIN:-http://localhost:3001}
+  DOSVIT_TEST_HROMADA_ADMIN_PASSWORD: ${DOSVIT_TEST_HROMADA_ADMIN_PASSWORD:-DosvitLocalAdmin-2026!}
+  DOSVIT_TEST_HROMADA_CITIZEN_PASSWORD: ${DOSVIT_TEST_HROMADA_CITIZEN_PASSWORD:-DosvitLocalCitizen-2026!}
+
+services:
+  identity-platform-bootstrap:
+    profiles: [identity-provision]
+    build:
+      context: ..
+      target: seed
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["bun", "packages/database/src/bootstrap-local-databases.ts"]
+    environment:
+      <<: *local-identity-database-environment
+      DOSVIT_ALLOW_REMOTE_TEST_SEED: "true"
+    restart: "no"
+
+  identity-logto-database-bootstrap:
+    profiles: [identity-provision]
+    image: postgres:17-alpine
+    depends_on:
+      identity-platform-bootstrap:
+        condition: service_completed_successfully
+    environment:
+      <<: *local-identity-database-environment
+      DOSVIT_LOGTO_DATABASE_LIFECYCLE: bootstrap
+    command: ["/opt/dosvit/logto-database-lifecycle.sh"]
+    restart: "no"
+    volumes:
+      - ./logto-database-lifecycle.sh:/opt/dosvit/logto-database-lifecycle.sh:ro
+
+  identity-logto-migration:
+    profiles: [identity-provision]
+    image: svhd/logto:1.39.0
+    depends_on:
+      identity-logto-database-bootstrap:
+        condition: service_completed_successfully
+    entrypoint: ["npm"]
+    command: ["run", "cli", "db", "seed", "--", "--swe"]
+    environment:
+      DB_URL: postgresql://${DOSVIT_LOGTO_DATABASE_USER:-dosvit_logto}:${DOSVIT_LOGTO_DATABASE_PASSWORD:-dosvit_logto_local}@postgres:5432/${DOSVIT_LOGTO_DATABASE:-dosvit_logto}
+    restart: "no"
+
+  identity-logto-database-lockdown:
+    profiles: [identity-provision]
+    image: postgres:17-alpine
+    depends_on:
+      identity-logto-migration:
+        condition: service_completed_successfully
+    environment:
+      <<: *local-identity-database-environment
+      DOSVIT_LOGTO_DATABASE_LIFECYCLE: lockdown
+    command: ["/opt/dosvit/logto-database-lifecycle.sh"]
+    restart: "no"
+    volumes:
+      - ./logto-database-lifecycle.sh:/opt/dosvit/logto-database-lifecycle.sh:ro
+
+  logto:
+    profiles: [identity, identity-provision]
+    depends_on:
+      identity-logto-database-lockdown:
+        condition: service_completed_successfully
+    environment:
+      DB_URL: postgresql://${DOSVIT_LOGTO_DATABASE_USER:-dosvit_logto}:${DOSVIT_LOGTO_DATABASE_PASSWORD:-dosvit_logto_local}@postgres:5432/${DOSVIT_LOGTO_DATABASE:-dosvit_logto}
+      ENDPOINT: http://localhost:${DOSVIT_LOGTO_PORT:-3301}
+      ADMIN_ENDPOINT: http://localhost:${DOSVIT_LOGTO_ADMIN_PORT:-3302}
+      PORT: "3301"
+      ADMIN_PORT: "3302"
+      TRUST_PROXY_HEADER: "0"
+
+  identity-apply-local:
+    profiles: [identity-provision]
+    build:
+      context: ..
+      target: seed
+    depends_on:
+      logto:
+        condition: service_healthy
+    command: ["bun", "packages/database/src/provision-local-logto-identity.ts"]
+    environment:
+      <<: *local-identity-management-environment
+    restart: "no"
+
+  identity-verify-local:
+    profiles: [identity-provision]
+    build:
+      context: ..
+      target: seed
+    depends_on:
+      identity-apply-local:
+        condition: service_completed_successfully
+    command: ["bun", "packages/database/src/verify-local-logto-identity.ts"]
+    environment:
+      <<: *local-identity-management-environment
+    restart: "no"
+
+  identity-unchanged-local:
+    profiles: [identity-provision]
+    build:
+      context: ..
+      target: seed
+    depends_on:
+      identity-verify-local:
+        condition: service_completed_successfully
+    entrypoint: ["sh", "-ec"]
+    command:
+      - >-
+        output="$$(bun packages/database/src/provision-local-logto-identity.ts)";
+        printf '%s\n' "$$output";
+        printf '%s\n' "$$output" | grep -F '"status":"succeeded"' >/dev/null;
+        printf '%s\n' "$$output" | grep -F '"mode":"apply"' >/dev/null;
+        printf '%s\n' "$$output" | grep -F '"outcome":"unchanged"' >/dev/null
+    environment:
+      <<: *local-identity-management-environment
+    restart: "no"

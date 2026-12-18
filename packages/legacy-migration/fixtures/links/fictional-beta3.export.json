@@ -1,0 +1,67 @@
+{
+  "manifest": {
+    "format": "dosvit-links-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000000101",
+    "featureAssignment": "inactive",
+    "sourceDatabase": "fictional_links_beta3",
+    "sourceVersion": "2.1.0-beta.3",
+    "capturedAt": "2026-01-02T09:00:00.000Z",
+    "sourceTimezone": "Europe/Kyiv",
+    "schemaFingerprint": "61a71185fc0aa4b798bd30babf7e86ffe33d868446acb2ab62db94bfebb0e23f",
+    "tableNames": ["Link", "LinkTranslation", "_LinkTranslations"],
+    "abandonedPrefixedTables": [],
+    "sourceCounts": {
+      "Link": 2,
+      "LinkTranslation": 2,
+      "LinkTranslations": 2
+    },
+    "recordsChecksum": "f723aff73248e0bb2b82fe71b6fec3a08f1a6ef12a598d94fdc46961c21a1211"
+  },
+  "records": {
+    "links": [
+      {
+        "id": "legacy-link-beta3-1",
+        "status": "ACTIVE",
+        "color": "GreenDark",
+        "url": "https://services.test-veselka.test/",
+        "createdAt": "2025-03-01T12:00:00+02:00",
+        "updatedAt": "2025-03-02T12:00:00+02:00"
+      },
+      {
+        "id": "legacy-link-beta3-2",
+        "status": "INACTIVE",
+        "color": "BlueLight",
+        "url": "https://archive.test-veselka.test/records",
+        "createdAt": "2025-03-03T12:00:00+02:00",
+        "updatedAt": "2025-03-04T12:00:00+02:00"
+      }
+    ],
+    "translations": [
+      {
+        "id": "legacy-link-translation-beta3-1-uk",
+        "lang": "uk",
+        "label": "Послуги вигаданої Веселки",
+        "createdAt": "2025-03-01T12:00:00+02:00",
+        "updatedAt": "2025-03-02T12:00:00+02:00"
+      },
+      {
+        "id": "legacy-link-translation-beta3-2-uk",
+        "lang": "uk",
+        "label": "Архів вигаданої Веселки",
+        "createdAt": "2025-03-03T12:00:00+02:00",
+        "updatedAt": "2025-03-04T12:00:00+02:00"
+      }
+    ],
+    "relations": [
+      {
+        "linkId": "legacy-link-beta3-1",
+        "translationId": "legacy-link-translation-beta3-1-uk"
+      },
+      {
+        "linkId": "legacy-link-beta3-2",
+        "translationId": "legacy-link-translation-beta3-2-uk"
+      }
+    ]
+  }
+}

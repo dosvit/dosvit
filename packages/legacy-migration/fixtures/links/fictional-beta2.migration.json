@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000001",
+  "municipalityKey": "test-hromada",
+  "featureKey": "links",
+  "source": {
+    "system": "legacy-links-prisma1",
+    "database": "fictional_links_beta2",
+    "version": "2.1.0-beta.2",
+    "exportChecksum": "952191e6951ef5f2ed6ded772d40bffb63f1556738af1fe2ca9d171f57f60041"
+  },
+  "importerVersion": "links/1",
+  "batchSize": 2
+}

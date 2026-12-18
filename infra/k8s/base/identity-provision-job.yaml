@@ -1,0 +1,117 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dosvit-identity-provision
+  labels:
+    app.kubernetes.io/name: dosvit-identity-provision
+    app.kubernetes.io/component: identity-provisioning
+  annotations:
+    dosvit.ua/promotion-gate: run-and-verify-before-workload-rollout
+    dosvit.ua/release-order: after-platform-and-tenant-migrations-before-application-rollout
+spec:
+  suspend: true
+  completions: 1
+  parallelism: 1
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: dosvit-identity-provision
+        app.kubernetes.io/component: identity-provisioning
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: wait-for-logto
+          image: dosvit-api:unconfigured
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -euc
+            - |
+              for attempt in $(seq 1 60); do
+                if bun -e "fetch('http://dosvit-logto:3301/oidc/.well-known/openid-configuration').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"; then
+                  exit 0
+                fi
+                sleep 5
+              done
+              exit 1
+          volumeMounts:
+            - name: temporary-files
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+      containers:
+        - name: identity-provision
+          image: dosvit-api:unconfigured
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -euc
+            - |
+              bun packages/database/src/provision-logto-identity.ts | tee /tmp/identity-dry-run.json
+              bun packages/database/src/provision-logto-identity.ts --apply --confirm RECONCILE_DOSVIT_LOGTO_IDENTITY | tee /tmp/identity-apply.json
+              bun packages/database/src/provision-logto-identity.ts --apply --confirm RECONCILE_DOSVIT_LOGTO_IDENTITY | tee /tmp/identity-verify.json
+              grep -F '"outcome":"unchanged"' /tmp/identity-verify.json >/dev/null
+          envFrom:
+            - configMapRef:
+                name: dosvit-identity-provision-config
+          env:
+            - name: DOSVIT_PLATFORM_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-identity-provision-secrets
+                  key: DOSVIT_PLATFORM_DATABASE_URL
+            - name: DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-identity-provision-secrets
+                  key: DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID
+            - name: DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-identity-provision-secrets
+                  key: DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET
+            - name: DOSVIT_PROVISION_REQUEST_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          volumeMounts:
+            - name: temporary-files
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: temporary-files
+          emptyDir:
+            sizeLimit: 128Mi

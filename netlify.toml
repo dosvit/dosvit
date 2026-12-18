@@ -1,0 +1,33 @@
+# Netlify site: the public DOSVIT site on a seeded deploy preview.
+#
+# Point a Netlify project at this repository, provision a database with
+# `netlify db init`, and every deploy builds `@dosvit/public-web` against a
+# freshly seeded copy of the fictional test fleet. See
+# docs/operators/netlify-preview.md.
+#
+# No base directory is set on purpose: the install has to happen at the
+# workspace root for Bun to resolve `workspace:*` dependencies, and paths in
+# this file resolve from the repository root, which is where both the Nuxt
+# output and the deployment's own functions live.
+
+[build]
+  command = "bash infra/netlify/build.sh"
+  publish = "apps/public-web/dist"
+
+[build.environment]
+  BUN_VERSION = "1.3.14"
+  NODE_VERSION = "22"
+  NUXT_TELEMETRY_DISABLED = "1"
+
+[functions]
+  # The API and the Imagor stand-in. Nitro writes the SSR handler separately,
+  # into `.netlify/functions-internal`, which Netlify picks up on its own.
+  directory = "infra/netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  # Seeded originals are immutable: their bytes are a pure function of the
+  # fixture row, and a changed fixture changes the object key.
+  for = "/__s3/*"
+  [headers.values]
+    cache-control = "public, max-age=3600"

@@ -1,0 +1,13 @@
+{
+  "municipalityId": "27000000-0000-4000-8000-000000000001",
+  "municipalityKey": "fictional-e-data-spending",
+  "featureKey": "e-data-spending",
+  "source": {
+    "system": "legacy-e-data-spending-prisma1",
+    "database": "fictional-e-data-spending-beta7",
+    "version": "0.0.3-beta.7",
+    "exportChecksum": "8ef4dcee90dd5d0965b5a9dff302b87e7ee457ef7c1c34761267e76d9ded9373"
+  },
+  "importerVersion": "e-data-spending/1",
+  "batchSize": 3
+}

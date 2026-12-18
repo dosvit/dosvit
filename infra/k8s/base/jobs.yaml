@@ -1,0 +1,163 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dosvit-jobs
+  labels:
+    app.kubernetes.io/name: dosvit-jobs
+    app.kubernetes.io/component: worker
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: dosvit-jobs
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: dosvit-jobs
+        app.kubernetes.io/component: worker
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: jobs
+          image: dosvit-jobs:unconfigured
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: health
+              containerPort: 8091
+          envFrom:
+            - configMapRef:
+                name: dosvit-jobs-config
+          env:
+            - name: DOSVIT_PLATFORM_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: DOSVIT_PLATFORM_DATABASE_URL
+            - name: DOSVIT_S3_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: DOSVIT_S3_ACCESS_KEY
+            - name: DOSVIT_S3_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: DOSVIT_S3_SECRET_KEY
+            - name: DOSVIT_IMAGOR_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: DOSVIT_IMAGOR_SECRET
+            - name: DOSVIT_MEILISEARCH_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: DOSVIT_MEILISEARCH_API_KEY
+            - name: DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID
+            - name: DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET
+            - name: DOSVIT_SMTP_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: DOSVIT_SMTP_USERNAME
+            - name: DOSVIT_SMTP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: DOSVIT_SMTP_PASSWORD
+            - name: INNGEST_EVENT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: INNGEST_EVENT_KEY
+            - name: INNGEST_SIGNING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: INNGEST_SIGNING_KEY
+            - name: INNGEST_SIGNING_KEY_FALLBACK
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-jobs-secrets
+                  key: INNGEST_SIGNING_KEY_FALLBACK
+                  optional: true
+          volumeMounts:
+            - name: tenant-database-credentials
+              mountPath: /var/run/secrets/dosvit
+              readOnly: true
+            - name: temporary-files
+              mountPath: /tmp
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: health
+            failureThreshold: 30
+            periodSeconds: 2
+            timeoutSeconds: 1
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: health
+            failureThreshold: 3
+            periodSeconds: 10
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: health
+            failureThreshold: 3
+            periodSeconds: 5
+            timeoutSeconds: 2
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: tenant-database-credentials
+          secret:
+            secretName: dosvit-jobs-tenant-databases
+            defaultMode: 0440
+        - name: temporary-files
+          emptyDir:
+            sizeLimit: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dosvit-jobs
+  labels:
+    app.kubernetes.io/name: dosvit-jobs
+    app.kubernetes.io/component: worker
+spec:
+  selector:
+    app.kubernetes.io/name: dosvit-jobs
+  ports:
+    - name: health
+      port: 8091
+      targetPort: health

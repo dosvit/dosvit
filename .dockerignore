@@ -1,0 +1,31 @@
+.git
+*.tar
+.dosvit-export-*
+.github
+.DS_Store
+.env
+.env.*
+.nuxt
+.output
+.playwright-mcp
+.turbo
+**/.nuxt
+**/.output
+**/node_modules
+**/*.test.ts
+**/*.test.tsx
+coverage
+docs
+infra
+# `infra/netlify` is a workspace member, so the lockfile refers to it and a
+# frozen install fails without its manifest. Its own dependencies are resolved
+# in the image, not copied from the host.
+!infra/netlify
+infra/netlify/node_modules
+legacy
+node_modules
+playwright-report
+test-results
+tooling
+*.png
+*.log

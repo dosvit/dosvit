@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000001",
+  "municipalityKey": "test-hromada",
+  "featureKey": "services",
+  "source": {
+    "system": "legacy-services-prisma1",
+    "database": "fictional_services_beta18",
+    "version": "0.0.1-beta.18",
+    "exportChecksum": "4fbafa11f9835a9eba2921ae2603fb08cadc414ecf0620c1f24a8a2b6dcf0027"
+  },
+  "importerVersion": "services/1",
+  "batchSize": 5
+}

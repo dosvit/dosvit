@@ -1,0 +1,13 @@
+{
+  "municipalityId": "28000000-0000-4000-8000-000000000001",
+  "municipalityKey": "fictional-documents",
+  "featureKey": "documents",
+  "source": {
+    "system": "legacy-documents-prisma1",
+    "database": "fictional_documents_beta26",
+    "version": "0.1.1-beta.26",
+    "exportChecksum": "9c0bcc326fab2a6f18cc9d74ed233f70730a5553c7946b6e83e0924a165ee793"
+  },
+  "importerVersion": "documents/1",
+  "batchSize": 6
+}

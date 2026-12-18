@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "format": "dosvit-budget-simulator-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000000001",
+    "featureAssignment": "active",
+    "sourceDatabase": "fictional_budget_simulator_beta4",
+    "sourceVersion": "0.0.2-beta.4",
+    "capturedAt": "2026-01-03T10:00:00.000Z",
+    "schemaFingerprint": "1476737f472edcad77284ee5ec34bcc44e3b352f67ebf42971f876c7c6288ba7",
+    "businessTableNames": ["Iframe"],
+    "unexpectedBusinessTables": [],
+    "abandonedPrefixedTables": [],
+    "sourceCounts": {
+      "Iframe": 1
+    },
+    "recordsChecksum": "71296c780c359dab38c381e81da80c97bcb8f0b6d6ad8a95001fecb7691e6690"
+  },
+  "schemaInventory": {
+    "tables": {
+      "Iframe": {
+        "columns": [
+          {
+            "name": "id",
+            "prismaType": "ID",
+            "nullable": false,
+            "identity": "primary-key"
+          },
+          {
+            "name": "slug",
+            "prismaType": "String",
+            "nullable": false,
+            "identity": "none"
+          }
+        ],
+        "relations": []
+      }
+    },
+    "enums": {}
+  },
+  "records": {
+    "iframes": [
+      {
+        "id": "legacy-budget-simulator-iframe-1",
+        "slug": "fictional-test-hromada"
+      }
+    ]
+  }
+}

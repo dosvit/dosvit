@@ -1,0 +1,32 @@
+{
+  "name": "@dosvit/notification-delivery",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./administration": "./src/administration.ts",
+    "./drizzle-repository": "./src/drizzle-repository.ts",
+    "./schema": "./src/schema.ts",
+    "./smtp": "./src/smtp.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "test": "vitest run",
+    "test:smtp-integration": "bun src/smtp.integration.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dosvit/contracts": "workspace:*",
+    "drizzle-orm": "^0.45.2",
+    "nodemailer": "9.0.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/nodemailer": "^8.0.1",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

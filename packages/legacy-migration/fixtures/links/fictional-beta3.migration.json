@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000101",
+  "municipalityKey": "test-veselka",
+  "featureKey": "links",
+  "source": {
+    "system": "legacy-links-prisma1",
+    "database": "fictional_links_beta3",
+    "version": "2.1.0-beta.3",
+    "exportChecksum": "5cb60d1e0dd3776da72528bfda1dc16624825cfadb7688658410a0962d453119"
+  },
+  "importerVersion": "links/1",
+  "batchSize": 2
+}

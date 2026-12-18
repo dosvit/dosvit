@@ -1,0 +1,130 @@
+{
+  "manifest": {
+    "format": "dosvit-static-pages-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "00000000-0000-4000-8000-000000009110",
+    "sourceDatabase": "fictional_static_pages_beta10",
+    "sourceVersion": "2.1.0-beta.10",
+    "capturedAt": "2026-01-11T12:00:00.000Z",
+    "recordsChecksum": "bf616bf12932f78d43e6bc895aa146c520bb866d82e7200e987f1caffb67c5a7",
+    "objectsChecksum": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "records": {
+    "groups": [
+      {
+        "id": "legacy-group-beta10-1",
+        "slug": "meshkantsiam",
+        "isActive": true,
+        "menuIcon": "people",
+        "sort": 1,
+        "createdAt": "2021-06-01T08:00:00.000Z",
+        "updatedAt": "2022-06-01T08:00:00.000Z",
+        "translations": [
+          {
+            "id": "legacy-group-translation-beta10-1",
+            "lang": "uk",
+            "title": "Мешканцям",
+            "createdAt": "2021-06-01T08:00:00.000Z",
+            "updatedAt": "2022-06-01T08:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "id": "legacy-group-beta10-2",
+        "slug": "archive-info",
+        "isActive": false,
+        "menuIcon": null,
+        "sort": 3,
+        "createdAt": "2021-06-02T08:00:00.000Z",
+        "updatedAt": "2022-06-02T08:00:00.000Z",
+        "translations": [
+          {
+            "id": "legacy-group-translation-beta10-2",
+            "lang": "uk",
+            "title": "Архівна інформація",
+            "createdAt": "2021-06-02T08:00:00.000Z",
+            "updatedAt": "2022-06-02T08:00:00.000Z"
+          }
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "id": "legacy-page-beta10-1",
+        "groupId": "legacy-group-beta10-1",
+        "slug": "test-rules",
+        "isActive": true,
+        "inMenu": true,
+        "menuIcon": "rules",
+        "sort": 1,
+        "publishedAt": "2022-06-03T09:00:00.000Z",
+        "galleryId": null,
+        "createdAt": "2021-06-03T08:00:00.000Z",
+        "updatedAt": "2022-06-03T09:00:00.000Z",
+        "translations": [
+          {
+            "id": "legacy-page-translation-beta10-1",
+            "lang": "uk",
+            "title": "Тестові правила",
+            "body": "<h2>Правила</h2><ol><li><p>Перший вигаданий пункт</p></li><li><p>Другий вигаданий пункт</p></li></ol>",
+            "createdAt": "2021-06-03T08:00:00.000Z",
+            "updatedAt": "2022-06-03T09:00:00.000Z"
+          }
+        ],
+        "documentIds": []
+      },
+      {
+        "id": "legacy-page-beta10-2",
+        "groupId": "legacy-group-beta10-1",
+        "slug": "test-advice",
+        "isActive": true,
+        "inMenu": true,
+        "menuIcon": null,
+        "sort": 2,
+        "publishedAt": "2022-06-04T09:00:00.000Z",
+        "galleryId": null,
+        "createdAt": "2021-06-04T08:00:00.000Z",
+        "updatedAt": "2022-06-04T09:00:00.000Z",
+        "translations": [
+          {
+            "id": "legacy-page-translation-beta10-2",
+            "lang": "uk",
+            "title": "Тестова порада",
+            "body": "<blockquote><p>Усі назви та події у цьому прикладі вигадані.</p></blockquote>",
+            "createdAt": "2021-06-04T08:00:00.000Z",
+            "updatedAt": "2022-06-04T09:00:00.000Z"
+          }
+        ],
+        "documentIds": []
+      },
+      {
+        "id": "legacy-page-beta10-3",
+        "groupId": "legacy-group-beta10-2",
+        "slug": "old-test-note",
+        "isActive": true,
+        "inMenu": false,
+        "menuIcon": null,
+        "sort": 1,
+        "publishedAt": "2022-06-05T09:00:00.000Z",
+        "galleryId": null,
+        "createdAt": "2021-06-05T08:00:00.000Z",
+        "updatedAt": "2022-06-05T09:00:00.000Z",
+        "translations": [
+          {
+            "id": "legacy-page-translation-beta10-3",
+            "lang": "uk",
+            "title": "Стара тестова нотатка",
+            "body": "<p>Активна сторінка не видима через неактивну групу.</p>",
+            "createdAt": "2021-06-05T08:00:00.000Z",
+            "updatedAt": "2022-06-05T09:00:00.000Z"
+          }
+        ],
+        "documentIds": []
+      }
+    ],
+    "galleries": [],
+    "galleryItems": [],
+    "documents": [],
+    "files": []
+  }
+}

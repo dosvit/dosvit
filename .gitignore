@@ -1,0 +1,29 @@
+node_modules/
+.turbo/
+.nuxt/
+.output/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Accidental Vue language-service emit beside source components.
+**/*.vue.js
+
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+tmp
+legacy
+.playwright-mcp
+
+# Confidential legacy Core export; it contains signing-key columns.
+/migrations/legacy/core/module_municipality.sql
+# Municipality export archives and private working directories.
+/*.tar
+/.dosvit-export-*/
+tooling/browser-regression/tests/snapshots
+.netlify/

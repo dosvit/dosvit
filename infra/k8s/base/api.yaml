@@ -1,0 +1,143 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dosvit-api
+  labels:
+    app.kubernetes.io/name: dosvit-api
+    app.kubernetes.io/component: api
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: dosvit-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: dosvit-api
+        app.kubernetes.io/component: api
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: dosvit-api:unconfigured
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 4000
+          envFrom:
+            - configMapRef:
+                name: dosvit-api-config
+          env:
+            - name: DOSVIT_PLATFORM_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-api-secrets
+                  key: DOSVIT_PLATFORM_DATABASE_URL
+            - name: DOSVIT_S3_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-api-secrets
+                  key: DOSVIT_S3_ACCESS_KEY
+            - name: DOSVIT_S3_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-api-secrets
+                  key: DOSVIT_S3_SECRET_KEY
+            - name: DOSVIT_IMAGOR_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-api-secrets
+                  key: DOSVIT_IMAGOR_SECRET
+            - name: DOSVIT_MEILISEARCH_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-api-secrets
+                  key: DOSVIT_MEILISEARCH_API_KEY
+            - name: DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-api-secrets
+                  key: DOSVIT_LOGTO_MANAGEMENT_CLIENT_ID
+            - name: DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-api-secrets
+                  key: DOSVIT_LOGTO_MANAGEMENT_CLIENT_SECRET
+            - name: INNGEST_EVENT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dosvit-api-secrets
+                  key: INNGEST_EVENT_KEY
+          volumeMounts:
+            - name: tenant-database-credentials
+              mountPath: /var/run/secrets/dosvit
+              readOnly: true
+            - name: temporary-files
+              mountPath: /tmp
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            failureThreshold: 30
+            periodSeconds: 2
+            timeoutSeconds: 1
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            failureThreshold: 3
+            periodSeconds: 10
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            failureThreshold: 3
+            periodSeconds: 5
+            timeoutSeconds: 2
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: tenant-database-credentials
+          secret:
+            secretName: dosvit-api-tenant-databases
+            defaultMode: 0440
+        - name: temporary-files
+          emptyDir:
+            # A 32 GiB TAR and its extracted files coexist during verification.
+            sizeLimit: 66Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dosvit-api
+  labels:
+    app.kubernetes.io/name: dosvit-api
+    app.kubernetes.io/component: api
+spec:
+  selector:
+    app.kubernetes.io/name: dosvit-api
+  ports:
+    - name: http
+      port: 4000
+      targetPort: http

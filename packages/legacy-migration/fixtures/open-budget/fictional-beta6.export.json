@@ -1,0 +1,335 @@
+{
+  "manifest": {
+    "format": "dosvit-open-budget-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "26000000-0000-4000-8000-000000000001",
+    "featureAssignment": "active",
+    "sourceDatabase": "fictional-open-budget-beta6",
+    "sourceVersion": "1.1.0-beta.6",
+    "capturedAt": "2026-07-31T12:00:00.000Z",
+    "sourceTimezone": "Europe/Kyiv",
+    "schemaFingerprint": "22aae93594fe47958dfcc10ec5000c6e20b6e521cd3537c6513e4bd812ab866c",
+    "tableNames": [
+      "Attachment",
+      "AttachmentTranslation",
+      "Classifier",
+      "ClassifierTranslation",
+      "Document",
+      "DocumentEntry",
+      "Entry",
+      "EntryGroup",
+      "EntryGroupTranslation",
+      "EntryTranslation",
+      "File",
+      "Report",
+      "Settings",
+      "_AttachmentToFile",
+      "_AttachmentTranslations",
+      "_Classifier2Documents",
+      "_Classifier2Entries",
+      "_ClassifierTranslation",
+      "_Document2DocumentEntries",
+      "_DocumentEntry2Entry",
+      "_Entry2Group",
+      "_EntryGroupTranslation",
+      "_EntryTranslation",
+      "_Report2Documents",
+      "_SettingsAttachments"
+    ],
+    "abandonedPrefixedTables": [],
+    "sourceCounts": {
+      "Settings": 1,
+      "Classifier": 2,
+      "ClassifierTranslation": 2,
+      "EntryGroup": 1,
+      "EntryGroupTranslation": 1,
+      "Entry": 3,
+      "EntryTranslation": 3,
+      "Report": 2,
+      "Document": 4,
+      "DocumentEntry": 6,
+      "Attachment": 1,
+      "AttachmentTranslation": 1,
+      "File": 1
+    },
+    "recordsChecksum": "84e4ead25e1cc4d502402cc2d4d5d4a25e920d563663552ecd3cacd303634ef9",
+    "objectsChecksum": "51cfe4a4038834f8e6f1c8e6b948ff326c79d8fe445fcaa0aac6d7b224fc1ec1"
+  },
+  "records": {
+    "settings": [
+      {
+        "id": "legacy-open-budget-settings",
+        "type": "OLD",
+        "budgetId": null,
+        "titleText": "Бюджет вигаданої громади",
+        "documentsTagId": "legacy-budget-documents-tag",
+        "responsibleId": "legacy-budget-department",
+        "showPB": true,
+        "attachmentIds": ["legacy-budget-attachment"],
+        "createdAt": "2021-05-20T09:00:00.000Z",
+        "updatedAt": "2025-01-10T10:00:00.000Z"
+      }
+    ],
+    "classifiers": [
+      {
+        "id": "legacy-income-classifier",
+        "type": "INCOME",
+        "isDefault": true,
+        "isTotalClassifier": true,
+        "isProfitable": true,
+        "translations": [
+          {
+            "id": "legacy-income-classifier-uk",
+            "lang": "uk",
+            "name": "Доходи",
+            "alias": "Доходи бюджету",
+            "createdAt": "2021-05-20T09:01:00.000Z",
+            "updatedAt": "2021-05-20T09:01:00.000Z"
+          }
+        ],
+        "createdAt": "2021-05-20T09:01:00.000Z",
+        "updatedAt": "2021-05-20T09:01:00.000Z"
+      },
+      {
+        "id": "legacy-outcome-classifier",
+        "type": "OUTCOME",
+        "isDefault": false,
+        "isTotalClassifier": true,
+        "isProfitable": false,
+        "translations": [
+          {
+            "id": "legacy-outcome-classifier-uk",
+            "lang": "uk",
+            "name": "Видатки",
+            "alias": "Видатки бюджету",
+            "createdAt": "2021-05-20T09:02:00.000Z",
+            "updatedAt": "2021-05-20T09:02:00.000Z"
+          }
+        ],
+        "createdAt": "2021-05-20T09:02:00.000Z",
+        "updatedAt": "2021-05-20T09:02:00.000Z"
+      }
+    ],
+    "entryGroups": [
+      {
+        "id": "legacy-transfer-group",
+        "code": "TR",
+        "isTransfer": true,
+        "translations": [
+          {
+            "id": "legacy-transfer-group-uk",
+            "lang": "uk",
+            "name": "Трансферти",
+            "createdAt": "2021-05-20T09:03:00.000Z",
+            "updatedAt": "2021-05-20T09:03:00.000Z"
+          }
+        ],
+        "createdAt": "2021-05-20T09:03:00.000Z",
+        "updatedAt": "2021-05-20T09:03:00.000Z"
+      }
+    ],
+    "entries": [
+      {
+        "id": "legacy-income-entry-tax",
+        "code": "11010000",
+        "classifierId": "legacy-income-classifier",
+        "groupId": null,
+        "translations": [
+          {
+            "id": "legacy-income-entry-tax-uk",
+            "lang": "uk",
+            "name": "Податкові надходження",
+            "createdAt": "2021-05-20T09:04:00.000Z",
+            "updatedAt": "2021-05-20T09:04:00.000Z"
+          }
+        ],
+        "createdAt": "2021-05-20T09:04:00.000Z",
+        "updatedAt": "2021-05-20T09:04:00.000Z"
+      },
+      {
+        "id": "legacy-income-entry-transfer",
+        "code": "41030000",
+        "classifierId": "legacy-income-classifier",
+        "groupId": "legacy-transfer-group",
+        "translations": [
+          {
+            "id": "legacy-income-entry-transfer-uk",
+            "lang": "uk",
+            "name": "Міжбюджетні трансферти",
+            "createdAt": "2021-05-20T09:05:00.000Z",
+            "updatedAt": "2021-05-20T09:05:00.000Z"
+          }
+        ],
+        "createdAt": "2021-05-20T09:05:00.000Z",
+        "updatedAt": "2021-05-20T09:05:00.000Z"
+      },
+      {
+        "id": "legacy-outcome-entry-education",
+        "code": "0611021",
+        "classifierId": "legacy-outcome-classifier",
+        "groupId": null,
+        "translations": [
+          {
+            "id": "legacy-outcome-entry-education-uk",
+            "lang": "uk",
+            "name": "Освіта вигаданої громади",
+            "createdAt": "2021-05-20T09:06:00.000Z",
+            "updatedAt": "2021-05-20T09:06:00.000Z"
+          }
+        ],
+        "createdAt": "2021-05-20T09:06:00.000Z",
+        "updatedAt": "2021-05-20T09:06:00.000Z"
+      }
+    ],
+    "reports": [
+      {
+        "id": "legacy-report-2025-q1",
+        "quarterId": 221,
+        "createdAt": "2025-04-01T08:00:00.000Z",
+        "updatedAt": "2025-04-02T08:00:00.000Z"
+      },
+      {
+        "id": "legacy-report-2025-q2",
+        "quarterId": 222,
+        "createdAt": "2025-07-01T08:00:00.000Z",
+        "updatedAt": "2025-07-02T08:00:00.000Z"
+      }
+    ],
+    "documents": [
+      {
+        "id": "legacy-document-q1-income",
+        "reportId": "legacy-report-2025-q1",
+        "classifierId": "legacy-income-classifier",
+        "createdAt": "2025-04-01T08:01:00.000Z",
+        "updatedAt": "2025-04-02T08:01:00.000Z"
+      },
+      {
+        "id": "legacy-document-q1-outcome",
+        "reportId": "legacy-report-2025-q1",
+        "classifierId": "legacy-outcome-classifier",
+        "createdAt": "2025-04-01T08:02:00.000Z",
+        "updatedAt": "2025-04-02T08:02:00.000Z"
+      },
+      {
+        "id": "legacy-document-q2-income",
+        "reportId": "legacy-report-2025-q2",
+        "classifierId": "legacy-income-classifier",
+        "createdAt": "2025-07-01T08:01:00.000Z",
+        "updatedAt": "2025-07-02T08:01:00.000Z"
+      },
+      {
+        "id": "legacy-document-q2-outcome",
+        "reportId": "legacy-report-2025-q2",
+        "classifierId": "legacy-outcome-classifier",
+        "createdAt": "2025-07-01T08:02:00.000Z",
+        "updatedAt": "2025-07-02T08:02:00.000Z"
+      }
+    ],
+    "documentEntries": [
+      {
+        "id": "legacy-value-q1-tax",
+        "documentId": "legacy-document-q1-income",
+        "entryId": "legacy-income-entry-tax",
+        "plan": "1200000",
+        "fact": "1180000",
+        "createdAt": "2025-04-01T08:03:00.000Z",
+        "updatedAt": "2025-04-02T08:03:00.000Z"
+      },
+      {
+        "id": "legacy-value-q1-transfer",
+        "documentId": "legacy-document-q1-income",
+        "entryId": "legacy-income-entry-transfer",
+        "plan": "340000",
+        "fact": "310000",
+        "createdAt": "2025-04-01T08:04:00.000Z",
+        "updatedAt": "2025-04-02T08:04:00.000Z"
+      },
+      {
+        "id": "legacy-value-q1-education",
+        "documentId": "legacy-document-q1-outcome",
+        "entryId": "legacy-outcome-entry-education",
+        "plan": "980000",
+        "fact": "950000",
+        "createdAt": "2025-04-01T08:05:00.000Z",
+        "updatedAt": "2025-04-02T08:05:00.000Z"
+      },
+      {
+        "id": "legacy-value-q2-tax",
+        "documentId": "legacy-document-q2-income",
+        "entryId": "legacy-income-entry-tax",
+        "plan": "1250000",
+        "fact": "1230000",
+        "createdAt": "2025-07-01T08:03:00.000Z",
+        "updatedAt": "2025-07-02T08:03:00.000Z"
+      },
+      {
+        "id": "legacy-value-q2-transfer",
+        "documentId": "legacy-document-q2-income",
+        "entryId": "legacy-income-entry-transfer",
+        "plan": "355000",
+        "fact": "350000",
+        "createdAt": "2025-07-01T08:04:00.000Z",
+        "updatedAt": "2025-07-02T08:04:00.000Z"
+      },
+      {
+        "id": "legacy-value-q2-education",
+        "documentId": "legacy-document-q2-outcome",
+        "entryId": "legacy-outcome-entry-education",
+        "plan": "1000000",
+        "fact": "1010000",
+        "createdAt": "2025-07-01T08:05:00.000Z",
+        "updatedAt": "2025-07-02T08:05:00.000Z"
+      }
+    ],
+    "attachments": [
+      {
+        "id": "legacy-budget-attachment",
+        "fileId": "legacy-budget-file",
+        "translations": [
+          {
+            "id": "legacy-budget-attachment-uk",
+            "lang": "uk",
+            "title": "budget-note.pdf",
+            "createdAt": "2025-01-10T09:00:00.000Z",
+            "updatedAt": "2025-01-10T09:00:00.000Z"
+          }
+        ],
+        "createdAt": "2025-01-10T09:00:00.000Z",
+        "updatedAt": "2025-01-10T09:00:00.000Z"
+      }
+    ],
+    "files": [
+      {
+        "id": "legacy-budget-file",
+        "path": "attachments/fictional-budget-note.pdf",
+        "filename": "budget-note.pdf",
+        "mimetype": "application/pdf",
+        "encoding": "7bit",
+        "legacySize": 33,
+        "attachmentId": "legacy-budget-attachment",
+        "sourceObject": {
+          "storageArea": "fictional-open-budget-fixture",
+          "objectKey": "attachments/fictional-budget-note.pdf",
+          "byteSize": 33,
+          "sha256": "b75561b18c88febe5ba9709eaacd2edee488fe5a9809ee2f248060e622213fc5"
+        },
+        "createdAt": "2025-01-10T09:00:00.000Z",
+        "updatedAt": "2025-01-10T09:00:00.000Z"
+      }
+    ],
+    "resolvedReferences": {
+      "documentTags": [
+        {
+          "legacyId": "legacy-budget-documents-tag",
+          "targetId": "26000000-0000-4000-8000-000000000101"
+        }
+      ],
+      "communityStructureUnits": [
+        {
+          "legacyId": "legacy-budget-department",
+          "targetId": "26000000-0000-4000-8000-000000000102"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,126 @@
+# Routed deployment overlay for the self-contained stack.
+#
+#   bun run stack:up:routed                 # with compose.preview.yaml
+#   bun run stack:up:authenticated:routed   # with compose.authenticated.yaml
+#
+# This overlay is authenticated-only: it labels `logto` and `oauth2-proxy`, so
+# it is always layered over one of the two identity overlays, never over the
+# base stack alone. Public traffic reaches Public Nuxt, Logto, or oauth2-proxy;
+# Admin Nuxt and the API stay private on the application network. Storage and
+# image URLs are rewritten because their signatures cover the host and path a
+# browser will actually request.
+
+networks:
+  dokploy-network:
+    external: true
+
+services:
+  public-web:
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${DEPLOYMENT_NETWORK:-dokploy-network}
+      - traefik.http.middlewares.dosvit-public-https-redirect.redirectscheme.scheme=https
+      - traefik.http.routers.dosvit-public.rule=Host(`${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-public.entrypoints=web
+      - traefik.http.routers.dosvit-public.middlewares=dosvit-public-https-redirect
+      - traefik.http.routers.dosvit-public-secure.rule=Host(`${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-public-secure.entrypoints=websecure
+      - traefik.http.routers.dosvit-public-secure.tls=true
+      - traefik.http.routers.dosvit-public-secure.tls.certresolver=${DEPLOYMENT_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.services.dosvit-public.loadbalancer.server.port=3000
+
+  oauth2-proxy:
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${DEPLOYMENT_NETWORK:-dokploy-network}
+      - traefik.http.middlewares.dosvit-admin-https-redirect.redirectscheme.scheme=https
+      - traefik.http.routers.dosvit-admin.rule=Host(`admin.${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-admin.entrypoints=web
+      - traefik.http.routers.dosvit-admin.middlewares=dosvit-admin-https-redirect
+      - traefik.http.routers.dosvit-admin-secure.rule=Host(`admin.${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-admin-secure.entrypoints=websecure
+      - traefik.http.routers.dosvit-admin-secure.tls=true
+      - traefik.http.routers.dosvit-admin-secure.tls.certresolver=${DEPLOYMENT_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.services.dosvit-admin.loadbalancer.server.port=4180
+
+  logto:
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${DEPLOYMENT_NETWORK:-dokploy-network}
+      - traefik.http.middlewares.dosvit-identity-https-redirect.redirectscheme.scheme=https
+      - traefik.http.routers.dosvit-identity.rule=Host(`${DOSVIT_IDENTITY_HOST:-id.dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-identity.entrypoints=web
+      - traefik.http.routers.dosvit-identity.middlewares=dosvit-identity-https-redirect
+      - traefik.http.routers.dosvit-identity-secure.rule=Host(`${DOSVIT_IDENTITY_HOST:-id.dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-identity-secure.entrypoints=websecure
+      - traefik.http.routers.dosvit-identity-secure.tls=true
+      - traefik.http.routers.dosvit-identity-secure.tls.certresolver=${DEPLOYMENT_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.services.dosvit-identity.loadbalancer.server.port=3301
+
+  # Serves the transformed images referenced by every page. Reachable by a
+  # browser because the API hands out absolute Imagor URLs.
+  imagor:
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${DEPLOYMENT_NETWORK:-dokploy-network}
+      - traefik.http.middlewares.dosvit-images-https-redirect.redirectscheme.scheme=https
+      - traefik.http.routers.dosvit-images.rule=Host(`images.${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-images.entrypoints=web
+      - traefik.http.routers.dosvit-images.middlewares=dosvit-images-https-redirect
+      - traefik.http.routers.dosvit-images-secure.rule=Host(`images.${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-images-secure.entrypoints=websecure
+      - traefik.http.routers.dosvit-images-secure.tls=true
+      - traefik.http.routers.dosvit-images-secure.tls.certresolver=${DEPLOYMENT_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.services.dosvit-images.loadbalancer.server.port=8000
+
+  # Serves the presigned download URLs. Every request still has to carry a
+  # valid SigV4 signature, which is why the credentials below stop being
+  # optional the moment this is routed.
+  versity:
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${DEPLOYMENT_NETWORK:-dokploy-network}
+      - traefik.http.middlewares.dosvit-storage-https-redirect.redirectscheme.scheme=https
+      - traefik.http.routers.dosvit-storage.rule=Host(`storage.${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-storage.entrypoints=web
+      - traefik.http.routers.dosvit-storage.middlewares=dosvit-storage-https-redirect
+      - traefik.http.routers.dosvit-storage-secure.rule=Host(`storage.${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}`)
+      - traefik.http.routers.dosvit-storage-secure.entrypoints=websecure
+      - traefik.http.routers.dosvit-storage-secure.tls=true
+      - traefik.http.routers.dosvit-storage-secure.tls.certresolver=${DEPLOYMENT_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.services.dosvit-storage.loadbalancer.server.port=7070
+
+  dosvit-api:
+    environment:
+      # The two URLs a browser follows. They must name the routed hosts, not
+      # the loopback ports, and the signatures are computed over these values.
+      DOSVIT_S3_PUBLIC_ENDPOINT: ${DEPLOYMENT_SCHEME:-https}://storage.${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}
+      DOSVIT_IMAGOR_PUBLIC_URL: ${DEPLOYMENT_SCHEME:-https}://images.${DEPLOYMENT_HOST:-dosvit.preview.dev.terion.pro}
+      # Routing object storage and Imagor onto the public internet makes the
+      # repository's local-only defaults a way in: the access key would let
+      # anyone write to the bucket, and the signing secret would let anyone
+      # transform anything in it. Compose refuses to start without both.
+      DOSVIT_S3_ACCESS_KEY: ${DOSVIT_S3_ACCESS_KEY:?set a private DOSVIT_S3_ACCESS_KEY before routing object storage}
+      DOSVIT_S3_SECRET_KEY: ${DOSVIT_S3_SECRET_KEY:?set a private DOSVIT_S3_SECRET_KEY before routing object storage}
+      DOSVIT_IMAGOR_SECRET: ${DOSVIT_IMAGOR_SECRET:?set a private DOSVIT_IMAGOR_SECRET before routing image transforms}
+
+  # The seeder verifies the transforms it writes, so it signs with the same
+  # secret; it keeps reaching both services by their internal names.
+  seed:
+    environment:
+      DOSVIT_IMAGOR_SECRET: ${DOSVIT_IMAGOR_SECRET:?set a private DOSVIT_IMAGOR_SECRET before routing image transforms}

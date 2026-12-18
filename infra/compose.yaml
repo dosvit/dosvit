@@ -1,0 +1,551 @@
+name: dosvit
+
+# Shared settings for the containerised stack. The fleet's role passwords are
+# read from the environment rather than left to their built-in defaults, so a
+# generated `infra/.env` reaches the seeder and the API instead of being
+# silently ignored — see `bun run stack:env`.
+x-fleet-connection: &fleet-connection
+  DOSVIT_POSTGRES_HOST: postgres
+  DOSVIT_POSTGRES_PORT: "5432"
+
+x-fleet-roles: &fleet-roles
+  DOSVIT_PLATFORM_PASSWORD: ${DOSVIT_PLATFORM_PASSWORD:-dosvit_platform_local}
+  DOSVIT_TEST_TENANT_PASSWORD: ${DOSVIT_TEST_TENANT_PASSWORD:-dosvit_test_hromada_local}
+  DOSVIT_TEST_TENANT_2_PASSWORD: ${DOSVIT_TEST_TENANT_2_PASSWORD:-dosvit_test_veselka_local}
+  DOSVIT_TEST_TENANT_3_PASSWORD: ${DOSVIT_TEST_TENANT_3_PASSWORD:-dosvit_test_obrii_local}
+
+x-object-storage: &object-storage
+  DOSVIT_S3_ACCESS_KEY: ${DOSVIT_S3_ACCESS_KEY:-dosvit-local-access-key}
+  DOSVIT_S3_SECRET_KEY: ${DOSVIT_S3_SECRET_KEY:-dosvit-local-secret-key-not-for-production}
+  DOSVIT_S3_REGION: ${DOSVIT_S3_REGION:-us-east-1}
+  DOSVIT_S3_BUCKET: ${DOSVIT_S3_BUCKET:-dosvit-local-images}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DOSVIT_POSTGRES_ADMIN_DATABASE:-postgres}
+      POSTGRES_USER: ${DOSVIT_POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD: ${DOSVIT_POSTGRES_ADMIN_PASSWORD:-postgres}
+    ports:
+      - "127.0.0.1:${DOSVIT_POSTGRES_PORT:-54329}:5432"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - dosvit-postgres:/var/lib/postgresql/data
+
+  postgres-relocation:
+    profiles:
+      - database-relocation
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DOSVIT_POSTGRES_ADMIN_DATABASE:-postgres}
+      POSTGRES_USER: ${DOSVIT_POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD: ${DOSVIT_POSTGRES_ADMIN_PASSWORD:-postgres}
+    ports:
+      - "127.0.0.1:${DOSVIT_RELOCATION_POSTGRES_PORT:-54330}:5432"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - dosvit-postgres-relocation:/var/lib/postgresql/data
+
+  logto:
+    profiles:
+      - identity
+    image: svhd/logto:1.39.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint:
+      - npm
+      - start
+    environment:
+      DB_URL: postgresql://${DOSVIT_LOGTO_DATABASE_USER:-dosvit_logto}:${DOSVIT_LOGTO_DATABASE_PASSWORD:-dosvit_logto_local}@postgres:5432/${DOSVIT_LOGTO_DATABASE:-dosvit_logto}
+      ENDPOINT: ${DOSVIT_LOGTO_ENDPOINT:-http://localhost:3301}
+      ADMIN_ENDPOINT: ${DOSVIT_LOGTO_ADMIN_ENDPOINT:-http://localhost:3302}
+      PORT: ${DOSVIT_LOGTO_PORT:-3301}
+      ADMIN_PORT: ${DOSVIT_LOGTO_ADMIN_PORT:-3302}
+      TRUST_PROXY_HEADER: ${DOSVIT_LOGTO_TRUST_PROXY_HEADER:-0}
+      DATABASE_STATEMENT_TIMEOUT: "5000"
+      PRIVATE_KEY_ROTATION_GRACE_PERIOD: "86400"
+    ports:
+      - "127.0.0.1:${DOSVIT_LOGTO_PORT:-3301}:${DOSVIT_LOGTO_PORT:-3301}"
+      - "127.0.0.1:${DOSVIT_LOGTO_ADMIN_PORT:-3302}:${DOSVIT_LOGTO_ADMIN_PORT:-3302}"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          node -e "fetch('http://127.0.0.1:$${PORT}/oidc/.well-known/openid-configuration')
+          .then((response) => process.exit(response.ok ? 0 : 1))
+          .catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  versity:
+    profiles:
+      - storage
+      - images
+      - stack
+    image: versity/versitygw:v1.4.1
+    environment:
+      ROOT_ACCESS_KEY: ${DOSVIT_S3_ACCESS_KEY:-dosvit-local-access-key}
+      ROOT_SECRET_KEY: ${DOSVIT_S3_SECRET_KEY:-dosvit-local-secret-key-not-for-production}
+      VGW_PORT: ":7070"
+      VGW_HEALTH: /health
+      VGW_BACKEND: posix
+      VGW_BACKEND_ARGS: /data
+    ports:
+      - "127.0.0.1:${DOSVIT_S3_PORT:-7070}:7070"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:7070/health >/dev/null
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    volumes:
+      - dosvit-object-data:/data
+
+  imagor:
+    profiles:
+      - images
+      - stack
+    image: shumc/imagor:1.9.2
+    depends_on:
+      versity:
+        condition: service_healthy
+    environment:
+      PORT: "8000"
+      IMAGOR_UNSAFE: ${DOSVIT_IMAGOR_UNSAFE:-1}
+      # Signed URLs are always accepted; `IMAGOR_UNSAFE` only decides whether
+      # unsigned ones are accepted too. The default lets the containerised
+      # stack sign its image URLs — it has to, because a non-loopback Imagor
+      # endpoint may not be unsigned — without changing what the loopback
+      # development flow does.
+      IMAGOR_SECRET: ${DOSVIT_IMAGOR_SECRET:-dosvit-local-image-signing-secret-not-for-production}
+      IMAGOR_SIGNER_TYPE: sha256
+      IMAGOR_SIGNER_TRUNCATE: "40"
+      IMAGOR_AUTO_WEBP: "1"
+      HTTP_LOADER_DISABLE: "1"
+      AWS_ACCESS_KEY_ID: ${DOSVIT_S3_ACCESS_KEY:-dosvit-local-access-key}
+      AWS_SECRET_ACCESS_KEY: ${DOSVIT_S3_SECRET_KEY:-dosvit-local-secret-key-not-for-production}
+      AWS_REGION: ${DOSVIT_S3_REGION:-us-east-1}
+      S3_ENDPOINT: http://versity:7070
+      S3_FORCE_PATH_STYLE: "1"
+      S3_LOADER_BUCKET: ${DOSVIT_S3_BUCKET:-dosvit-local-images}
+      S3_LOADER_BASE_DIR: originals
+      S3_RESULT_STORAGE_BUCKET: ${DOSVIT_S3_BUCKET:-dosvit-local-images}
+      S3_RESULT_STORAGE_BASE_DIR: variants
+      S3_RESULT_STORAGE_ACL: private
+      VIPS_MAX_RESOLUTION: "40000000"
+      VIPS_MAX_ANIMATION_FRAMES: "100"
+    ports:
+      - "127.0.0.1:${DOSVIT_IMAGOR_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --silent
+        - --show-error
+        - --output
+        - /dev/null
+        - --max-time
+        - "2"
+        - http://127.0.0.1:8000/
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  # ── Self-contained stack ──────────────────────────────────────────────
+  #
+  # `bun run stack:up` builds these from the repository and boots the whole
+  # seeded site on one command. Search, geocoding, background jobs, mail and
+  # identity stay out of it: each is another container, and the API treats all
+  # of them as optional, degrading exactly as `bun run dev` does without them.
+  #
+  # Two names for one service is the recurring theme below. A container
+  # reaches object storage as `versity` and Imagor as `imagor`, while a
+  # browser can only reach the ports published on the host, so the settings
+  # that end up in a page are the published ones and the settings this
+  # deployment dials are the internal ones.
+
+  versity-bucket:
+    profiles:
+      - stack
+    image: busybox:1.37.0
+    # A versitygw posix bucket is a directory under its data root. Creating it
+    # here rather than with `storage:bootstrap` keeps that script's
+    # loopback-only, curl-based path out of the image.
+    command:
+      - sh
+      - -c
+      - mkdir -p "/data/${DOSVIT_S3_BUCKET:-dosvit-local-images}"
+    restart: "no"
+    volumes:
+      - dosvit-object-data:/data
+
+  seed:
+    profiles:
+      - stack
+    build:
+      context: ..
+      target: seed
+    depends_on:
+      postgres:
+        condition: service_healthy
+      versity:
+        condition: service_healthy
+      versity-bucket:
+        condition: service_completed_successfully
+      imagor:
+        condition: service_healthy
+    restart: "no"
+    environment:
+      <<: [*fleet-connection, *fleet-roles, *object-storage]
+      # The provisioner creates the databases and roles, so unlike the API it
+      # connects as the cluster administrator.
+      DOSVIT_POSTGRES_ADMIN_DATABASE: ${DOSVIT_POSTGRES_ADMIN_DATABASE:-postgres}
+      DOSVIT_POSTGRES_ADMIN_USER: ${DOSVIT_POSTGRES_ADMIN_USER:-postgres}
+      DOSVIT_POSTGRES_ADMIN_PASSWORD: ${DOSVIT_POSTGRES_ADMIN_PASSWORD:-postgres}
+      DOSVIT_LOGTO_DATABASE_PASSWORD: ${DOSVIT_LOGTO_DATABASE_PASSWORD:-dosvit_logto_local}
+      # Both seeders refuse a target they cannot recognise as local, and a
+      # private compose network is the isolated test environment that opt-in
+      # was written for: nothing here is reachable from outside it.
+      DOSVIT_ALLOW_REMOTE_TEST_SEED: "true"
+      DOSVIT_S3_ENDPOINT: http://versity:7070
+      # Unsigned Imagor URLs are allowed only against a loopback endpoint, and
+      # `imagor` is not one, so the seeder signs the transforms it verifies.
+      DOSVIT_IMAGOR_PUBLIC_URL: http://imagor:8000
+      DOSVIT_IMAGOR_UNSAFE: "false"
+      DOSVIT_IMAGOR_SECRET: ${DOSVIT_IMAGOR_SECRET:-dosvit-local-image-signing-secret-not-for-production}
+
+  dosvit-api:
+    profiles:
+      - stack
+    build:
+      context: ..
+      target: api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    environment:
+      <<: [*fleet-connection, *fleet-roles, *object-storage]
+      DOSVIT_DEPLOYMENT_ENVIRONMENT: stack
+      DOSVIT_S3_ENDPOINT: http://versity:7070
+      # Download URLs are signed for the browser, which can only reach the
+      # published port; the signature covers the host, so the two names cannot
+      # be interchanged after the fact.
+      DOSVIT_S3_PUBLIC_ENDPOINT: http://localhost:${DOSVIT_S3_PORT:-7070}
+      # Image URLs are only ever generated here, never fetched, so this is the
+      # browser's name for Imagor throughout.
+      DOSVIT_IMAGOR_PUBLIC_URL: http://localhost:${DOSVIT_IMAGOR_PORT:-8000}
+      DOSVIT_IMAGOR_UNSAFE: "false"
+      DOSVIT_IMAGOR_SECRET: ${DOSVIT_IMAGOR_SECRET:-dosvit-local-image-signing-secret-not-for-production}
+    ports:
+      - "127.0.0.1:${DOSVIT_API_PORT:-4000}:4000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:4000/health/ready >/dev/null
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+  public-web:
+    profiles:
+      - stack
+    build:
+      context: ..
+      target: public-web
+      args:
+        # No Logto in this stack, and whether the module is compiled in is a
+        # build-time decision rather than a runtime one.
+        DOSVIT_PUBLIC_AUTH_ENABLED: "false"
+    depends_on:
+      dosvit-api:
+        condition: service_healthy
+    environment:
+      # The browser always calls this host's own `/rpc`; only the proxy behind
+      # it talks to the API, and it does so inside the network.
+      NUXT_DOSVIT_API_BASE_URL: http://dosvit-api:4000
+      NUXT_PUBLIC_DOSVIT_API_BASE_URL: http://dosvit-api:4000
+      NUXT_DOSVIT_MUNICIPALITY_HOST: ${DOSVIT_STACK_MUNICIPALITY_HOST:-test.dosvit.localhost}
+      NUXT_PUBLIC_DOSVIT_MUNICIPALITY_HOST: ${DOSVIT_STACK_MUNICIPALITY_HOST:-test.dosvit.localhost}
+    ports:
+      - "127.0.0.1:${DOSVIT_PUBLIC_WEB_PORT:-3000}:3000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:3000/health/live >/dev/null
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+  admin-web:
+    profiles:
+      - stack
+    build:
+      context: ..
+      target: admin-web
+      args:
+        DOSVIT_ADMIN_AUTH_ENABLED: "false"
+    depends_on:
+      dosvit-api:
+        condition: service_healthy
+    environment:
+      NUXT_DOSVIT_API_BASE_URL: http://dosvit-api:4000
+      NUXT_PUBLIC_DOSVIT_API_BASE_URL: http://dosvit-api:4000
+      NUXT_DOSVIT_MUNICIPALITY_HOST: ${DOSVIT_STACK_MUNICIPALITY_HOST:-test.dosvit.localhost}
+      NUXT_PUBLIC_DOSVIT_MUNICIPALITY_HOST: ${DOSVIT_STACK_MUNICIPALITY_HOST:-test.dosvit.localhost}
+    ports:
+      - "127.0.0.1:${DOSVIT_ADMIN_WEB_PORT:-3001}:3000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:3000/health/live >/dev/null
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+  inngest:
+    profiles:
+      - jobs
+    image: inngest/inngest:v1.38.1
+    command:
+      - inngest
+      - dev
+      - --no-discovery
+    ports:
+      - "127.0.0.1:${DOSVIT_INNGEST_PORT:-8288}:8288"
+      - "127.0.0.1:${DOSVIT_INNGEST_CONNECT_PORT:-8289}:8289"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          grep -qE ':2060[[:space:]]+[^[:space:]]+[[:space:]]+0A[[:space:]]'
+          /proc/net/tcp /proc/net/tcp6
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  mailpit:
+    profiles:
+      - mail
+    image: axllent/mailpit:v1.30.6
+    environment:
+      MP_DISABLE_VERSION_CHECK: "true"
+      MP_MAX_MESSAGES: "500"
+      MP_MAX_AGE: 1d
+    ports:
+      - "127.0.0.1:${DOSVIT_MAILPIT_SMTP_PORT:-1026}:1025"
+      - "127.0.0.1:${DOSVIT_MAILPIT_HTTP_PORT:-8025}:8025"
+
+  meilisearch:
+    profiles:
+      - search
+    image: getmeili/meilisearch:v1.51.0
+    environment:
+      MEILI_ENV: development
+      MEILI_MASTER_KEY: ${DOSVIT_MEILISEARCH_MASTER_KEY:-dosvit-local-search-master-key-not-for-production}
+      MEILI_NO_ANALYTICS: "true"
+    ports:
+      - "127.0.0.1:${DOSVIT_MEILISEARCH_PORT:-7700}:7700"
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - --silent
+        - --show-error
+        - http://127.0.0.1:7700/health
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    volumes:
+      - dosvit-meilisearch:/meili_data
+
+  photon-bootstrap:
+    profiles:
+      - geocoding
+    build:
+      context: ..
+      dockerfile: infra/photon/Dockerfile
+    image: dosvit/photon:1.2.1
+    entrypoint:
+      - /opt/photon/bootstrap.sh
+    environment:
+      DOSVIT_PHOTON_DATASET_URL: ${DOSVIT_PHOTON_DATASET_URL:-https://download1.graphhopper.com/public/europe/ukraine/photon-dump-ukraine-release-260705.jsonl.zst}
+      DOSVIT_PHOTON_DATASET_MD5: ${DOSVIT_PHOTON_DATASET_MD5:-510b8fd4abc1bb36606e309110fb9d1c}
+      DOSVIT_PHOTON_DATASET_ID: ${DOSVIT_PHOTON_DATASET_ID:-ukraine-release-260705}
+      JAVA_TOOL_OPTIONS: ${DOSVIT_PHOTON_JAVA_TOOL_OPTIONS:--Xms512m -Xmx4g}
+    volumes:
+      - dosvit-photon:/data
+    restart: "no"
+
+  photon:
+    profiles:
+      - geocoding
+    build:
+      context: ..
+      dockerfile: infra/photon/Dockerfile
+    image: dosvit/photon:1.2.1
+    depends_on:
+      photon-bootstrap:
+        condition: service_completed_successfully
+    environment:
+      JAVA_TOOL_OPTIONS: ${DOSVIT_PHOTON_JAVA_TOOL_OPTIONS:--Xms512m -Xmx4g}
+    ports:
+      - "127.0.0.1:${DOSVIT_PHOTON_PORT:-2322}:2322"
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - --silent
+        - --show-error
+        - --max-time
+        - "3"
+        - http://127.0.0.1:2322/api?q=Kyiv&limit=1
+      interval: 5s
+      timeout: 4s
+      retries: 60
+      start_period: 30s
+    volumes:
+      - dosvit-photon:/data
+
+  victoriametrics:
+    profiles:
+      - observability
+    image: victoriametrics/victoria-metrics:v1.144.0
+    command:
+      - -storageDataPath=/victoria-metrics-data
+      - -retentionPeriod=${DOSVIT_OBSERVABILITY_RETENTION:-30d}
+      - -opentelemetry.usePrometheusNaming=true
+    ports:
+      - "127.0.0.1:${DOSVIT_VICTORIAMETRICS_PORT:-8428}:8428"
+    volumes:
+      - dosvit-victoriametrics:/victoria-metrics-data
+
+  victorialogs:
+    profiles:
+      - observability
+    image: victoriametrics/victoria-logs:v1.52.0
+    command:
+      - -storageDataPath=/victoria-logs-data
+      - -retentionPeriod=${DOSVIT_OBSERVABILITY_RETENTION:-30d}
+    ports:
+      - "127.0.0.1:${DOSVIT_VICTORIALOGS_PORT:-9428}:9428"
+    volumes:
+      - dosvit-victorialogs:/victoria-logs-data
+
+  victoriatraces:
+    profiles:
+      - observability
+    image: victoriametrics/victoria-traces:v0.10.0
+    command:
+      - -storageDataPath=/victoria-traces-data
+      - -retentionPeriod=${DOSVIT_OBSERVABILITY_RETENTION:-30d}
+    ports:
+      - "127.0.0.1:${DOSVIT_VICTORIATRACES_PORT:-10428}:10428"
+    volumes:
+      - dosvit-victoriatraces:/victoria-traces-data
+
+  otel-collector:
+    profiles:
+      - observability
+    image: otel/opentelemetry-collector-contrib:0.153.0
+    depends_on:
+      victoriametrics:
+        condition: service_started
+      victorialogs:
+        condition: service_started
+      victoriatraces:
+        condition: service_started
+    command:
+      - --config=/etc/otelcol-contrib/config.yaml
+    ports:
+      - "127.0.0.1:${DOSVIT_OTEL_GRPC_PORT:-4317}:4317"
+      - "127.0.0.1:${DOSVIT_OTEL_HTTP_PORT:-4318}:4318"
+      - "127.0.0.1:${DOSVIT_OTEL_HEALTH_PORT:-13133}:13133"
+    volumes:
+      - ./otel-collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+
+  vmalert:
+    profiles:
+      - observability
+    image: victoriametrics/vmalert:v1.144.0
+    depends_on:
+      victoriametrics:
+        condition: service_started
+    command:
+      - -datasource.url=http://victoriametrics:8428
+      - -remoteRead.url=http://victoriametrics:8428
+      - -remoteWrite.url=http://victoriametrics:8428
+      - -rule=/etc/vmalert/*.yaml
+      - -rule.stripFilePath=true
+      - -notifier.blackhole
+      - -evaluationInterval=30s
+      - -httpListenAddr=:8880
+    ports:
+      - "127.0.0.1:${DOSVIT_VMALERT_PORT:-8880}:8880"
+    volumes:
+      - ./vmalert:/etc/vmalert:ro
+
+  grafana:
+    profiles:
+      - observability
+    image: grafana/grafana:13.1.0
+    depends_on:
+      victoriametrics:
+        condition: service_started
+      victorialogs:
+        condition: service_started
+      victoriatraces:
+        condition: service_started
+      vmalert:
+        condition: service_started
+    environment:
+      GF_SECURITY_ADMIN_USER: ${DOSVIT_GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${DOSVIT_GRAFANA_ADMIN_PASSWORD:-dosvit-local-observability}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_SYNC: victoriametrics-logs-datasource@0.29.0
+    ports:
+      - "127.0.0.1:${DOSVIT_GRAFANA_PORT:-3002}:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - dosvit-grafana:/var/lib/grafana
+
+volumes:
+  dosvit-postgres:
+  dosvit-postgres-relocation:
+  dosvit-object-data:
+  dosvit-meilisearch:
+  dosvit-photon:
+  dosvit-victoriametrics:
+  dosvit-victorialogs:
+  dosvit-victoriatraces:
+  dosvit-grafana:

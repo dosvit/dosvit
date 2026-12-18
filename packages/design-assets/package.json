@@ -1,0 +1,9 @@
+{
+  "name": "@dosvit/design-assets",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./fonts.css": "./fonts.css",
+    "./logo.svg": "./logo.svg"
+  }
+}

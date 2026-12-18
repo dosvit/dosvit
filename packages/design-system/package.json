@@ -1,0 +1,14 @@
+{
+  "name": "@dosvit/design-system",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./base.css": "./base.css",
+    "./primitives.css": "./primitives.css",
+    "./index.css": "./index.css"
+  },
+  "dependencies": {
+    "@dosvit/design-assets": "workspace:*"
+  }
+}

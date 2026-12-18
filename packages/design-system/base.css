@@ -1,0 +1,253 @@
+/*
+ * DOSVIT base layer — document defaults shared by both hosts.
+ * Depends on tokens.css. Contains no component styling.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--dv-canvas);
+  -webkit-text-size-adjust: 100%;
+}
+
+/*
+ * Statutory text resizing. Scaling the root font size carries the whole
+ * rem-based type and spacing scale, so no component needs its own rules.
+ */
+html[data-dosvit-font-scale="1"] {
+  font-size: 112.5%;
+}
+
+html[data-dosvit-font-scale="2"] {
+  font-size: 125%;
+}
+
+html[data-dosvit-font-scale="3"] {
+  font-size: 137.5%;
+}
+
+html[data-dosvit-font-scale="4"] {
+  font-size: 150%;
+  overflow-wrap: anywhere;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  color: var(--dv-text-strong);
+  background: var(--dv-canvas);
+  font-family: var(--dv-font-sans);
+  font-size: var(--dv-text-md);
+  font-weight: var(--dv-weight-regular);
+  line-height: var(--dv-leading-normal);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Headings inherit their colour rather than setting it.
+ *
+ * Setting it here means any dark panel — a lead story, a hero, a key-figure
+ * slab — renders near-black headings on a near-black background, because the
+ * element rule beats the colour inherited from the panel. That defect shipped
+ * on /news, /jobs, /petitions and /public-discussions. The strong ink is set
+ * on the document instead, so headings are strong by default and correct
+ * inside anything that recolours its subtree.
+ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: inherit;
+  font-weight: var(--dv-weight-bold);
+  letter-spacing: var(--dv-tracking-tight);
+  line-height: var(--dv-leading-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--dv-title-page);
+}
+
+h2 {
+  font-size: var(--dv-title-section);
+}
+
+h3 {
+  font-size: var(--dv-title-card);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--dv-text-md);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--dv-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--dv-duration-fast) var(--dv-ease);
+}
+
+/*
+ * An inline link inside running copy is underlined.
+ *
+ * Tailwind's preflight drops the user-agent underline, which leaves colour as
+ * the only signal — the failure WCAG 1.4.1 is about, and the one axe reports
+ * as `link-in-text-block`. Navigation, cards and buttons are not text blocks
+ * and carry their own affordances, so this is scoped to a bare link inside a
+ * paragraph, list item or definition: a link that has a class of its own has
+ * been given a treatment deliberately and is left alone.
+ */
+:where(p, li, dd, blockquote, figcaption) > a:not([class]) {
+  text-decoration: underline;
+}
+
+/*
+ * A file picker reads as a button.
+ *
+ * Left alone, the browser draws its picker as a bare line of text — "Choose
+ * files" beside "No file chosen" — that nothing marks as clickable, and
+ * testers went looking for the upload button that was already on the page.
+ * Every upload control in both hosts is a native input, so the treatment
+ * belongs here rather than on each of them.
+ */
+input[type="file"] {
+  max-width: 100%;
+  color: var(--dv-text-subtle);
+  font: inherit;
+  font-size: var(--dv-text-sm);
+}
+
+input[type="file"]::file-selector-button {
+  padding: var(--dv-space-2) var(--dv-space-4);
+  margin-right: var(--dv-space-3);
+  background: var(--dv-surface-muted);
+  border: var(--dv-border-width) solid var(--dv-border-strong);
+  border-radius: var(--dv-radius-sm);
+  color: var(--dv-text-strong);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--dv-weight-medium);
+}
+
+input[type="file"]:enabled::file-selector-button:hover {
+  background: var(--dv-surface-sunken);
+}
+
+input[type="file"]:disabled::file-selector-button {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a:hover {
+  color: var(--dv-link-hover);
+}
+
+img,
+picture,
+video,
+svg {
+  max-width: 100%;
+}
+
+/*
+ * Nuxt Icon renders an inline SVG as a block box. Inside a text-flow control
+ * that puts a trailing arrow on a line of its own, which is how every
+ * "read more" link on the site ended up with a stray glyph under it. Flex and
+ * grid containers blockify their children anyway, so the kit is unaffected.
+ */
+svg.iconify {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* A single focus treatment for the whole product. */
+:focus-visible {
+  outline: var(--dv-focus-width) solid var(--dv-focus);
+  outline-offset: var(--dv-focus-offset);
+  border-radius: var(--dv-radius-xs);
+}
+
+.dv-skip-link {
+  position: fixed;
+  top: var(--dv-space-2);
+  left: var(--dv-space-2);
+  z-index: 1000;
+  padding: var(--dv-space-3) var(--dv-space-4);
+  color: var(--dv-text-inverse);
+  background: var(--dv-surface-inverse);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--dv-space-4)));
+}
+
+.dv-skip-link:focus-visible {
+  color: var(--dv-text-inverse);
+  transform: translateY(0);
+}
+
+.dv-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* High-contrast mode desaturates imagery so text overlays stay legible. */
+[data-dosvit-accessibility="high-contrast"] img,
+[data-dosvit-accessibility="high-contrast"] picture,
+[data-dosvit-accessibility="high-contrast"] video {
+  filter: grayscale(1) contrast(1.15);
+}
+
+[data-dosvit-accessibility="high-contrast"] a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: var(--dv-focus-width) solid Highlight;
+  }
+}

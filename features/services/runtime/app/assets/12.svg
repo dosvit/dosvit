@@ -1,0 +1,13 @@
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>Іконка розділу послуг 12</title>
+<rect width="60" height="60" fill="none"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20.5191 17H39.4809L43.8 21.3191V40.4667H46V42.4667H14V40.4667H16.2V21.3191L20.5191 17ZM18.2 40.4667H41.8V22.1475L38.6525 19H21.3475L18.2 22.1475V40.4667ZM31 23.3333V34H29V23.3333H31Z" fill="black"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20.5191 17H39.4809L43.8 21.3191V40.4667H46V42.4667H14V40.4667H16.2V21.3191L20.5191 17ZM18.2 40.4667H41.8V22.1475L38.6525 19H21.3475L18.2 22.1475V40.4667ZM31 23.3333V34H29V23.3333H31Z" class="path"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20.5191 17H39.4809L43.8 21.3191V40.4667H46V42.4667H14V40.4667H16.2V21.3191L20.5191 17ZM18.2 40.4667H41.8V22.1475L38.6525 19H21.3475L18.2 22.1475V40.4667ZM31 23.3333V34H29V23.3333H31Z" fill="url(#paint0_linear)"/>
+<defs>
+<linearGradient id="paint0_linear" x1="14" y1="18" x2="36.3815" y2="48.5202" gradientUnits="userSpaceOnUse">
+<stop  class="alt-stop" stop-opacity="0.5"/>
+<stop offset="1" class="alt-stop" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,895 @@
+/*
+ * Cascade order, declared before Tailwind registers its own layers.
+ *
+ * Without this the design system is unlayered and therefore beats every
+ * Tailwind utility, which broke the kit in ways that looked like unrelated
+ * bugs: the shared `:focus-visible` outline overrode `outline-hidden` on the
+ * command search box and was clipped into two stray bars, and the `a` colour
+ * from base.css overrode `text-primary-foreground` on a button rendered as a
+ * link, painting accent text on an accent fill.
+ */
+@layer theme,
+  base,
+  dosvit-base,
+  dosvit-components,
+  dosvit-focus,
+  components,
+  utilities,
+  dosvit-kit-context;
+@import "tailwindcss";
+@import "@dosvit/design-system/index.css";
+
+/* The shadcn-vue kit lives in @dosvit/ui so both hosts and all feature
+   packages can use it; Tailwind has to be told to scan it for utilities. */
+@source "../../../../../packages/ui/src";
+
+/*
+ * The one layer above Tailwind's utilities, for corrections a kit component
+ * cannot make about itself.
+ *
+ * `buttonVariants` bakes the ink into a utility, and a utility cannot know
+ * which surface the button was dropped onto. On an inverse band the accent
+ * ink reaches about 3:1, so the decorative accent has to take over — and the
+ * only place a rule can beat a utility is after the utilities layer. Keep
+ * this layer small: anything expressible inside the component belongs there
+ * instead.
+ */
+@layer dosvit-kit-context {
+  /*
+   * `--dv-link` rather than the decorative accent outright: an inverse band is
+   * only dark in the light scheme. In the dark scheme it inverts to a light
+   * panel, and the decorative accent — which exists to be readable on a dark
+   * surface — landed there at 2.42:1. Inside the band `--dv-link` is already
+   * the scheme-aware pair, so it is right in both directions.
+   */
+  .dv-band.is-inverse
+  :where([data-slot="button"][data-variant="link"], .text-primary),
+  .dv-inverse :where([data-slot="button"][data-variant="link"], .text-primary) {
+    color: var(--dv-link);
+  }
+}
+
+/*
+ * Public host stylesheet.
+ *
+ * Design tokens, document defaults and the shared component vocabulary live in
+ * @dosvit/design-system. This file only contains the public site chrome —
+ * header, navigation, footer and host-owned routes — plus the shadcn bridge.
+ */
+
+/* shadcn/ui reads these names; map them onto the DOSVIT semantic layer so a
+   shadcn component and a feature-authored surface cannot drift apart. */
+@theme inline {
+  --color-background: var(--dv-canvas);
+  --color-foreground: var(--dv-text);
+  --color-card: var(--dv-surface);
+  --color-card-foreground: var(--dv-text);
+  --color-popover: var(--dv-surface);
+  --color-popover-foreground: var(--dv-text);
+  --color-primary: var(--dv-accent);
+  --color-primary-foreground: var(--dv-accent-contrast);
+  /* Not the sunken surface: it is the same neutral as the canvas, so a
+     secondary button sitting on a page read as unstyled text. */
+  --color-secondary: var(--dv-surface-muted);
+  --color-secondary-foreground: var(--dv-text);
+  --color-muted: var(--dv-surface-muted);
+  --color-muted-foreground: var(--dv-text-muted);
+  --color-accent: var(--dv-accent-soft);
+  --color-accent-foreground: var(--dv-accent-soft-contrast);
+  --color-destructive: var(--dv-danger);
+  --color-destructive-foreground: var(--dv-danger-contrast);
+  --color-border: var(--dv-border);
+  --color-input: var(--dv-border-strong);
+  --color-ring: var(--dv-focus);
+  --font-sans: var(--dv-font-sans);
+  --radius-sm: var(--dv-radius-xs);
+  --radius-md: var(--dv-radius-sm);
+  --radius-lg: var(--dv-radius-md);
+  --radius-xl: var(--dv-radius-lg);
+}
+
+:root {
+  --radius: var(--dv-radius-sm);
+  --site-utility-height: 34px;
+}
+
+/* ============================================================ site shell */
+
+.site-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--dv-canvas);
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--dv-space-2);
+  left: var(--dv-space-2);
+  z-index: 1000;
+  padding: var(--dv-space-3) var(--dv-space-4);
+  color: var(--dv-text-inverse);
+  background: var(--dv-surface-inverse);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--dv-space-4)));
+}
+
+.skip-link:focus-visible {
+  color: var(--dv-text-inverse);
+  transform: translateY(0);
+}
+
+/* =============================================================== header */
+
+.site-header {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  color: var(--dv-header-foreground);
+  background: var(--dv-header-background);
+}
+
+/* Thin utility strip: locale context and assistive controls, kept out of the
+   primary navigation row so the municipality identity stays dominant. */
+.site-utility {
+  border-bottom: 1px solid var(--dv-header-control-border);
+}
+
+.site-utility__inner {
+  display: flex;
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  min-height: var(--site-utility-height);
+  gap: var(--dv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+}
+
+.site-utility__context {
+  display: flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  min-width: 0;
+  color: var(--dv-header-muted);
+  font-size: var(--dv-text-2xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-tools {
+  display: flex;
+  gap: var(--dv-space-1);
+  align-items: center;
+}
+
+.site-header__inner {
+  display: flex;
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  min-height: var(--dv-header-height);
+  gap: var(--dv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+}
+
+/* Municipality identity: emblem plus name, the primary wayfinding anchor. */
+.site-menu-mark {
+  display: flex;
+  gap: var(--dv-space-3);
+  align-items: center;
+  min-width: 0;
+  color: var(--dv-header-foreground);
+  font-weight: var(--dv-weight-semibold);
+  text-decoration: none;
+}
+
+.site-menu-mark:hover {
+  color: var(--dv-header-foreground);
+}
+
+.site-menu-mark img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.site-menu-mark > span[data-mark] {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--dv-accent-contrast);
+  background: var(--dv-accent);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-bold);
+}
+
+.site-menu-mark__name {
+  display: block;
+  overflow: hidden;
+  font-size: var(--dv-text-sm);
+  line-height: var(--dv-leading-snug);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-header__actions {
+  display: flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+}
+
+.site-menu-toggle {
+  display: inline-flex;
+  min-height: 2.25rem;
+  gap: var(--dv-space-2);
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--dv-space-3);
+  color: var(--dv-header-control-foreground);
+  background: var(--dv-header-control-background);
+  border: 1px solid var(--dv-header-control-border);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  cursor: pointer;
+  transition: background var(--dv-duration-fast) var(--dv-ease);
+}
+
+.site-menu-toggle:hover,
+.site-menu-toggle[aria-expanded="true"] {
+  color: var(--dv-header-active-foreground);
+  background: var(--dv-header-active-background);
+  border-color: var(--dv-header-active-background);
+}
+
+.site-menu-toggle > span:last-child {
+  display: grid;
+  place-items: center;
+  font-size: var(--dv-text-lg);
+  line-height: 1;
+}
+
+/* ========================================================== navigation */
+
+/*
+ * All enabled features are exposed through one disclosure panel rather than an
+ * inline bar. With up to 24 modules an inline bar either truncates or wraps
+ * into several unreadable rows, and truncation hides statutory sections.
+ */
+.site-navigation-panel {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border-bottom: 1px solid var(--dv-border);
+  box-shadow: var(--dv-shadow-lg);
+}
+
+.site-navigation-panel[data-open="true"] {
+  display: block;
+}
+
+.site-nav {
+  display: grid;
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  max-height: min(68vh, 34rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--dv-space-1) var(--dv-space-4);
+  margin-inline: auto;
+  padding-block: var(--dv-space-5);
+  overflow-y: auto;
+}
+
+.site-nav a {
+  padding: var(--dv-space-2) var(--dv-space-3);
+  color: var(--dv-text-subtle);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-medium);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--dv-accent);
+  background: var(--dv-accent-soft);
+}
+
+.site-nav a.router-link-active {
+  color: var(--dv-accent);
+  background: var(--dv-accent-soft);
+  font-weight: var(--dv-weight-semibold);
+}
+
+/* ==================================================== assistive controls */
+
+.site-accessibility-toggle,
+.site-search-link,
+.site-profile-link {
+  display: inline-flex;
+  min-height: 1.75rem;
+  gap: var(--dv-space-2);
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--dv-space-2);
+  color: var(--dv-header-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--dv-radius-xs);
+  font-size: var(--dv-text-2xs);
+  font-weight: var(--dv-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.site-accessibility-toggle:hover,
+.site-search-link:hover,
+.site-search-link.router-link-active,
+.site-profile-link:hover,
+.site-profile-link.router-link-active {
+  color: var(--dv-header-foreground);
+  background: var(--dv-header-control-background);
+}
+
+.site-accessibility-toggle[aria-pressed="true"] {
+  color: var(--dv-header-active-foreground);
+  background: var(--dv-header-active-background);
+}
+
+.site-accessibility-toggle > :where(svg, .iconify),
+.site-search-link > :where(svg, .iconify) {
+  flex: 0 0 auto;
+  font-size: var(--dv-text-sm);
+}
+
+.site-font-scale-controls {
+  display: inline-flex;
+  gap: 1px;
+  align-items: center;
+  padding: 1px;
+  border: 1px solid var(--dv-header-control-border);
+  border-radius: var(--dv-radius-xs);
+}
+
+.site-font-scale-controls button,
+.site-font-scale-controls output {
+  display: inline-flex;
+  min-width: 1.75rem;
+  min-height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--dv-header-muted);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: var(--dv-text-2xs);
+}
+
+.site-font-scale-controls button {
+  cursor: pointer;
+}
+
+.site-font-scale-controls button:hover:not(:disabled) {
+  color: var(--dv-header-active-foreground);
+  background: var(--dv-header-active-background);
+}
+
+.site-font-scale-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.site-font-scale-controls output {
+  min-width: 2.25rem;
+  color: var(--dv-header-foreground);
+}
+
+.site-platform {
+  display: flex;
+  gap: var(--dv-space-2);
+  align-items: center;
+  color: var(--dv-header-muted);
+  font-size: var(--dv-text-2xs);
+  white-space: nowrap;
+}
+
+.site-platform__logo {
+  width: 58px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+/* ============================================================== content */
+
+.site-content {
+  flex: 1 0 auto;
+  scroll-margin-top: calc(var(--dv-header-height) + var(--dv-space-4));
+}
+
+/* =============================================================== footer */
+
+.site-footer {
+  flex: 0 0 auto;
+  margin-top: var(--dv-section-gap);
+  color: var(--dv-footer-foreground);
+  background: var(--dv-footer-background);
+}
+
+.site-footer__inner {
+  display: grid;
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  grid-template-columns: minmax(220px, 1fr) minmax(280px, 2fr) auto;
+  gap: var(--dv-space-8);
+  align-items: start;
+  margin-inline: auto;
+  padding-block: var(--dv-space-10);
+  font-size: var(--dv-text-sm);
+}
+
+.site-footer__identity {
+  display: grid;
+  gap: var(--dv-space-2);
+  line-height: var(--dv-leading-snug);
+}
+
+.site-footer__identity > :first-child {
+  color: var(--dv-footer-heading);
+  font-weight: var(--dv-weight-semibold);
+}
+
+.site-footer__navigation {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--dv-space-2) var(--dv-space-5);
+}
+
+.site-footer__navigation a {
+  color: var(--dv-footer-foreground);
+  font-size: var(--dv-text-xs);
+  line-height: var(--dv-leading-snug);
+  text-decoration: none;
+}
+
+.site-footer__navigation a:hover {
+  color: var(--dv-footer-heading);
+  text-decoration: underline;
+}
+
+.site-footer__logo {
+  width: 68px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+/* ================================================== host-owned routes */
+
+.bootstrap-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: var(--dv-space-8) var(--dv-gutter);
+  background: var(--dv-canvas);
+}
+
+.bootstrap-card {
+  width: min(100%, 30rem);
+  border-radius: var(--dv-radius-md);
+  box-shadow: var(--dv-shadow-md);
+}
+
+.bootstrap-card__content {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--dv-space-5);
+}
+
+.bootstrap-card__mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: var(--dv-space-4);
+  border-radius: var(--dv-radius-sm);
+}
+
+.bootstrap-card__skeletons {
+  display: grid;
+  gap: var(--dv-space-3);
+}
+
+.bootstrap-card__skeletons > * {
+  height: var(--dv-space-4);
+}
+
+.bootstrap-card__skeletons > :nth-child(2) {
+  width: 78%;
+}
+
+.bootstrap-card__skeletons > :nth-child(3) {
+  width: 56%;
+}
+
+/* -------------------------------------------------------------- search */
+
+.search-page {
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  margin-inline: auto;
+  padding-block: var(--dv-page-top) var(--dv-page-bottom);
+}
+
+.search-page__intro {
+  display: grid;
+  gap: var(--dv-space-2);
+  max-width: 46rem;
+  padding-bottom: var(--dv-space-5);
+  margin-bottom: var(--dv-space-6);
+  border-bottom: 1px solid var(--dv-border);
+}
+
+.search-page__eyebrow {
+  color: var(--dv-accent);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-caps);
+  text-transform: uppercase;
+}
+
+.search-page__intro h1 {
+  font-size: var(--dv-title-page);
+}
+
+.search-page__intro > p:last-child {
+  max-width: 60ch;
+  color: var(--dv-text-subtle);
+  line-height: var(--dv-leading-normal);
+}
+
+.search-page__form {
+  display: grid;
+  gap: var(--dv-space-2);
+  margin-bottom: var(--dv-space-6);
+}
+
+.search-page__form label {
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-medium);
+}
+
+.search-page__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--dv-space-3);
+}
+
+.search-page__controls input {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding-inline: var(--dv-space-4);
+  color: var(--dv-text);
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border-strong);
+  border-radius: var(--dv-radius-sm);
+}
+
+.search-page__controls button {
+  min-height: 2.75rem;
+}
+
+.search-page__results {
+  display: grid;
+  gap: var(--dv-space-3);
+}
+
+.search-page__skeleton {
+  height: 6rem;
+  border-radius: var(--dv-radius-md);
+}
+
+.search-page__count {
+  margin-bottom: var(--dv-space-3);
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-sm);
+}
+
+.search-result {
+  padding: var(--dv-space-5);
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius-md);
+  box-shadow: var(--dv-shadow-xs);
+}
+
+.search-result h2 {
+  font-size: var(--dv-title-card);
+}
+
+.search-result p {
+  margin-block: var(--dv-space-2);
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-sm);
+  line-height: var(--dv-leading-normal);
+}
+
+.search-result span {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+}
+
+.search-page__pagination {
+  display: flex;
+  gap: var(--dv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--dv-space-6);
+}
+
+.search-page__pagination span {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-sm);
+}
+
+/* ------------------------------------------------- module index fallback */
+
+.home-page {
+  width: min(100% - (2 * var(--dv-gutter)), var(--dv-content-width));
+  margin-inline: auto;
+  padding-block: var(--dv-page-top) var(--dv-page-bottom);
+}
+
+.home-hero {
+  display: grid;
+  gap: var(--dv-space-4);
+  max-width: 52rem;
+  padding-bottom: var(--dv-section-gap);
+}
+
+.home-hero__eyebrow,
+.home-modules > header p {
+  color: var(--dv-accent);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  letter-spacing: var(--dv-tracking-caps);
+  text-transform: uppercase;
+}
+
+.home-hero h1 {
+  font-size: var(--dv-title-hero);
+}
+
+.home-hero__lead {
+  max-width: 60ch;
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-lg);
+  line-height: var(--dv-leading-normal);
+}
+
+.home-hero__action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  gap: var(--dv-space-3);
+  align-items: center;
+  justify-self: start;
+  padding-inline: var(--dv-space-5);
+  color: var(--dv-accent-contrast);
+  background: var(--dv-accent);
+  border-radius: var(--dv-radius-sm);
+  font-size: var(--dv-text-sm);
+  font-weight: var(--dv-weight-semibold);
+  text-decoration: none;
+  transition: background var(--dv-duration-fast) var(--dv-ease);
+}
+
+.home-hero__action:hover {
+  color: var(--dv-accent-contrast);
+  background: var(--dv-accent-hover);
+}
+
+.home-modules {
+  display: grid;
+  gap: var(--dv-space-6);
+  padding-top: var(--dv-section-gap);
+  border-top: 1px solid var(--dv-border);
+}
+
+.home-modules > header h2 {
+  font-size: var(--dv-title-section);
+}
+
+.home-module-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-module-card {
+  border-radius: var(--dv-radius-md);
+  box-shadow: var(--dv-shadow-xs);
+  transition:
+    border-color var(--dv-duration-base) var(--dv-ease),
+    box-shadow var(--dv-duration-base) var(--dv-ease),
+    transform var(--dv-duration-base) var(--dv-ease);
+}
+
+.home-module-card__content {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--dv-space-4);
+  align-items: center;
+  padding: var(--dv-space-5);
+}
+
+.home-module-card:hover {
+  border-color: var(--dv-border-strong);
+  box-shadow: var(--dv-shadow-md);
+  transform: translateY(-2px);
+}
+
+.home-module-card__index {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-xs);
+  font-weight: var(--dv-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-module-card strong,
+.home-module-card small {
+  display: block;
+}
+
+.home-module-card strong {
+  margin-bottom: var(--dv-space-1);
+  font-size: var(--dv-title-card);
+}
+
+.home-module-card small {
+  color: var(--dv-text-muted);
+  font-size: var(--dv-text-sm);
+}
+
+.home-module-card i {
+  color: var(--dv-accent);
+  font-size: var(--dv-text-lg);
+  font-style: normal;
+}
+
+.home-module-note {
+  display: flex;
+  gap: var(--dv-space-3);
+  align-items: flex-start;
+  padding: var(--dv-space-4);
+  background: var(--dv-info-soft);
+  border-left: 3px solid var(--dv-info);
+  border-radius: var(--dv-radius-sm);
+}
+
+.home-module-note span {
+  width: var(--dv-space-2);
+  height: var(--dv-space-2);
+  flex: 0 0 auto;
+  margin-top: 0.375rem;
+  background: var(--dv-info);
+  border-radius: var(--dv-radius-pill);
+}
+
+.home-module-note p {
+  color: var(--dv-text-subtle);
+  font-size: var(--dv-text-sm);
+  line-height: var(--dv-leading-normal);
+}
+
+/* ======================================================== high contrast */
+
+html[data-dosvit-accessibility="high-contrast"] .site-content a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+html[data-dosvit-accessibility="high-contrast"] .site-accessibility-toggle,
+html[data-dosvit-accessibility="high-contrast"] .site-menu-toggle,
+html[data-dosvit-accessibility="high-contrast"] .site-profile-link,
+html[data-dosvit-accessibility="high-contrast"] .site-search-link {
+  border-color: currentcolor;
+}
+
+/*
+ * Site-wide focus halo: the shared outline plus a contrast ring so the
+ * indicator survives on a coloured tile or a photographic hero.
+ *
+ * It sits in its own layer above the primitives and below Tailwind's
+ * utilities, and skips anything the kit renders. Kit controls carry a
+ * `data-slot` and draw their own ring; painting the halo on them as well left
+ * a contrast ring that their own `overflow: hidden` clipped into two stray
+ * bars down the sides of the command search box.
+ */
+@layer dosvit-focus {
+  :focus-visible:not([data-slot]) {
+    outline: var(--dv-focus-width) solid var(--dv-focus);
+    outline-offset: var(--dv-focus-offset);
+    box-shadow: 0 0 0 calc(var(--dv-focus-width) + var(--dv-focus-offset))
+      var(--dv-focus-contrast);
+  }
+}
+
+/* ========================================================== responsive */
+
+@media (max-width: 900px) {
+  .site-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dv-space-6);
+  }
+}
+
+@media (max-width: 720px) {
+  .site-utility__context {
+    display: none;
+  }
+
+  .site-utility__inner {
+    justify-content: flex-end;
+  }
+
+  .site-platform {
+    display: none;
+  }
+
+  .site-nav {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: 60vh;
+  }
+
+  .site-search-link span,
+  .site-accessibility-toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .search-page__controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-module-card__content {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .home-module-card i {
+    display: none;
+  }
+}
+
+@layer dosvit-focus {
+  @media (forced-colors: active) {
+    :focus-visible:not([data-slot]) {
+      outline: var(--dv-focus-width) solid Highlight;
+      box-shadow: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .skip-link,
+  .site-accessibility-toggle,
+  .site-font-scale-controls,
+  .site-menu-toggle {
+    border: 2px solid CanvasText;
+  }
+}

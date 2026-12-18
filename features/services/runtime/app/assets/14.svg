@@ -1,0 +1,27 @@
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>Іконка розділу послуг 14</title>
+<rect width="60" height="60" fill="none"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M35 32C35 30.3431 36.3431 29 38 29H42C43.6569 29 45 30.3431 45 32V42C45 43.6569 43.6569 45 42 45H38C36.3431 45 35 43.6569 35 42V32ZM38 31C37.4477 31 37 31.4477 37 32V42C37 42.5523 37.4477 43 38 43H42C42.5523 43 43 42.5523 43 42V32C43 31.4477 42.5523 31 42 31H38Z" fill="#595959"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M35 32C35 30.3431 36.3431 29 38 29H42C43.6569 29 45 30.3431 45 32V42C45 43.6569 43.6569 45 42 45H38C36.3431 45 35 43.6569 35 42V32ZM38 31C37.4477 31 37 31.4477 37 32V42C37 42.5523 37.4477 43 38 43H42C42.5523 43 43 42.5523 43 42V32C43 31.4477 42.5523 31 42 31H38Z" class="path"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M35 32C35 30.3431 36.3431 29 38 29H42C43.6569 29 45 30.3431 45 32V42C45 43.6569 43.6569 45 42 45H38C36.3431 45 35 43.6569 35 42V32ZM38 31C37.4477 31 37 31.4477 37 32V42C37 42.5523 37.4477 43 38 43H42C42.5523 43 43 42.5523 43 42V32C43 31.4477 42.5523 31 42 31H38Z" fill="url(#paint0_linear)"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M23 44C23 43.4477 23.4477 43 24 43H32C32.5523 43 33 43.4477 33 44C33 44.5523 32.5523 45 32 45H24C23.4477 45 23 44.5523 23 44Z" fill="#595959"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M23 44C23 43.4477 23.4477 43 24 43H32C32.5523 43 33 43.4477 33 44C33 44.5523 32.5523 45 32 45H24C23.4477 45 23 44.5523 23 44Z" class="path"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M23 44C23 43.4477 23.4477 43 24 43H32C32.5523 43 33 43.4477 33 44C33 44.5523 32.5523 45 32 45H24C23.4477 45 23 44.5523 23 44Z" fill="url(#paint1_linear)"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15 22C15 19.7909 16.7909 18 19 18H37C39.2091 18 41 19.7909 41 22V30C41 30.5523 40.5523 31 40 31C39.4477 31 39 30.5523 39 30V22C39 20.8954 38.1046 20 37 20H19C17.8954 20 17 20.8954 17 22V38C17 39.1046 17.8954 40 19 40H36C36.5523 40 37 40.4477 37 41C37 41.5523 36.5523 42 36 42H19C16.7909 42 15 40.2091 15 38V22Z" fill="#595959"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15 22C15 19.7909 16.7909 18 19 18H37C39.2091 18 41 19.7909 41 22V30C41 30.5523 40.5523 31 40 31C39.4477 31 39 30.5523 39 30V22C39 20.8954 38.1046 20 37 20H19C17.8954 20 17 20.8954 17 22V38C17 39.1046 17.8954 40 19 40H36C36.5523 40 37 40.4477 37 41C37 41.5523 36.5523 42 36 42H19C16.7909 42 15 40.2091 15 38V22Z" class="path"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15 22C15 19.7909 16.7909 18 19 18H37C39.2091 18 41 19.7909 41 22V30C41 30.5523 40.5523 31 40 31C39.4477 31 39 30.5523 39 30V22C39 20.8954 38.1046 20 37 20H19C17.8954 20 17 20.8954 17 22V38C17 39.1046 17.8954 40 19 40H36C36.5523 40 37 40.4477 37 41C37 41.5523 36.5523 42 36 42H19C16.7909 42 15 40.2091 15 38V22Z" fill="url(#paint2_linear)"/>
+<defs>
+<linearGradient id="paint0_linear" x1="36" y1="30" x2="48.0615" y2="36.8923" gradientUnits="userSpaceOnUse">
+<stop class="main-stop" stop-opacity="0.5"/>
+<stop offset="1" class="alt-stop" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint1_linear" x1="24" y1="43.5" x2="24.2462" y2="45.4692" gradientUnits="userSpaceOnUse">
+<stop class="main-stop" stop-opacity="0.5"/>
+<stop offset="1" class="alt-stop" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint2_linear" x1="16" y1="19" x2="37.917" y2="42.9094" gradientUnits="userSpaceOnUse">
+<stop class="main-stop" stop-opacity="0.5"/>
+<stop offset="1" class="alt-stop" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+</svg>

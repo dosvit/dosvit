@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000009110",
+  "municipalityKey": "fictional-beta10-hromada",
+  "featureKey": "static-pages",
+  "source": {
+    "system": "legacy-static-pages-prisma1",
+    "database": "fictional_static_pages_beta10",
+    "version": "2.1.0-beta.10",
+    "exportChecksum": "64122b79dcc22b976af64af4c0a3cf28bf6652475941b53588540ef1872acccb"
+  },
+  "importerVersion": "static-pages/2",
+  "batchSize": 2
+}

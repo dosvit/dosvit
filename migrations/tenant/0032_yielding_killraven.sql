@@ -1,0 +1,3 @@
+ALTER TABLE "broadcast_videos" ADD COLUMN "cover_object_id" uuid;--> statement-breakpoint
+ALTER TABLE "broadcast_videos" ADD CONSTRAINT "broadcast_videos_cover_object_id_stored_objects_id_fk" FOREIGN KEY ("cover_object_id") REFERENCES "public"."stored_objects"("id") ON DELETE restrict ON UPDATE restrict;--> statement-breakpoint
+CREATE UNIQUE INDEX "broadcast_videos_cover_object_unique" ON "broadcast_videos" USING btree ("cover_object_id");

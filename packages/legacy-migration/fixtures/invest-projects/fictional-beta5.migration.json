@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000101",
+  "municipalityKey": "test-veselka",
+  "featureKey": "invest-projects",
+  "source": {
+    "system": "legacy-invest-projects-prisma1",
+    "database": "fictional_test_veselka_invest_projects",
+    "version": "2.1.2-beta.5",
+    "exportChecksum": "93688e7f5cfc5d668d43c42c0cfe5d2fdc82fd946ce07bfc57717c6c247e24d2"
+  },
+  "importerVersion": "invest-projects/1",
+  "batchSize": 3
+}

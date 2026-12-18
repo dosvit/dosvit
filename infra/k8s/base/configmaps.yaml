@@ -1,0 +1,197 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dosvit-api-config
+data:
+  NODE_ENV: production
+  DOSVIT_DATABASE_RUNTIME: production
+  DOSVIT_TENANT_DATABASE_CREDENTIALS_FILE: /var/run/secrets/dosvit/tenant-databases.json
+  DOSVIT_TENANT_DATABASE_MAX_CACHED_POOLS: "32"
+  DOSVIT_DEPLOYMENT_ENVIRONMENT: production
+  DOSVIT_API_HOST: 0.0.0.0
+  DOSVIT_API_PORT: "4000"
+  DOSVIT_API_APP_VERSION: replace-me
+  DOSVIT_LOGTO_ENDPOINT: https://identity.example.invalid
+  DOSVIT_LOGTO_API_RESOURCE: https://api.example.invalid
+  DOSVIT_LOGTO_ADMIN_APPLICATION_ID: admin-replace-me
+  DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID: system-organization-replace-me
+  DOSVIT_S3_ENDPOINT: https://objects.example.invalid
+  DOSVIT_S3_REGION: production
+  DOSVIT_S3_BUCKET: dosvit
+  DOSVIT_MAX_UPLOAD_BYTES: "10485760"
+  DOSVIT_IMAGOR_PUBLIC_URL: https://images.example.invalid
+  DOSVIT_IMAGOR_UNSAFE: "false"
+  DOSVIT_MEILISEARCH_URL: https://search.example.invalid
+  DOSVIT_PHOTON_URL: https://geocoding.example.invalid
+  DOSVIT_GEOCODING_REQUESTS_PER_MINUTE: "120"
+  INNGEST_DEV: "0"
+  INNGEST_ENV: production
+  INNGEST_API_BASE_URL: https://inngest-api.example.invalid
+  INNGEST_EVENT_API_BASE_URL: https://inngest-events.example.invalid
+  DOSVIT_OTEL_ENABLED: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability.svc.cluster.local:4318
+  DOSVIT_OTEL_METRIC_EXPORT_INTERVAL_MS: "5000"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dosvit-jobs-config
+data:
+  NODE_ENV: production
+  DOSVIT_DATABASE_RUNTIME: production
+  DOSVIT_TENANT_DATABASE_CREDENTIALS_FILE: /var/run/secrets/dosvit/tenant-databases.json
+  DOSVIT_TENANT_DATABASE_MAX_CACHED_POOLS: "32"
+  DOSVIT_DEPLOYMENT_ENVIRONMENT: production
+  DOSVIT_JOBS_APP_VERSION: replace-me
+  DOSVIT_JOBS_HEALTH_HOST: 0.0.0.0
+  DOSVIT_JOBS_HEALTH_PORT: "8091"
+  DOSVIT_JOBS_MAX_CONCURRENCY: "8"
+  DOSVIT_INNGEST_GATEWAY_URL: wss://inngest-connect.example.invalid/v0/connect
+  INNGEST_DEV: "0"
+  INNGEST_ENV: production
+  INNGEST_API_BASE_URL: https://inngest-api.example.invalid
+  INNGEST_EVENT_API_BASE_URL: https://inngest-events.example.invalid
+  DOSVIT_S3_ENDPOINT: https://objects.example.invalid
+  DOSVIT_S3_REGION: production
+  DOSVIT_S3_BUCKET: dosvit
+  DOSVIT_MAX_UPLOAD_BYTES: "10485760"
+  DOSVIT_IMAGOR_PUBLIC_URL: https://images.example.invalid
+  DOSVIT_IMAGOR_UNSAFE: "false"
+  DOSVIT_MEILISEARCH_URL: https://search.example.invalid
+  DOSVIT_LOGTO_ENDPOINT: https://identity.example.invalid
+  DOSVIT_LOGTO_API_RESOURCE: https://api.example.invalid
+  DOSVIT_NOTIFICATION_TRANSPORT: smtp
+  DOSVIT_NOTIFICATION_MESSAGE_ID_DOMAIN: notifications.example.invalid
+  DOSVIT_NOTIFICATION_PUBLIC_SCHEME: https
+  DOSVIT_SMTP_HOST: smtp.example.invalid
+  DOSVIT_SMTP_PORT: "587"
+  DOSVIT_SMTP_SECURE: "false"
+  DOSVIT_SMTP_TLS_REJECT_UNAUTHORIZED: "true"
+  DOSVIT_SMTP_FROM_ADDRESS: no-reply@example.invalid
+  DOSVIT_SMTP_FROM_NAME: DOSVIT
+  DOSVIT_OTEL_ENABLED: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability.svc.cluster.local:4318
+  DOSVIT_OTEL_METRIC_EXPORT_INTERVAL_MS: "5000"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dosvit-public-web-config
+data:
+  NODE_ENV: production
+  NITRO_HOST: 0.0.0.0
+  NITRO_PORT: "3000"
+  DOSVIT_DEPLOYMENT_ENVIRONMENT: production
+  DOSVIT_PUBLIC_WEB_APP_VERSION: replace-me
+  NUXT_DOSVIT_API_BASE_URL: http://dosvit-api:4000
+  NUXT_PUBLIC_DOSVIT_API_BASE_URL: http://dosvit-api:4000
+  DOSVIT_PUBLIC_AUTH_ENABLED: "true"
+  DOSVIT_LOGTO_ENDPOINT: https://identity.example.invalid
+  DOSVIT_LOGTO_API_RESOURCE: https://api.example.invalid
+  DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID: system-organization-replace-me
+  DOSVIT_PUBLIC_PUBLIC_ORIGIN: https://public.example.invalid
+  DOSVIT_PUBLIC_LOGTO_APP_ID: public-replace-me
+  DOSVIT_OTEL_ENABLED: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability.svc.cluster.local:4318
+  DOSVIT_OTEL_METRIC_EXPORT_INTERVAL_MS: "5000"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dosvit-admin-web-config
+data:
+  NODE_ENV: production
+  NITRO_HOST: 0.0.0.0
+  NITRO_PORT: "3000"
+  DOSVIT_DEPLOYMENT_ENVIRONMENT: production
+  DOSVIT_ADMIN_WEB_APP_VERSION: replace-me
+  NUXT_DOSVIT_API_BASE_URL: http://dosvit-api:4000
+  NUXT_PUBLIC_DOSVIT_API_BASE_URL: http://dosvit-api:4000
+  DOSVIT_ADMIN_AUTH_ENABLED: "true"
+  NUXT_DOSVIT_ADMIN_HOST_MAP: '{}'
+  NUXT_PUBLIC_DOSVIT_SUPPORT_URL: https://support.example.invalid
+  DOSVIT_OTEL_ENABLED: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability.svc.cluster.local:4318
+  DOSVIT_OTEL_METRIC_EXPORT_INTERVAL_MS: "5000"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dosvit-fleet-migration-config
+data:
+  NODE_ENV: production
+  DOSVIT_DEPLOYMENT_ENVIRONMENT: production
+  DOSVIT_DATABASE_TOOL_VERSION: replace-me
+  DOSVIT_TENANT_CLUSTER_KEY: production-primary
+  DOSVIT_MIGRATION_MUNICIPALITY_IDS: REPLACE_WITH_EXPLICIT_MUNICIPALITY_UUIDS
+  DOSVIT_OTEL_ENABLED: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability.svc.cluster.local:4318
+  DOSVIT_OTEL_METRIC_EXPORT_INTERVAL_MS: "5000"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dosvit-logto-config
+data:
+  ENDPOINT: https://identity.example.invalid
+  ADMIN_ENDPOINT: http://dosvit-logto:3302
+  PORT: "3301"
+  ADMIN_PORT: "3302"
+  TRUST_PROXY_HEADER: "1"
+  DATABASE_STATEMENT_TIMEOUT: "5000"
+  PRIVATE_KEY_ROTATION_GRACE_PERIOD: "86400"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dosvit-oauth2-proxy-config
+data:
+  OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
+  OAUTH2_PROXY_PROVIDER: oidc
+  OAUTH2_PROXY_CLIENT_ID: admin-replace-me
+  OAUTH2_PROXY_OIDC_ISSUER_URL: https://identity.example.invalid/oidc
+  # offline_access: without a refresh token, COOKIE_REFRESH below has nothing
+  # to refresh with and the forwarded ID token expires an hour after sign-in.
+  OAUTH2_PROXY_SCOPE: openid profile email offline_access urn:logto:scope:organizations urn:logto:scope:organization_roles
+  OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+  OAUTH2_PROXY_UPSTREAMS: http://dosvit-admin-web:3000
+  OAUTH2_PROXY_REVERSE_PROXY: "true"
+  OAUTH2_PROXY_RELATIVE_REDIRECT_URL: "true"
+  OAUTH2_PROXY_COOKIE_SECURE: "true"
+  OAUTH2_PROXY_COOKIE_HTTPONLY: "true"
+  OAUTH2_PROXY_COOKIE_SAMESITE: lax
+  OAUTH2_PROXY_COOKIE_REFRESH: 5m
+  OAUTH2_PROXY_COOKIE_EXPIRE: 8h
+  # One CSRF cookie per sign-in attempt, so a background request cannot
+  # overwrite the page's and fail its callback.
+  OAUTH2_PROXY_COOKIE_CSRF_PER_REQUEST: "true"
+  # Script-made RPC calls cannot follow a redirect to Logto; answer them 401.
+  OAUTH2_PROXY_API_ROUTES: ^/rpc/
+  OAUTH2_PROXY_PASS_AUTHORIZATION_HEADER: "true"
+  OAUTH2_PROXY_SKIP_AUTH_STRIP_HEADERS: "false"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dosvit-identity-provision-config
+data:
+  NODE_ENV: production
+  DOSVIT_DEPLOYMENT_ENVIRONMENT: production
+  DOSVIT_IDENTITY_MUNICIPALITY_IDS: REPLACE_WITH_EXPLICIT_MUNICIPALITY_UUIDS
+  DOSVIT_LOGTO_ENDPOINT: https://identity.example.invalid
+  DOSVIT_LOGTO_API_RESOURCE: https://api.example.invalid
+  DOSVIT_LOGTO_MANAGEMENT_API_RESOURCE: https://default.logto.app/api
+  DOSVIT_LOGTO_PUBLIC_APPLICATION_ID: public-replace-me
+  DOSVIT_LOGTO_ADMIN_APPLICATION_ID: admin-replace-me
+  DOSVIT_LOGTO_PUBLIC_REDIRECT_URIS: https://public.example.invalid/auth/callback
+  DOSVIT_LOGTO_PUBLIC_POST_LOGOUT_REDIRECT_URIS: https://public.example.invalid
+  DOSVIT_LOGTO_ADMIN_REDIRECT_URIS: https://admin.example.invalid/oauth2/callback
+  DOSVIT_LOGTO_ADMIN_POST_LOGOUT_REDIRECT_URIS: https://admin.example.invalid
+  DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID: system-organization-replace-me
+  DOSVIT_PROVISION_OPERATOR_ID: 00000000-0000-4000-8000-000000000001
+  DOSVIT_PROVISION_OPERATOR_SUBJECT: dosvit-release-identity-provisioner
+  DOSVIT_PROVISION_OPERATOR_ORGANIZATION_ID: system-organization-replace-me
+  DOSVIT_PROVISION_OPERATOR_DISPLAY_NAME: DOSVIT release identity provisioner
+  DOSVIT_OTEL_ENABLED: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability.svc.cluster.local:4318
+  DOSVIT_OTEL_METRIC_EXPORT_INTERVAL_MS: "5000"

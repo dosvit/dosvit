@@ -1,0 +1,4 @@
+# Exception policy: avoid entries whenever a detector-specific rule is possible.
+# A temporary exception must be an exact Gitleaks git finding fingerprint and must
+# be preceded by: owner=<team> expires=YYYY-MM-DD reason=<ticket-or-rationale>.
+# Broad paths, rules, commits, and regular expressions are forbidden here.

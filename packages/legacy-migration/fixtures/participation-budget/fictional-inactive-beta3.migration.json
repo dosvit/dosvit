@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000201",
+  "municipalityKey": "fictional-obrii",
+  "featureKey": "participation-budget",
+  "source": {
+    "system": "legacy-participation-budget-prisma1",
+    "database": "fictional_pb_inactive",
+    "version": "0.0.3-beta.3",
+    "exportChecksum": "74a365799c991c1002fcdcdf24266a910edbcbdaeaa0b75560c43213069dd68a"
+  },
+  "importerVersion": "participation-budget/2",
+  "batchSize": 1
+}

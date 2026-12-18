@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000001",
+  "municipalityKey": "fictional-beta9-hromada",
+  "featureKey": "petitions",
+  "source": {
+    "system": "legacy-petitions-prisma1",
+    "database": "fictional_petitions_beta9",
+    "version": "0.1.1-beta.9",
+    "exportChecksum": "9b1de4976465863dd1f196bd97acf1441741c33d2b2bbd44a48cb8352bb24644"
+  },
+  "importerVersion": "petitions/1",
+  "batchSize": 3
+}

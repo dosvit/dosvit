@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "files": [
+    "geocoding-verification-corpus.ts",
+    "geocoding-verification-corpus.test.ts",
+    "verify-geocoding.ts"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "manifest": {
+    "format": "dosvit-e-data-spending-export/v1",
+    "snapshotKind": "full",
+    "municipalityId": "27000000-0000-4000-8000-000000000001",
+    "featureAssignment": "active",
+    "sourceDatabase": "fictional-e-data-spending-beta7",
+    "sourceVersion": "0.0.3-beta.7",
+    "capturedAt": "2026-01-15T12:00:00.000Z",
+    "sourceTimezone": "Europe/Kyiv",
+    "schemaFingerprint": "86eafbd70d38611e9a979693e879bac2f136070a530316d8f32d2a6cd2e56bef",
+    "tableNames": [
+      "About",
+      "AboutTranslation",
+      "Contractor",
+      "Document",
+      "Transaction",
+      "_AboutTranslation",
+      "_DocumentContractor"
+    ],
+    "abandonedPrefixedTables": [],
+    "sourceCounts": {
+      "About": 1,
+      "AboutTranslation": 1,
+      "AboutTranslationRelations": 1,
+      "Transaction": 2,
+      "Document": 2,
+      "Contractor": 2,
+      "DocumentContractorRelations": 2
+    },
+    "recordsChecksum": "e0b6b23fe3f8201efb742519cb24389d767d3152acaae4a98a2f08cd8f657bfb",
+    "decisionsChecksum": "29b5ec4732256a5b242a024ff258fed76a76d7724d977e6609fbc9a90ae6b033"
+  },
+  "records": {
+    "abouts": [
+      {
+        "id": "fictional-about",
+        "createdAt": "2021-09-01T07:00:00.000Z",
+        "updatedAt": "2025-12-01T08:30:00.000Z"
+      }
+    ],
+    "aboutTranslations": [
+      {
+        "id": "fictional-about-uk",
+        "lang": "uk",
+        "body": "<p>Повністю вигадана довідка про публічні кошти для міграційного тесту.</p><p><strong>Жодних реальних установ або платежів.</strong></p>",
+        "createdAt": "2021-09-01T07:00:00.000Z",
+        "updatedAt": "2025-12-01T08:30:00.000Z"
+      }
+    ],
+    "aboutRelations": [
+      {
+        "aboutId": "fictional-about",
+        "translationId": "fictional-about-uk"
+      }
+    ],
+    "transactions": [
+      {
+        "id": "fictional-transaction-local-1",
+        "ownerId": "fictional-community-owner",
+        "ownerType": "CcStructureUnit",
+        "transactionId": "fictional-upstream-transaction-1",
+        "documentKind": "Вигаданий платіжний документ",
+        "documentNumber": "ВИГАДАНИЙ-ТР-1",
+        "documentDate": "2025-11-20T00:00:00.000+02:00",
+        "documentVerificationDate": "2025-11-21T00:00:00.000+02:00",
+        "transactionDate": "2025-11-22T10:15:30.125+02:00",
+        "sourceName": "Вигадане казначейство",
+        "paymentType": "Вигаданий тип",
+        "amount": "9007199254740993.01",
+        "amountMinorUnits": "900719925474099301",
+        "currency": "UAH",
+        "payerEdrpou": "00000000",
+        "payerName": "Вигаданий розпорядник",
+        "recipientEdrpou": "00000001",
+        "recipientName": "Вигаданий отримувач один",
+        "paymentDetails": "Повністю вигадане призначення платежу один.",
+        "additionalDetails": null,
+        "createdAt": "2025-11-22T08:16:00.000Z",
+        "updatedAt": "2025-12-02T09:17:00.000Z"
+      },
+      {
+        "id": "fictional-transaction-local-2",
+        "ownerId": "fictional-enterprise-owner",
+        "ownerType": "EnterprisesRegistryEnterprise",
+        "transactionId": "fictional-upstream-transaction-2",
+        "documentKind": null,
+        "documentNumber": null,
+        "documentDate": null,
+        "documentVerificationDate": null,
+        "transactionDate": "2025-12-03T11:45:00.000Z",
+        "sourceName": null,
+        "paymentType": null,
+        "amount": "10.2500",
+        "amountMinorUnits": "1025",
+        "currency": "UAH",
+        "payerEdrpou": "00000000",
+        "payerName": "Вигаданий розпорядник",
+        "recipientEdrpou": "00000002",
+        "recipientName": "Вигаданий отримувач два",
+        "paymentDetails": "Повністю вигадане призначення платежу два.",
+        "additionalDetails": "Вигадана додаткова примітка.",
+        "createdAt": "2025-12-03T11:46:00.000Z",
+        "updatedAt": "2025-12-03T11:46:00.000Z"
+      }
+    ],
+    "documents": [
+      {
+        "id": "fictional-document-local-1",
+        "ownerId": "fictional-community-owner",
+        "ownerType": "CcStructureUnit",
+        "edrpou": "00000000",
+        "documentId": "fictional-upstream-contract-1",
+        "documentNumber": "ВИГАДАНИЙ-ДГ-1",
+        "documentDate": "2025-10-10",
+        "subject": "Повністю вигаданий предмет договору один.",
+        "reason": "Повністю вигадана підстава.",
+        "signDate": "2025-10-11T00:00:00.000+03:00",
+        "amount": "12345678901234567890.1200",
+        "currency": "USD",
+        "createdAt": "2025-10-12T09:00:00.000Z",
+        "updatedAt": "2025-12-10T09:00:00.000Z"
+      },
+      {
+        "id": "fictional-document-local-2",
+        "ownerId": "fictional-enterprise-owner",
+        "ownerType": "EnterprisesRegistryEnterprise",
+        "edrpou": "00000000",
+        "documentId": "fictional-upstream-contract-2",
+        "documentNumber": "ВИГАДАНИЙ-ДГ-2",
+        "documentDate": null,
+        "subject": "Повністю вигаданий предмет договору два.",
+        "reason": null,
+        "signDate": null,
+        "amount": "100.50",
+        "currency": "UAH",
+        "createdAt": "2025-12-12T10:00:00.000Z",
+        "updatedAt": "2025-12-12T10:00:00.000Z"
+      }
+    ],
+    "contractors": [
+      {
+        "id": "fictional-contractor-published",
+        "name": "Вигаданий постачальник",
+        "identifier": "00000001",
+        "createdAt": "2025-10-12T08:00:00.000Z",
+        "updatedAt": "2025-10-12T08:00:00.000Z"
+      },
+      {
+        "id": "fictional-contractor-hidden",
+        "name": "Вигаданий прихований контрагент",
+        "identifier": "d41d8cd98f00b204e9800998ecf8427e",
+        "createdAt": "2025-12-12T09:00:00.000Z",
+        "updatedAt": "2025-12-12T09:00:00.000Z"
+      }
+    ],
+    "documentContractorRelations": [
+      {
+        "documentId": "fictional-document-local-1",
+        "contractorId": "fictional-contractor-published"
+      },
+      {
+        "documentId": "fictional-document-local-2",
+        "contractorId": "fictional-contractor-hidden"
+      }
+    ]
+  },
+  "decisions": {
+    "ownerMappings": [
+      {
+        "legacyOwnerType": "CcStructureUnit",
+        "legacyOwnerId": "fictional-community-owner",
+        "targetKind": "community-structure",
+        "targetId": "27000000-0000-4000-8000-000000000101",
+        "edrpou": "00000000",
+        "title": "Вигаданий фінансовий відділ",
+        "publicPath": "/cc-structure/unit/fictional-finance"
+      },
+      {
+        "legacyOwnerType": "EnterprisesRegistryEnterprise",
+        "legacyOwnerId": "fictional-enterprise-owner",
+        "targetKind": "enterprise",
+        "targetId": "27000000-0000-4000-8000-000000000102",
+        "edrpou": "00000000",
+        "title": "Вигадане комунальне підприємство",
+        "publicPath": "/enterprises-registry/fictional-enterprise"
+      }
+    ],
+    "contractorIdentifiers": [
+      {
+        "contractorId": "fictional-contractor-published",
+        "disposition": "published"
+      },
+      {
+        "contractorId": "fictional-contractor-hidden",
+        "disposition": "beta7-hidden-md5"
+      }
+    ]
+  }
+}

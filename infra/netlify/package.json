@@ -1,0 +1,25 @@
+{
+  "name": "@dosvit/netlify-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run typecheck",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview:seed": "bun seed-preview-database.ts",
+    "preview:publish:media": "bun publish-preview-media.ts"
+  },
+  "dependencies": {
+    "@dosvit/api": "workspace:*",
+    "@dosvit/database": "workspace:*",
+    "@dosvit/storage": "workspace:*",
+    "@dosvit/stored-objects": "workspace:*",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/pg": "^8.20.0",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

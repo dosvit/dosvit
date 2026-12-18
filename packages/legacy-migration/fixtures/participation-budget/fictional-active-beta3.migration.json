@@ -1,0 +1,13 @@
+{
+  "municipalityId": "00000000-0000-4000-8000-000000000001",
+  "municipalityKey": "fictional-test-hromada",
+  "featureKey": "participation-budget",
+  "source": {
+    "system": "legacy-participation-budget-prisma1",
+    "database": "fictional_pb_active",
+    "version": "0.0.3-beta.3",
+    "exportChecksum": "70e046d80dbae58f6bf0b71552b0d4505a787c6409713ec63ba48604f155396b"
+  },
+  "importerVersion": "participation-budget/2",
+  "batchSize": 1
+}

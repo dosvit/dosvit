@@ -1,0 +1,287 @@
+import { checksumJson } from '../canonical-json'
+import type { JsonValue } from '../migration-model'
+import type { JobsSourceVersion } from './jobs-version'
+
+const asJson = (value: unknown): JsonValue => value as JsonValue
+
+/**
+ * Git tree identity of legacy/apps/jobs/database/mysql in the reviewed legacy
+ * repository. This is kept separately from the canonical collector inventory
+ * below: one proves the checked-in source tree, the other proves what the
+ * collector observed in MySQL (including relation orientation).
+ */
+export const jobsDatamodelTreeFingerprint =
+  '25a31e430d18a0abfbbc9d610b359a73e4edaea9'
+
+export const jobsDatamodelBlobFingerprints = {
+  'category.graphql': 'e09b953b0b4eccc37bcbc1d51a1221ce029cbf37',
+  'file.graphql': '698f65765c41b51a518d852c7b0ec142c1f3081e',
+  'geo.graphql': '114778c82d35d0040c1f8c920316327c4aa96135',
+  'resume.graphql': 'f4c78e125121e5bd06826b153481c27a95597454',
+  'settings.graphql': '09e14eb7f8f1d386dd0de4ee70e033aa953f9362',
+  'vacancy.graphql': 'd723ef81006ef3dd7983bd74b72a328bdff91060',
+} as const
+
+/**
+ * Reviewed Prisma 1/MySQL serving schema for beta.12, beta.13, and beta.14.
+ * A collector must derive these descriptors from information_schema and the
+ * scalar-list/relation tables; it must not merely copy these constants.
+ */
+export const jobsServingSchemaInventory = {
+  tables: {
+    Category: ['id', 'color', 'createdAt', 'updatedAt'],
+    CategoryTranslation: ['id', 'lang', 'name', 'createdAt', 'updatedAt'],
+    Vacancy: [
+      'id',
+      'createdAt',
+      'updatedAt',
+      'title',
+      'status',
+      'education',
+      'experience',
+      'languageProficiency',
+      'expirationType',
+      'expirationNote',
+      'legislationKnowledge',
+      'employmentType',
+      'jobCategory',
+      'salary',
+      'salaryNote',
+      'documentsDeadline',
+      'competitionDateTime',
+      'unitId',
+      'unitType',
+      'contactId',
+      'contactType',
+      'settlement_temp',
+      'resumeCount',
+    ],
+    GeocodingAddress: [
+      'id',
+      'lat',
+      'lon',
+      'postcode',
+      'country',
+      'country_code',
+      'city',
+      'state',
+      'district',
+      'street',
+      'building',
+      'apartment',
+      'createdAt',
+      'updatedAt',
+    ],
+    Resume: [
+      'id',
+      'user_temp',
+      'createdAt',
+      'updatedAt',
+      'source',
+      'status',
+      'resumeText',
+      'accompanyingText',
+      'comments',
+      'fullName',
+      'age',
+    ],
+    UsersUser: ['entityId', 'id', 'createdAt', 'updatedAt'],
+    Settings: ['id', 'createdAt', 'updatedAt'],
+    JobsRestrictions: ['id', 'createdAt', 'updatedAt'],
+    JobsRestrictionsRequirements: [
+      'id',
+      'createdAt',
+      'updatedAt',
+      'appliesTo',
+      'lat',
+      'lon',
+      'postcode',
+      'country',
+      'country_code',
+      'city',
+      'state',
+      'district',
+      'street',
+      'building',
+      'apartment',
+    ],
+    UserDataRestrictions: [
+      'id',
+      'createdAt',
+      'updatedAt',
+      'birth',
+      'phone',
+      'email',
+    ],
+    MunicipalityTerritorialUnit: ['entityId', 'id', 'createdAt', 'updatedAt'],
+    Attachment: ['id', 'title', 'createdAt', 'updatedAt'],
+    File: [
+      'id',
+      'path',
+      'filename',
+      'mimetype',
+      'encoding',
+      'size',
+      'createdAt',
+      'updatedAt',
+    ],
+    Vacancy_additionalRequirements: ['nodeId', 'position', 'value'],
+    Vacancy_jobResponsibilities: ['nodeId', 'position', 'value'],
+    Vacancy_documents: ['nodeId', 'position', 'value'],
+    _CategoryTranslation: ['A', 'B'],
+    _VacancyCategory: ['A', 'B'],
+    _UnitGeoPoint: ['A', 'B'],
+    _VacancyCompetitionResults: ['A', 'B'],
+    _MunicipalityTerritorialUnitToVacancy: ['A', 'B'],
+    _ResumeToUsersUser: ['A', 'B'],
+    _ResumeVacancy: ['A', 'B'],
+    _AttachmentToResume: ['A', 'B'],
+    _AttachmentFile: ['A', 'B'],
+    _JobsRestrictionsToSettings: ['A', 'B'],
+    _JobsRestrictionsToJobsRestrictionsRequirements: ['A', 'B'],
+    _JobsRestrictionsToUserDataRestrictions: ['A', 'B'],
+  },
+  enums: {
+    VACANCY_STATUS: ['ACTIVE', 'ARCHIVE', 'INACTIVE'],
+    EXPIRATION_TYPE: ['URGENT', 'TERMLESS'],
+    EMPLOYMENT_TYPE: [
+      'FULL_EMPLOYMENT',
+      'UNDEREMPLOYMENT',
+      'INTERNSHIP_PRACTICE',
+      'REMOTE_WORK',
+      'PROJECT_WORK',
+    ],
+    JOB_CATEGORY: ['A', 'B', 'C', 'OTHER'],
+    RESUME_SOURCE: ['CLIENT', 'ADMIN'],
+    RESUME_STATUS: ['NEW', 'IN_WORK', 'REJECTED', 'PARTICIPATION', 'WINNER'],
+    APPLY_JOBS_ADDRESS_REQUIREMENTS: [
+      'ADDRESS_REGISTRATION',
+      'ADDRESS_LIVING',
+      'ANY',
+      'BOTH',
+      'NONE',
+    ],
+  },
+  nullableColumns: {
+    Category: [],
+    CategoryTranslation: [],
+    Vacancy: [
+      'education',
+      'experience',
+      'languageProficiency',
+      'expirationNote',
+      'legislationKnowledge',
+      'jobCategory',
+      'salaryNote',
+      'documentsDeadline',
+      'competitionDateTime',
+      'unitId',
+      'unitType',
+      'contactId',
+      'contactType',
+      'settlement_temp',
+      'resumeCount',
+    ],
+    GeocodingAddress: [
+      'lat',
+      'lon',
+      'postcode',
+      'country',
+      'country_code',
+      'city',
+      'state',
+      'district',
+      'street',
+      'building',
+      'apartment',
+    ],
+    Resume: ['user_temp', 'accompanyingText', 'comments', 'fullName', 'age'],
+    UsersUser: [],
+    Settings: [],
+    JobsRestrictions: [],
+    JobsRestrictionsRequirements: [
+      'appliesTo',
+      'lat',
+      'lon',
+      'postcode',
+      'country',
+      'country_code',
+      'city',
+      'state',
+      'district',
+      'street',
+      'building',
+      'apartment',
+    ],
+    UserDataRestrictions: ['birth', 'phone', 'email'],
+    MunicipalityTerritorialUnit: [],
+    Attachment: ['title'],
+    File: ['size'],
+  },
+  uniqueIndexes: [
+    ['Category', 'id'],
+    ['CategoryTranslation', 'id'],
+    ['Vacancy', 'id'],
+    ['GeocodingAddress', 'id'],
+    ['Resume', 'id'],
+    ['UsersUser', 'entityId'],
+    ['UsersUser', 'id'],
+    ['Settings', 'id'],
+    ['JobsRestrictions', 'id'],
+    ['JobsRestrictionsRequirements', 'id'],
+    ['UserDataRestrictions', 'id'],
+    ['MunicipalityTerritorialUnit', 'entityId'],
+    ['MunicipalityTerritorialUnit', 'id'],
+    ['Attachment', 'id'],
+    ['File', 'id'],
+  ],
+  relationOrientation: {
+    '_CategoryTranslation.A': 'Category.id',
+    '_CategoryTranslation.B': 'CategoryTranslation.id',
+    '_VacancyCategory.A': 'Category.id',
+    '_VacancyCategory.B': 'Vacancy.id',
+    '_UnitGeoPoint.A': 'GeocodingAddress.id',
+    '_UnitGeoPoint.B': 'Vacancy.id',
+    '_VacancyCompetitionResults.A': 'Attachment.id',
+    '_VacancyCompetitionResults.B': 'Vacancy.id',
+    '_MunicipalityTerritorialUnitToVacancy.A':
+      'MunicipalityTerritorialUnit.entityId',
+    '_MunicipalityTerritorialUnitToVacancy.B': 'Vacancy.id',
+    '_ResumeToUsersUser.A': 'Resume.id',
+    '_ResumeToUsersUser.B': 'UsersUser.entityId',
+    '_ResumeVacancy.A': 'Resume.id',
+    '_ResumeVacancy.B': 'Vacancy.id',
+    '_AttachmentToResume.A': 'Attachment.id',
+    '_AttachmentToResume.B': 'Resume.id',
+    '_AttachmentFile.A': 'Attachment.id',
+    '_AttachmentFile.B': 'File.id',
+    '_JobsRestrictionsToSettings.A': 'JobsRestrictions.id',
+    '_JobsRestrictionsToSettings.B': 'Settings.id',
+    '_JobsRestrictionsToJobsRestrictionsRequirements.A': 'JobsRestrictions.id',
+    '_JobsRestrictionsToJobsRestrictionsRequirements.B':
+      'JobsRestrictionsRequirements.id',
+    '_JobsRestrictionsToUserDataRestrictions.A': 'JobsRestrictions.id',
+    '_JobsRestrictionsToUserDataRestrictions.B': 'UserDataRestrictions.id',
+  },
+} as const
+
+export const jobsServingSchemaFingerprint = checksumJson(
+  asJson(jobsServingSchemaInventory),
+)
+
+export const jobsTableFingerprints = Object.fromEntries(
+  Object.entries(jobsServingSchemaInventory.tables).map(([name, columns]) => [
+    name,
+    checksumJson(asJson({ columns })),
+  ]),
+) as Readonly<Record<keyof typeof jobsServingSchemaInventory.tables, string>>
+
+export const jobsServingTableNames = Object.keys(
+  jobsServingSchemaInventory.tables,
+).sort()
+
+export const jobsSchemaFingerprints = {
+  '0.1.1-beta.12': jobsServingSchemaFingerprint,
+  '0.1.1-beta.13': jobsServingSchemaFingerprint,
+  '0.1.1-beta.14': jobsServingSchemaFingerprint,
+} as const satisfies Readonly<Record<JobsSourceVersion, string>>

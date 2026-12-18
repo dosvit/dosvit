@@ -1,0 +1,886 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`browser route inventory > keeps every admin feature route in the browser contract 1`] = `
+[
+  {
+    "featureKey": "appeals",
+    "path": "/appeals",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/:id",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/list",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/settings",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/topics",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/workflow",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "broadcasts",
+    "path": "/broadcasts",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "broadcasts",
+    "path": "/broadcasts/:broadcastId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "broadcasts",
+    "path": "/broadcasts/about",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "broadcasts",
+    "path": "/broadcasts/new/:videoKind",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "budget-simulator",
+    "path": "/budget-simulator",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "calendar",
+    "path": "/calendar",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "calendar",
+    "path": "/calendar/:eventId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "calendar",
+    "path": "/calendar/dictionaries",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "calendar",
+    "path": "/calendar/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "community-structure",
+    "path": "/community-structure",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "community-structure",
+    "path": "/community-structure/:unitId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "community-structure",
+    "path": "/community-structure/dictionaries",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "community-structure",
+    "path": "/community-structure/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/:documentId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/archives",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/archives/:archiveSlug",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/archives/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/bulk",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/dictionaries",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/statistics",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "e-data-spending",
+    "path": "/e-data-spending",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "e-data-spending",
+    "path": "/e-data-spending/about",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "e-data-spending",
+    "path": "/e-data-spending/statistics",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "economic-profile",
+    "path": "/economic-profile",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "economic-profile",
+    "path": "/economic-profile/:section",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "enterprises-registry",
+    "path": "/enterprises",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "enterprises-registry",
+    "path": "/enterprises/:enterpriseId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "enterprises-registry",
+    "path": "/enterprises/dictionaries",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "enterprises-registry",
+    "path": "/enterprises/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "gender-equality",
+    "path": "/gender-equality",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "invest-projects",
+    "path": "/invest-projects",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "invest-projects",
+    "path": "/invest-projects/:projectId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "invest-projects",
+    "path": "/invest-projects/dictionaries",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "invest-projects",
+    "path": "/invest-projects/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "invest-projects",
+    "path": "/invest-projects/statistics",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/applications",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/applications/:applicationId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/applications/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/categories",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/settings",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/statistics",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/vacancies/:vacancyId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/vacancies/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "landing",
+    "path": "/landing",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "links",
+    "path": "/links",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "municipality-profile",
+    "path": "/municipality-profile",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "municipality-profile",
+    "path": "/municipality-profile/feedback",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "municipality-profile",
+    "path": "/municipality-profile/feedback/:feedbackId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "news",
+    "path": "/news",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "news",
+    "path": "/news/:articleId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "news",
+    "path": "/news/dictionaries",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "news",
+    "path": "/news/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "open-budget",
+    "path": "/open-budget",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "participation-budget",
+    "path": "/participation-budget",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/:petitionId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/:petitionId/signers",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/dictionaries",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/help",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/notifications",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/settings",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/statistics",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "prozorro-tenders",
+    "path": "/prozorro-tenders",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "prozorro-tenders",
+    "path": "/prozorro-tenders/settings",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/acts/:id",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/acts/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/consultations/:id",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/consultations/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/dictionaries",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/moderation",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/settings",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services/:serviceId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services/about",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services/sections",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services/sections/:sectionId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services/sections/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "staff-profile",
+    "path": "/staff-profile",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/static-pages",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/static-pages/:pageId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/static-pages/groups",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/static-pages/new",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/:surveyId",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/:surveyId/comments",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/:surveyId/results",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/:surveyId/submissions",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/about",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/categories",
+    "surface": "admin",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/new",
+    "surface": "admin",
+  },
+]
+`;
+
+exports[`browser route inventory > keeps every public feature route in the browser contract 1`] = `
+[
+  {
+    "featureKey": "municipality-profile",
+    "path": "/about",
+    "surface": "public",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals",
+    "surface": "public",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/list",
+    "surface": "public",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/list/:id",
+    "surface": "public",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/rules",
+    "surface": "public",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/submit",
+    "surface": "public",
+  },
+  {
+    "featureKey": "appeals",
+    "path": "/appeals/terms",
+    "surface": "public",
+  },
+  {
+    "featureKey": "broadcasts",
+    "path": "/broadcasts",
+    "surface": "public",
+  },
+  {
+    "featureKey": "broadcasts",
+    "path": "/broadcasts/:broadcastId",
+    "surface": "public",
+  },
+  {
+    "featureKey": "budget-simulator",
+    "path": "/budget-simulator",
+    "surface": "public",
+  },
+  {
+    "featureKey": "calendar",
+    "path": "/calendar",
+    "surface": "public",
+  },
+  {
+    "featureKey": "calendar",
+    "path": "/calendar/:eventSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "community-structure",
+    "path": "/cc-structure",
+    "surface": "public",
+  },
+  {
+    "featureKey": "community-structure",
+    "path": "/cc-structure/unit/:unitSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "municipality-profile",
+    "path": "/contacts",
+    "surface": "public",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents",
+    "surface": "public",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/:documentId",
+    "surface": "public",
+  },
+  {
+    "featureKey": "documents",
+    "path": "/documents/archives/:archiveSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "e-data-spending",
+    "path": "/e-data-spending",
+    "surface": "public",
+  },
+  {
+    "featureKey": "e-data-spending",
+    "path": "/e-data-spending/about",
+    "surface": "public",
+  },
+  {
+    "featureKey": "e-data-spending",
+    "path": "/e-data-spending/documents",
+    "surface": "public",
+  },
+  {
+    "featureKey": "e-data-spending",
+    "path": "/e-data-spending/transactions",
+    "surface": "public",
+  },
+  {
+    "featureKey": "economic-profile",
+    "path": "/economic-profile",
+    "surface": "public",
+  },
+  {
+    "featureKey": "economic-profile",
+    "path": "/economic-profile/:category",
+    "surface": "public",
+  },
+  {
+    "featureKey": "enterprises-registry",
+    "path": "/enterprises-registry",
+    "surface": "public",
+  },
+  {
+    "featureKey": "enterprises-registry",
+    "path": "/enterprises-registry/:enterpriseSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "gender-equality",
+    "path": "/gender-equality",
+    "surface": "public",
+  },
+  {
+    "featureKey": "gender-equality",
+    "path": "/gender-equality/:primary",
+    "surface": "public",
+  },
+  {
+    "featureKey": "gender-equality",
+    "path": "/gender-equality/:primary/:secondary",
+    "surface": "public",
+  },
+  {
+    "featureKey": "invest-projects",
+    "path": "/invest-projects",
+    "surface": "public",
+  },
+  {
+    "featureKey": "invest-projects",
+    "path": "/invest-projects/:slug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs",
+    "surface": "public",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/show/:id",
+    "surface": "public",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/jobs/submit/:id",
+    "surface": "public",
+  },
+  {
+    "featureKey": "landing",
+    "path": "/landing",
+    "surface": "public",
+  },
+  {
+    "featureKey": "links",
+    "path": "/links",
+    "surface": "public",
+  },
+  {
+    "featureKey": "news",
+    "path": "/news",
+    "surface": "public",
+  },
+  {
+    "featureKey": "news",
+    "path": "/news/:articleSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "open-budget",
+    "path": "/open-budget",
+    "surface": "public",
+  },
+  {
+    "featureKey": "participation-budget",
+    "path": "/participation-budget",
+    "surface": "public",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions",
+    "surface": "public",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/list",
+    "surface": "public",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/rules",
+    "surface": "public",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/show/:id",
+    "surface": "public",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/petitions/submit",
+    "surface": "public",
+  },
+  {
+    "featureKey": "member-profile",
+    "path": "/profile",
+    "surface": "public",
+  },
+  {
+    "featureKey": "prozorro-tenders",
+    "path": "/prozorro-tenders",
+    "surface": "public",
+  },
+  {
+    "featureKey": "prozorro-tenders",
+    "path": "/prozorro-tenders/information",
+    "surface": "public",
+  },
+  {
+    "featureKey": "prozorro-tenders",
+    "path": "/prozorro-tenders/statistics",
+    "surface": "public",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions",
+    "surface": "public",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/about",
+    "surface": "public",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/acts",
+    "surface": "public",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/consultation/:id",
+    "surface": "public",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/consultations",
+    "surface": "public",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/list",
+    "surface": "public",
+  },
+  {
+    "featureKey": "public-discussions",
+    "path": "/public-discussions/show/:id",
+    "surface": "public",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services",
+    "surface": "public",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services/:sectionSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "services",
+    "path": "/services/:sectionSlug/:serviceSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/static-pages",
+    "surface": "public",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/static-pages/:pageSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/static-pages/group/:groupSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey",
+    "surface": "public",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/about",
+    "surface": "public",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/all",
+    "surface": "public",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/show/:id",
+    "surface": "public",
+  },
+  {
+    "featureKey": "survey",
+    "path": "/survey/show/:id/results",
+    "surface": "public",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/useful-info",
+    "surface": "public",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/useful-info/:pageSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "static-pages",
+    "path": "/useful-info/group/:groupSlug",
+    "surface": "public",
+  },
+  {
+    "featureKey": "jobs",
+    "path": "/user/jobs",
+    "surface": "public",
+  },
+  {
+    "featureKey": "petitions",
+    "path": "/user/petitions",
+    "surface": "public",
+  },
+]
+`;

@@ -1,0 +1,265 @@
+import { checksumJson } from '../canonical-json'
+import type { JsonValue } from '../migration-model'
+
+type TableEnvelope = {
+  readonly columns: readonly string[]
+  readonly nullable: readonly string[]
+  readonly unique: readonly (readonly string[])[]
+}
+
+const entity = (
+  columns: readonly string[],
+  nullable: readonly string[] = [],
+  unique: readonly (readonly string[])[] = [['id']],
+): TableEnvelope => ({ columns, nullable, unique })
+
+const relation = (): TableEnvelope => ({
+  columns: ['A', 'B'],
+  nullable: [],
+  unique: [['A', 'B']],
+})
+
+/** Prisma 1 beta.15 business-table envelope reviewed from the serving tag. */
+export const publicDiscussionsServingTableEnvelopes = {
+  About: entity(['id', 'createdAt', 'updatedAt']),
+  AboutTranslation: entity(['id', 'lang', 'body', 'createdAt', 'updatedAt']),
+  Act: entity(
+    [
+      'id',
+      'createdAt',
+      'updatedAt',
+      'status',
+      'display',
+      'title',
+      'intro',
+      'publicationDate',
+      'discussionEndDate',
+      'authorId',
+      'authorType',
+      'initiatorId',
+      'initiatorType',
+      'totalCommentsCount',
+      'totalLikesCount',
+      'totalDislikesCount',
+      'selfCommentsCount',
+    ],
+    [
+      'status',
+      'display',
+      'title',
+      'intro',
+      'publicationDate',
+      'discussionEndDate',
+      'authorId',
+      'authorType',
+      'initiatorId',
+      'initiatorType',
+      'totalCommentsCount',
+      'totalLikesCount',
+      'totalDislikesCount',
+      'selfCommentsCount',
+    ],
+  ),
+  Act_related_temp: entity(
+    ['nodeId', 'position', 'value'],
+    [],
+    [['nodeId', 'position']],
+  ),
+  Category: entity(
+    ['id', 'color', 'display', 'createdAt', 'updatedAt'],
+    ['display'],
+  ),
+  CategoryTranslation: entity(['id', 'lang', 'name', 'createdAt', 'updatedAt']),
+  Comment: entity(
+    [
+      'id',
+      'createdAt',
+      'updatedAt',
+      'user_temp',
+      'display',
+      'message',
+      'totalLikesCount',
+      'totalDislikesCount',
+    ],
+    [
+      'user_temp',
+      'display',
+      'message',
+      'totalLikesCount',
+      'totalDislikesCount',
+    ],
+  ),
+  Consultation: entity(
+    [
+      'id',
+      'createdAt',
+      'updatedAt',
+      'dateTime',
+      'status',
+      'display',
+      'title',
+      'description',
+      'initiatorId',
+      'initiatorType',
+      'addressInfo',
+    ],
+    ['dateTime', 'initiatorId', 'initiatorType', 'addressInfo'],
+  ),
+  DocumentsDocument: entity(
+    ['id', 'entityId', 'createdAt', 'updatedAt'],
+    [],
+    [['id'], ['entityId']],
+  ),
+  GeocodingAddress: entity(
+    [
+      'id',
+      'lat',
+      'lon',
+      'postcode',
+      'country',
+      'country_code',
+      'city',
+      'state',
+      'district',
+      'street',
+      'building',
+      'apartment',
+      'createdAt',
+      'updatedAt',
+    ],
+    [
+      'lat',
+      'lon',
+      'postcode',
+      'country',
+      'country_code',
+      'city',
+      'state',
+      'district',
+      'street',
+      'building',
+      'apartment',
+    ],
+  ),
+  Like: entity(
+    ['id', 'createdAt', 'updatedAt', 'user_temp', 'type'],
+    ['user_temp'],
+  ),
+  Section: entity(
+    [
+      'id',
+      'title',
+      'content',
+      'sort',
+      'totalCommentsCount',
+      'totalLikesCount',
+      'totalDislikesCount',
+      'createdAt',
+      'updatedAt',
+    ],
+    [
+      'title',
+      'content',
+      'sort',
+      'totalCommentsCount',
+      'totalLikesCount',
+      'totalDislikesCount',
+    ],
+  ),
+  Tag: entity(
+    ['id', 'createdAt', 'updatedAt', 'display', 'color'],
+    ['display'],
+  ),
+  TagTranslation: entity(['id', 'lang', 'title', 'createdAt', 'updatedAt']),
+  Type: entity(
+    ['id', 'color', 'display', 'createdAt', 'updatedAt'],
+    ['display'],
+  ),
+  TypeTranslation: entity(['id', 'lang', 'name', 'createdAt', 'updatedAt']),
+  UsersUser: entity(
+    ['id', 'entityId', 'createdAt', 'updatedAt'],
+    [],
+    [['id'], ['entityId']],
+  ),
+  _AboutTranslation: relation(),
+  _ActCategory: relation(),
+  _ActComments: relation(),
+  _ActLikes: relation(),
+  _ActTags: relation(),
+  _ActToConsultation: relation(),
+  _ActToDocumentsDocument: relation(),
+  _ActType: relation(),
+  _CategoryTranslation: relation(),
+  _CommentToComment: relation(),
+  _CommentToUsersUser: relation(),
+  _LikeComments: relation(),
+  _LikeToUsersUser: relation(),
+  _SectionAct: relation(),
+  _SectionComments: relation(),
+  _SectionLikes: relation(),
+  _TagTranslations: relation(),
+  _TypeTranslation: relation(),
+  _UnitGeoPoint: relation(),
+} as const satisfies Readonly<Record<string, TableEnvelope>>
+
+export const publicDiscussionsServingRelationOrientation = {
+  'Act_related_temp.nodeId': 'Act.id',
+  '_AboutTranslation.A': 'About.id',
+  '_AboutTranslation.B': 'AboutTranslation.id',
+  '_ActCategory.A': 'Act.id',
+  '_ActCategory.B': 'Category.id',
+  '_ActComments.A': 'Act.id',
+  '_ActComments.B': 'Comment.id',
+  '_ActLikes.A': 'Act.id',
+  '_ActLikes.B': 'Like.id',
+  '_ActTags.A': 'Act.id',
+  '_ActTags.B': 'Tag.id',
+  '_ActToConsultation.A': 'Act.id',
+  '_ActToConsultation.B': 'Consultation.id',
+  '_ActToDocumentsDocument.A': 'Act.id',
+  '_ActToDocumentsDocument.B': 'DocumentsDocument.entityId',
+  '_ActType.A': 'Act.id',
+  '_ActType.B': 'Type.id',
+  '_CategoryTranslation.A': 'Category.id',
+  '_CategoryTranslation.B': 'CategoryTranslation.id',
+  '_CommentToComment.A': 'Comment.id',
+  '_CommentToComment.B': 'Comment.id',
+  '_CommentToUsersUser.A': 'UsersUser.entityId',
+  '_CommentToUsersUser.B': 'Comment.id',
+  '_LikeComments.A': 'Comment.id',
+  '_LikeComments.B': 'Like.id',
+  '_LikeToUsersUser.A': 'UsersUser.entityId',
+  '_LikeToUsersUser.B': 'Like.id',
+  '_SectionAct.A': 'Act.id',
+  '_SectionAct.B': 'Section.id',
+  '_SectionComments.A': 'Comment.id',
+  '_SectionComments.B': 'Section.id',
+  '_SectionLikes.A': 'Like.id',
+  '_SectionLikes.B': 'Section.id',
+  '_TagTranslations.A': 'Tag.id',
+  '_TagTranslations.B': 'TagTranslation.id',
+  '_TypeTranslation.A': 'Type.id',
+  '_TypeTranslation.B': 'TypeTranslation.id',
+  '_UnitGeoPoint.A': 'Consultation.id',
+  '_UnitGeoPoint.B': 'GeocodingAddress.id',
+} as const
+
+export const publicDiscussionsServingSchemaInventory = {
+  version: '0.1.1-beta.15',
+  tables: publicDiscussionsServingTableEnvelopes,
+  enums: {
+    ActStatus: ['DRAFT', 'FINAL', 'ON_DISCUSSION', 'DISCUSSION_OVER'],
+    ConsultationStatus: ['COMING_UP', 'PAST'],
+    DISPLAY_STATUS: ['ACTIVE', 'INACTIVE'],
+    LikeType: ['LIKE', 'DISLIKE'],
+  },
+  relationOrientation: publicDiscussionsServingRelationOrientation,
+} as const
+
+export const publicDiscussionsServingSchemaFingerprint = checksumJson(
+  publicDiscussionsServingSchemaInventory as unknown as JsonValue,
+)
+
+export const publicDiscussionsServingBusinessTables = Object.keys(
+  publicDiscussionsServingTableEnvelopes,
+).sort()
