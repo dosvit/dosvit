@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# checkout v4 runs git init before fetching the exact commit. The public
+# repository uses SHA-256, while the original development repo uses SHA-1.
+env:
+  GIT_DEFAULT_HASH: ${{ github.repository == 'dosvit/dosvit' && 'sha256' || 'sha1' }}
+
 jobs:
   validate:
     runs-on: ubuntu-latest

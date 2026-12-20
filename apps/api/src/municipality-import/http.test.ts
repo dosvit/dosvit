@@ -23,6 +23,7 @@ const report = {
   records: 1,
   files: 0,
   unavailable: 0,
+  unlinkedDocumentFiles: 0,
   omissions: [],
   retained: [],
 }

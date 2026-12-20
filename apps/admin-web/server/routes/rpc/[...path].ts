@@ -59,7 +59,16 @@ export default defineEventHandler(async (event) => {
 
   return proxyRequest(event, target, {
     ...(requestUrl.pathname === '/rpc/municipality-import'
-      ? { streamRequest: true }
+      ? {
+          streamRequest: true,
+          // Nitro's Bun adapter collects res.write() calls until res.end().
+          // Pass the progress stream through so the gateway sees headers and
+          // heartbeats even when the import runs for several minutes.
+          onResponse: (event, response) => {
+            if (response.body && response.status === 200)
+              return sendStream(event, response.body)
+          },
+        }
       : {}),
     headers: {
       authorization: `Bearer ${bearerToken}`,

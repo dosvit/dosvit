@@ -24,6 +24,8 @@ legacy
 /migrations/legacy/core/module_municipality.sql
 # Municipality export archives and private working directories.
 /*.tar
+/backups/
+/dosvit-backup-*.tar.gz
 /.dosvit-export-*/
 tooling/browser-regression/tests/snapshots
 .netlify/

@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest'
 import {
   buildPhotonVerificationPath,
   evaluatePhotonVerificationCase,
+  type PhotonVerificationCase,
   photonVerificationCorpus,
   photonVerificationTarget,
-  type PhotonVerificationCase,
 } from './geocoding-verification-corpus'
 
 const verificationCase = (id: string): PhotonVerificationCase => {
@@ -53,7 +53,7 @@ describe('Photon verification corpus', () => {
     expect(photonVerificationTarget).toEqual({
       provider: 'photon',
       providerVersion: '1.2.1',
-      datasetId: 'ukraine-release-260705',
+      datasetId: 'ukraine-release-261213',
       datasetScope: 'UA',
     })
   })

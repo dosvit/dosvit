@@ -73,12 +73,15 @@ to disk before acknowledging it. The maximum archive size is 32 GiB, with
 Incomplete uploads expire after ten minutes of inactivity. The API checks the
 manifest, paths, member sizes, hashes and municipality alias. It deletes the
 TAR after verification and removes the temporary directory on success or
-failure. An interrupted final response can leave the import running. Check
+failure. Proxies must stream the final response without buffering. The API sends progress and five-second heartbeats. An interrupted final response can leave the import running. Check
 the audit log for `archive.replace` before retrying.
 
 Only use an export from a trusted source. Replacement can remove current
 content, links, job applications and survey responses. Back up the destination
-first. Database changes are transactional. File uploads use deterministic
+first. Replacing public discussions removes existing consultations, acts and
+comments. Replacing community units or enterprises marks the affected appeal
+and petition assignments as historical. Check them after the import.
+Database changes are transactional. File uploads use deterministic
 keys, so a repeat import reuses matching objects. Old unreferenced stored
 objects are not purged by this operation.
 
@@ -87,6 +90,9 @@ records for included modules in the tenant's `municipality_import_records`
 table, including references to stored attachments. The report counts source
 records, including dictionaries and translations. It lists unavailable
 attachments, omitted applications and partially restored modules.
+`unlinkedDocumentFiles` counts distinct stored files from document Attachment
+records that have no matching document attachment after import. Inspect their
+source `document` references before attempting a repair.
 Appeals, petitions and public discussions restore supported dictionaries
 and petition help. The economic profile restores general and description
 fields. De-identified submissions, votes, comments, unresolved relationships

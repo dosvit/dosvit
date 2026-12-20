@@ -11,7 +11,7 @@ ADD --checksum=sha256:6ea66d598a3f6fc1b59b0f81ad4f8abee72ccdb9d3db03bc12008974cd
   https://github.com/komoot/photon/releases/download/1.2.1/photon-1.2.1.jar \
   /opt/photon/photon.jar
 
-COPY --chown=photon:photon infra/photon/bootstrap.sh /opt/photon/bootstrap.sh
+COPY --chown=photon:photon bootstrap.sh /opt/photon/bootstrap.sh
 
 RUN chmod 0555 /opt/photon/bootstrap.sh /opt/photon/photon.jar
 

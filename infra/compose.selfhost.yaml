@@ -23,7 +23,7 @@ services:
   traefik:
     profiles:
       - stack
-    image: traefik:v3.3.4
+    image: traefik:v3.8.3
     restart: unless-stopped
     command:
       - --providers.docker=true
@@ -86,6 +86,8 @@ services:
         condition: service_healthy
       dosvit-api:
         condition: service_healthy
+      meilisearch:
+        condition: service_healthy
     environment:
       DOSVIT_POSTGRES_HOST: postgres
       DOSVIT_POSTGRES_PORT: "5432"
@@ -93,10 +95,19 @@ services:
       DOSVIT_TEST_TENANT_PASSWORD: ${DOSVIT_TEST_TENANT_PASSWORD:-dosvit_test_hromada_local}
       DOSVIT_TEST_TENANT_2_PASSWORD: ${DOSVIT_TEST_TENANT_2_PASSWORD:-dosvit_test_veselka_local}
       DOSVIT_TEST_TENANT_3_PASSWORD: ${DOSVIT_TEST_TENANT_3_PASSWORD:-dosvit_test_obrii_local}
-      INNGEST_DEV: "1"
+      INNGEST_DEV: http://inngest:8288
+      INNGEST_BASE_URL: http://inngest:8288
       DOSVIT_INNGEST_GATEWAY_URL: ws://inngest:8289/v0/connect
       DOSVIT_JOBS_HEALTH_HOST: 0.0.0.0
       DOSVIT_JOBS_HEALTH_PORT: "8091"
+      DOSVIT_IMAGOR_PUBLIC_URL: ${DEPLOYMENT_SCHEME:-https}://images.${DEPLOYMENT_HOST:?set DEPLOYMENT_HOST}
+      DOSVIT_IMAGOR_SECRET: ${DOSVIT_IMAGOR_SECRET:?set DOSVIT_IMAGOR_SECRET}
+      DOSVIT_S3_ENDPOINT: http://versity:7070
+      DOSVIT_S3_PUBLIC_ENDPOINT: ${DEPLOYMENT_SCHEME:-https}://storage.${DEPLOYMENT_HOST:?set DEPLOYMENT_HOST}
+      DOSVIT_S3_ACCESS_KEY: ${DOSVIT_S3_ACCESS_KEY:?set DOSVIT_S3_ACCESS_KEY}
+      DOSVIT_S3_SECRET_KEY: ${DOSVIT_S3_SECRET_KEY:?set DOSVIT_S3_SECRET_KEY}
+      DOSVIT_S3_BUCKET: ${DOSVIT_S3_BUCKET:-dosvit-local-images}
+      DOSVIT_S3_REGION: ${DOSVIT_S3_REGION:-us-east-1}
       DOSVIT_MEILISEARCH_URL: http://meilisearch:7700
       DOSVIT_MEILISEARCH_API_KEY: ${DOSVIT_MEILISEARCH_MASTER_KEY:-dosvit-local-search-master-key-not-for-production}
       DOSVIT_LOGTO_ENDPOINT: http://logto:3301
@@ -115,7 +126,7 @@ services:
     healthcheck:
       test:
         - CMD-SHELL
-        - wget -qO- http://127.0.0.1:8091/health >/dev/null
+        - wget -qO- http://127.0.0.1:8091/health/ready >/dev/null
       interval: 10s
       timeout: 3s
       retries: 20

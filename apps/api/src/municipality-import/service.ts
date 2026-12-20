@@ -1,5 +1,5 @@
 import { openAsBlob } from 'node:fs'
-import { readFile } from 'node:fs/promises'
+import { open, readFile } from 'node:fs/promises'
 import { basename, extname, join } from 'node:path'
 import { createTenantAuditEventRepository } from '@dosvit/database/audit'
 import type * as schema from '@dosvit/database/tenant-schema'
@@ -28,6 +28,7 @@ type Result = {
   records: number
   files: number
   unavailable: number
+  unlinkedDocumentFiles: number
   omissions: string[]
   retained: string[]
 }
@@ -65,15 +66,49 @@ const media: Record<string, string> = {
   csv: 'text/csv',
 }
 
-function inventory({ manifest, municipality }: Destination, now: string) {
+// Legacy editors sometimes uploaded photos with the filename "blob".
+// Read only the signature and only when the original has no extension.
+async function imageSuffix(path: string) {
+  const handle = await open(path, 'r')
+  try {
+    const header = Buffer.alloc(12)
+    await handle.read(header, 0, header.length, 0)
+    if (header.toString('hex', 0, 3) === 'ffd8ff') return 'jpg'
+    if (header.toString('hex', 0, 8) === '89504e470d0a1a0a') return 'png'
+    if (
+      header.toString('ascii', 0, 4) === 'RIFF' &&
+      header.toString('ascii', 8, 12) === 'WEBP'
+    )
+      return 'webp'
+    if (/^GIF8[79]a$/.test(header.toString('ascii', 0, 6))) return 'gif'
+    return ''
+  } finally {
+    await handle.close()
+  }
+}
+
+async function inventory(
+  { manifest, municipality, directory }: Destination,
+  now: string,
+) {
   const files = new Map<string, Row>()
   for (const feature of manifest.features) {
     for (const object of feature.objects) {
       const path = archiveObjectPath(feature.feature, object)
-      const name = basename(path)
+      const original = basename(path)
+      const inferred = extname(original)
+        ? ''
+        : await imageSuffix(join(directory, path))
+      const name = inferred ? `${original}.${inferred}` : original
       const suffix = extname(name).slice(1).toLowerCase()
       const extension = /^[a-z0-9]{1,10}$/u.test(suffix) ? suffix : 'bin'
-      const id = idFor(municipality.id, feature.feature, path, object.sha256)
+      const id = idFor(
+        municipality.id,
+        feature.feature,
+        path,
+        object.sha256,
+        ...(inferred ? [inferred] : []),
+      )
       const key = createOriginalObjectKey({
         municipalityId: municipality.id,
         featureKey: feature.feature,
@@ -142,7 +177,7 @@ export async function replaceMunicipalityData(
   if (manifest.municipalityKey !== municipality.key)
     throw new InvalidImport('Архів іншої громади.')
   const now = new Date().toISOString()
-  const files = inventory(input, now)
+  const files = await inventory(input, now)
   const created = new Set<string>()
   const core = manifest.core
     ? JSON.parse(await readFile(join(directory, 'core.json'), 'utf8'))
@@ -151,6 +186,7 @@ export async function replaceMunicipalityData(
     features: manifest.features.length,
     files: files.size,
     records: 0,
+    unlinkedDocumentFiles: 0,
     unavailable: manifest.features.reduce(
       (sum, f) => sum + (f.unavailableObjects?.length ?? 0),
       0,
@@ -227,6 +263,20 @@ export async function replaceMunicipalityData(
         input.territorialUnits,
         progress,
       )
+      if (keys.includes('documents')) {
+        // Some legacy Attachment records have a file but no parent document.
+        // Count the files absent from the published relations, including
+        // orphans, without guessing a parent from the filename.
+        const unlinked = await tx.execute<{ count: number }>(sql`
+          select count(*)::int as count from (
+            select value->'file'->>'storedObjectId'
+            from municipality_import_records
+            where feature='documents' and collection='Attachment'
+              and value->'file'->>'storedObjectId' is not null
+            except select stored_object_id::text from document_attachments
+          ) missing`)
+        result.unlinkedDocumentFiles = unlinked.rows[0]?.count ?? 0
+      }
       // Only start writing external objects once all relational constraints have passed.
       let completed = 0
       progress({ stage: 'files', current: 0, total: files.size })

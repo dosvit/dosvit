@@ -74,7 +74,11 @@ const targets: Record<string, string[]> = {
   ],
   appeals: [],
   petitions: ['petition_help'],
-  'public-discussions': [],
+  // Consultations link to acts, which require an existing author and initiator.
+  'public-discussions': [
+    'public_discussion_consultations',
+    'public_discussion_acts',
+  ],
   'economic-profile': [],
   'e-data-spending': [
     'e_data_spending_transactions',
@@ -106,6 +110,20 @@ export async function projectModules(
   progress: (update: { stage: string; feature: string }) => void,
 ) {
   const included = Object.keys(targets).filter((key) => keys.includes(key))
+  // Retain the assignment snapshot on live submissions when replacing its
+  // source directory. The old assignee may not exist in the new directory.
+  for (const [key, field] of [
+    ['community-structure', 'responsible_community_unit_id'],
+    ['enterprises-registry', 'responsible_enterprise_id'],
+  ] as const) {
+    if (!included.includes(key)) continue
+    const reference = sql.identifier(field)
+    for (const table of ['appeals', 'petitions']) {
+      await db.execute(sql`update ${sql.identifier(table)}
+        set responsible_is_historical = true, ${reference} = null
+        where ${reference} is not null`)
+    }
+  }
   for (const key of [...included].reverse()) {
     if (key === 'economic-profile') {
       await db.execute(
@@ -116,6 +134,25 @@ export async function projectModules(
       )
     }
     if (key === 'documents') {
+      // A municipality can export documents without the related modules.
+      // Clear dangling links without deleting the other modules' records.
+      if (!included.includes('broadcasts'))
+        await db.execute(sql`update broadcast_videos set session_id=null, convocation_id=null
+          where session_id is not null or convocation_id is not null`)
+      if (!included.includes('calendar'))
+        await db.execute(
+          sql`update calendar_events set document_tag_id=null where document_tag_id is not null`,
+        )
+      if (!included.includes('services')) {
+        await db.execute(
+          sql`update service_catalog_sections set document_tag_id=null where document_tag_id is not null`,
+        )
+        await db.execute(sql`delete from citizen_service_document_links`)
+      }
+      if (!included.includes('survey'))
+        await db.execute(sql`delete from survey_documents`)
+      if (!included.includes('news'))
+        await db.execute(sql`delete from news_article_documents`)
       await db.execute(
         sql`delete from document_bulk_rows where document_id is not null`,
       )
@@ -129,8 +166,8 @@ export async function projectModules(
       await db.execute(
         sql`update community_structure_units set parent_id=null,manager_id=null`,
       )
-    if (key === 'services')
-      await db.execute(sql`update service_catalog_sections set parent_id=null`)
+    // Delete the entire service tree in one statement. Publishing a child
+    // without an icon as a temporary root violates the catalog constraint.
     for (const table of targets[key] ?? [])
       await db.execute(sql`delete from ${sql.identifier(table)}`)
   }

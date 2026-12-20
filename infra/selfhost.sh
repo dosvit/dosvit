@@ -159,7 +159,11 @@ cmd_init() {
     adm_origin="${deployment_scheme}://admin.${deployment_host}"
 
     umask 077
-    cat > "$ENV_FILE" <<EOF
+    # Keep the current file readable for keep_or_gen and derive_or_keep.
+    # Redirecting this heredoc straight into it truncates it before expansion.
+    generated_env=$(mktemp "$ENV_FILE.XXXXXX")
+    trap 'rm -f "$generated_env"' EXIT
+    cat > "$generated_env" <<EOF
 # Згенеровано infra/selfhost.sh. Файл містить приватні ключі цієї інсталяції.
 DEPLOYMENT_HOST=${deployment_host}
 DEPLOYMENT_SCHEME=${deployment_scheme}
@@ -201,7 +205,14 @@ DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID=$(keep_or_gen DOSVIT_LOGTO_SYSTEM_ORGANIZATI
 DOSVIT_TEST_HROMADA_ADMIN_PASSWORD=$(keep_or_gen DOSVIT_TEST_HROMADA_ADMIN_PASSWORD "gen_secret 18")
 DOSVIT_TEST_HROMADA_CITIZEN_PASSWORD=$(keep_or_gen DOSVIT_TEST_HROMADA_CITIZEN_PASSWORD "gen_secret 18")
 EOF
-    chmod 600 "$ENV_FILE"
+    if [ -f "$ENV_FILE" ]; then
+      # Retain operator settings not managed by this generator (SMTP, etc.).
+      awk -F= 'NR == FNR { managed[$1] = 1; next }
+        /^[A-Za-z_][A-Za-z0-9_]*=/ && !($1 in managed)' \
+        "$generated_env" "$ENV_FILE" >> "$generated_env"
+    fi
+    mv "$generated_env" "$ENV_FILE"
+    trap - EXIT
   fi
 
   # Додаткові змінні для self-hosted Traefik / Meilisearch
@@ -225,6 +236,13 @@ EOF
   log_info "Сервер авторизації:  https://id.${final_host}"
   log_info "Сервіс зображень:    https://images.${final_host}"
   log_info "Сховище файлів:      https://storage.${final_host}"
+}
+
+start_stack() {
+  # Building both Nuxt applications at once can exhaust memory on a VPS.
+  # Build the admin image first. The subsequent build reuses those layers.
+  docker compose "$@" build admin-web
+  docker compose "$@" up --build --detach --wait
 }
 
 cmd_up() {
@@ -274,7 +292,7 @@ cmd_up() {
   if [ "$mode" = "local" ]; then
     log_info "Запуск локального стеку (127.0.0.1, без зовнішнього Traefik)..."
     # shellcheck disable=SC2086
-    docker compose --env-file "$ENV_FILE" $COMPOSE_LOCAL_FILES $profiles up --build --detach --wait
+    start_stack --env-file "$ENV_FILE" $COMPOSE_LOCAL_FILES $profiles
     log_ok "Локальний стек запущено:"
     log_info "  Публічний сайт:  http://localhost:3000"
     log_info "  Адмін-панель:    http://localhost:3001"
@@ -283,7 +301,7 @@ cmd_up() {
     deployment_host=$(read_env_val DEPLOYMENT_HOST)
     log_info "Запуск повного стеку з Traefik, SSL та Logto для домену ${deployment_host}..."
     # shellcheck disable=SC2086
-    docker compose --env-file "$ENV_FILE" $COMPOSE_SELFHOST_FILES $profiles up --build --detach --wait
+    start_stack --env-file "$ENV_FILE" $COMPOSE_SELFHOST_FILES $profiles
     log_ok "Платформу ДОСВІТ успішно розгорнуто!"
     log_info "  Публічний портал: https://${deployment_host}"
     log_info "  Адмін-панель:     https://admin.${deployment_host}"
@@ -346,6 +364,8 @@ cmd_backup() {
     esac
   done
 
+  # A named volume mount would silently create an empty volume on a typo.
+  docker volume inspect dosvit_dosvit-object-data >/dev/null
   timestamp=$(date -u +"%Y%m%dT%H%M%SZ")
   work_dir=$(mktemp -d)
   trap 'rm -rf "$work_dir"' EXIT HUP INT TERM
@@ -373,11 +393,11 @@ cmd_backup() {
   done
 
   log_info "Архівація S3-сховища файлів (том dosvit_dosvit-object-data)..."
+  # VersityGW keeps content types, ETags and checksums in user.* xattrs.
   docker run --rm \
     -v dosvit_dosvit-object-data:/data:ro \
-    -v "$work_dir/storage:/backup" \
-    busybox:1.37.0 \
-    tar -czf /backup/object-data.tar.gz -C /data .
+    debian:bookworm-slim \
+    tar --xattrs --xattrs-include='user.*' -czf - -C /data . > "$work_dir/storage/object-data.tar.gz"
 
   if [ -f "$ENV_FILE" ]; then
     cp "$ENV_FILE" "$work_dir/infra.env"
@@ -429,7 +449,7 @@ cmd_restore() {
     db_name=$(basename "$dump_file" .dump)
     log_info "Відновлення бази даних: $db_name..."
     docker compose -f "$SCRIPT_DIR/compose.yaml" exec -T postgres \
-      pg_restore -U "$pg_user" --clean --if-exists -d "$db_name" < "$dump_file"
+      pg_restore -U "$pg_user" --single-transaction --clean --if-exists -d "$db_name" < "$dump_file"
   done
 
   if [ -f "$work_dir/storage/object-data.tar.gz" ]; then
@@ -437,8 +457,8 @@ cmd_restore() {
     docker run --rm \
       -v dosvit_dosvit-object-data:/data \
       -v "$work_dir/storage:/backup:ro" \
-      busybox:1.37.0 \
-      sh -c "rm -rf /data/* && tar -xzf /backup/object-data.tar.gz -C /data"
+      debian:bookworm-slim \
+      sh -ec 'cd /data && find . -mindepth 1 -delete && tar --xattrs --xattrs-include="user.*" -xzf /backup/object-data.tar.gz'
   fi
 
   log_ok "Відновлення з резервної копії завершено успішно!"

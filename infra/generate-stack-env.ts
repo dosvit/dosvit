@@ -340,6 +340,11 @@ for (const [section, name, value] of settings) {
   }
   lines.push(`${name}=${value}`)
 }
+// Keep self-hosted settings managed outside this generator (ACME, SMTP, etc.).
+const managed = new Set(settings.map(([, name]) => name))
+for (const [name, value] of existing) {
+  if (!managed.has(name)) lines.push(`${name}=${value}`)
+}
 lines.push('')
 
 // Owner-only: every line of it is a credential.

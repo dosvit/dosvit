@@ -86,7 +86,7 @@ import { createStaticPagesTestFixture } from '@dosvit/static-pages/server/test-f
 import { createORPCClient } from '@orpc/client'
 import { RPCLink } from '@orpc/client/fetch'
 import type { ContractRouterClient } from '@orpc/contract'
-import { eq, inArray } from 'drizzle-orm'
+import { eq, inArray, sql } from 'drizzle-orm'
 import { Client } from 'pg'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
@@ -96,6 +96,7 @@ import {
   municipalityHostnameHeader,
 } from './database-context'
 import { createRpcFetch, requestIdHeader } from './http'
+import { projectModules } from './municipality-import/modules'
 
 const temporaryFeatures = [
   {
@@ -316,6 +317,46 @@ afterAll(async () => {
 })
 
 describe('database-backed API context', () => {
+  it('replaces the seeded service tree and interlinked directories in a transaction', async () => {
+    const municipality = await runtime.resolveReadyMunicipality(
+      testMunicipality.hostname,
+    )
+    if (!municipality) throw new Error('Missing test municipality')
+    const rollback = new Error('Roll back the import fixture')
+    await runtime.withTenantDatabase(municipality, async (database) => {
+      await expect(
+        database.transaction(async (tx) => {
+          const sections = await tx.execute(
+            sql`select id from service_catalog_sections where parent_id is not null and icon_key is null`,
+          )
+          expect(sections.rows.length).toBeGreaterThan(0)
+          await projectModules(
+            tx,
+            [
+              'community-structure',
+              'documents',
+              'enterprises-registry',
+              'services',
+              'calendar',
+              'news',
+              'jobs',
+              'survey',
+              'public-discussions',
+            ],
+            new Date().toISOString(),
+            [],
+            () => {},
+          )
+          const remaining = await tx.execute(
+            sql`select id from service_catalog_sections`,
+          )
+          expect(remaining.rows).toHaveLength(0)
+          throw rollback
+        }),
+      ).rejects.toBe(rollback)
+    })
+  })
+
   it('reports ready when the platform database is reachable', async () => {
     const response = await rpcFetch(
       new Request('http://127.0.0.1:4000/health/ready', {

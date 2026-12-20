@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const proxyRequest = vi.fn(async () => ({ forwarded: true }))
+const proxyRequest = vi.fn(async (..._args: unknown[]) => ({ forwarded: true }))
+const sendStream = vi.fn()
 const setResponseStatus = vi.fn()
 const setResponseHeader = vi.fn()
 
@@ -58,6 +59,7 @@ beforeAll(async () => {
   }))
   vi.stubGlobal('getRequestURL', (event: AdminRpcEvent) => event.requestUrl)
   vi.stubGlobal('proxyRequest', proxyRequest)
+  vi.stubGlobal('sendStream', sendStream)
   vi.stubGlobal('setResponseStatus', setResponseStatus)
   vi.stubGlobal('setResponseHeader', setResponseHeader)
 
@@ -112,6 +114,26 @@ describe('admin RPC security boundary', () => {
       expect(proxyRequest).not.toHaveBeenCalled()
     },
   )
+
+  it('forwards import progress without draining the response into the Nitro buffer', async () => {
+    const event = eventWithHeaders([
+      'Authorization',
+      'Bearer verified.id.token',
+    ])
+    event.requestUrl.pathname = '/rpc/municipality-import'
+    await handler(event)
+    const options = proxyRequest.mock.calls[0]?.[2] as {
+      streamRequest: boolean
+      onResponse: (event: AdminRpcEvent, response: Response) => void
+    }
+    expect(options.streamRequest).toBe(true)
+    options.onResponse(event, new Response('{}', { status: 202 }))
+    expect(sendStream).not.toHaveBeenCalled()
+    const progress = new Response(new ReadableStream())
+    options.onResponse(event, progress)
+    expect(sendStream).toHaveBeenCalledWith(event, progress.body)
+    expect(progress.bodyUsed).toBe(false)
+  })
 
   it('removes browser credentials and forwards only the trusted proxy bearer', async () => {
     const event = eventWithHeaders([

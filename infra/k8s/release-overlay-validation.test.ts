@@ -194,6 +194,7 @@ const releaseManifests = (): Record<string, unknown>[] => [
       NUXT_PUBLIC_DOSVIT_API_BASE_URL: 'http://dosvit-api:4000',
       DOSVIT_PUBLIC_AUTH_ENABLED: 'true',
       DOSVIT_LOGTO_ENDPOINT: 'https://identity.dosvit.gov.ua',
+      DOSVIT_LOGTO_SYSTEM_ORGANIZATION_ID: 'dosvit-system-production',
       DOSVIT_LOGTO_API_RESOURCE: 'https://api.dosvit.gov.ua',
       DOSVIT_PUBLIC_PUBLIC_ORIGIN: 'https://hromada.gov.ua',
       DOSVIT_PUBLIC_LOGTO_APP_ID: 'public-production-application',

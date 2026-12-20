@@ -1,5 +1,7 @@
 .git
 *.tar
+*.tar.gz
+backups
 .dosvit-export-*
 .github
 .DS_Store

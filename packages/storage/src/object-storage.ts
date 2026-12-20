@@ -80,7 +80,14 @@ export class ObjectStorage {
     file: Blob,
     mediaType: string,
   ) {
-    return this.#put(municipalityId, key, file, mediaType, 512 * 1024 ** 2)
+    return this.#put(
+      municipalityId,
+      key,
+      file,
+      mediaType,
+      512 * 1024 ** 2,
+      true,
+    )
   }
 
   async #put(
@@ -89,6 +96,7 @@ export class ObjectStorage {
     body: ObjectBody,
     mediaType: string,
     limit: number,
+    archive = false,
   ) {
     return runObjectStorageOperation(
       this.#observer,
@@ -127,6 +135,9 @@ export class ObjectStorage {
             'content-type': mediaType,
           },
           body,
+          // Bun can reuse a closed HTTP socket during consecutive disk-backed
+          // PUTs. Avoid EPIPE without buffering the attachment in memory.
+          ...(archive ? { keepalive: false } : {}),
         })
         if (!response.ok) {
           await response.body?.cancel()

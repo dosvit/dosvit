@@ -1,7 +1,7 @@
 export const photonVerificationTarget = {
   provider: 'photon',
   providerVersion: '1.2.1',
-  datasetId: 'ukraine-release-260705',
+  datasetId: 'ukraine-release-261213',
   datasetScope: 'UA',
 } as const
 

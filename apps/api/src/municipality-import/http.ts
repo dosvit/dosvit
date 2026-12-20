@@ -61,47 +61,58 @@ function processUpload(
   apply: MunicipalityImport,
 ) {
   let disconnected = false
-  const stream = new ReadableStream({
-    async start(controller) {
-      const send = (data: object) => {
-        if (!disconnected)
-          controller.enqueue(
-            new TextEncoder().encode(`${JSON.stringify(data)}\n`),
-          )
-      }
-      const heartbeat = setInterval(() => send({ heartbeat: true }), 5000)
-      let outcome: object
-      try {
-        send({ stage: 'verify' })
-        const manifest = await verifyMunicipalityArchive(
-          upload.directory,
-          context.municipality.key,
+  async function run(controller: ReadableStreamDefaultController<Uint8Array>) {
+    const send = (data: object) => {
+      if (!disconnected)
+        controller.enqueue(
+          new TextEncoder().encode(`${JSON.stringify(data)}\n`),
         )
-        const result = await apply(upload.directory, manifest, send)
-        outcome = { stage: 'complete', ...result }
-      } catch (error) {
-        const code = (error as NodeJS.ErrnoException)?.code
-        console.error('municipality.import.failed', {
-          requestId: context.requestId,
-          code,
-          name: (error as Error)?.name,
-        })
-        outcome = {
-          stage: 'error',
-          message:
-            error instanceof InvalidImport
-              ? error.message
-              : code === 'ENOSPC'
-                ? 'На сервері бракує місця для розпакування архіву.'
-                : 'Не вдалося завершити імпорт. Код запиту для підтримки: ' +
-                  context.requestId,
-        }
-      } finally {
-        await removeUpload(context.municipality.id, upload)
-        clearInterval(heartbeat)
+    }
+    const heartbeat = setInterval(() => send({ heartbeat: true }), 5000)
+    let outcome: object
+    try {
+      send({ stage: 'verify' })
+      const manifest = await verifyMunicipalityArchive(
+        upload.directory,
+        context.municipality.key,
+      )
+      const result = await apply(upload.directory, manifest, send)
+      outcome = { stage: 'complete', ...result }
+    } catch (error) {
+      const failure = error as NodeJS.ErrnoException
+      // Drizzle wraps the PostgreSQL error. Preserve its diagnostic fields
+      // without logging the SQL statement, parameters or source records.
+      const cause = failure?.cause as
+        | { code?: string; constraint?: string }
+        | undefined
+      const code = failure?.code ?? cause?.code
+      console.error('municipality.import.failed', {
+        requestId: context.requestId,
+        code,
+        constraint: cause?.constraint,
+        name: (error as Error)?.name,
+      })
+      outcome = {
+        stage: 'error',
+        message:
+          error instanceof InvalidImport
+            ? error.message
+            : code === 'ENOSPC'
+              ? 'На сервері бракує місця для розпакування архіву.'
+              : 'Не вдалося завершити імпорт. Код запиту для підтримки: ' +
+                context.requestId,
       }
-      send(outcome)
-      if (!disconnected) controller.close()
+    } finally {
+      await removeUpload(context.municipality.id, upload)
+      clearInterval(heartbeat)
+    }
+    send(outcome)
+    if (!disconnected) controller.close()
+  }
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      // Returning the import promise from start blocks readers on Bun.
+      void run(controller).catch((error) => controller.error(error))
     },
     cancel() {
       disconnected = true

@@ -23,7 +23,11 @@ COPY . .
 # Host file modes leak into the image, and the runtime user is not root.
 RUN find . -exec touch -d "@${SOURCE_DATE_EPOCH}" {} + \
     && chmod -R a+rX .
-RUN bun install --frozen-lockfile
+# Share downloaded packages across targets without shipping the cache.
+# Limit parallel requests and retry an interrupted transfer once.
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile --network-concurrency=12 || \
+    (sleep 2 && bun install --frozen-lockfile --network-concurrency=12)
 
 FROM bun-base AS production-workspace
 WORKDIR /workspace
@@ -33,13 +37,15 @@ RUN find . -exec touch -d "@${SOURCE_DATE_EPOCH}" {} + \
     && chmod -R a+rX .
 
 FROM production-workspace AS api-production-workspace
-RUN bun install --frozen-lockfile --omit=dev --omit=peer --filter @dosvit/api \
-    && bun pm cache rm \
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    set -- bun install --frozen-lockfile --network-concurrency=12 --omit=dev --omit=peer --filter @dosvit/api \
+    && ("$@" || (sleep 2 && "$@")) \
     && find /workspace -exec touch -d "@${SOURCE_DATE_EPOCH}" {} +
 
 FROM production-workspace AS jobs-production-workspace
-RUN bun install --frozen-lockfile --omit=dev --omit=peer --filter @dosvit/jobs \
-    && bun pm cache rm \
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    set -- bun install --frozen-lockfile --network-concurrency=12 --omit=dev --omit=peer --filter @dosvit/jobs \
+    && ("$@" || (sleep 2 && "$@")) \
     && find /workspace -exec touch -d "@${SOURCE_DATE_EPOCH}" {} +
 
 FROM workspace AS public-web-build

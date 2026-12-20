@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // biome-ignore-all lint/correctness/noUnusedImports lint/correctness/noUnusedVariables: Vue script-setup bindings are consumed by the template.
-import { createError, refreshNuxtData } from 'nuxt/app'
+import { createError } from 'nuxt/app'
 import { ref, shallowRef } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import { adminFeatureRegistry } from '@/platform/features'
@@ -23,6 +23,7 @@ type Report = {
   features: number
   files: number
   unavailable: number
+  unlinkedDocumentFiles: number
   omissions: string[]
   retained: string[]
 }
@@ -82,7 +83,9 @@ async function start() {
     403: 'Недостатньо прав для імпорту.',
     409: 'Для цієї громади вже триває імпорт або сеанс завантаження завершився.',
     413: 'Сервер відхилив завеликий файл.',
+    502: 'Шлюз утратив зв’язок із сервером. Перевірте стан імпорту перед повторною спробою.',
     503: 'Сховище файлів тимчасово недоступне.',
+    504: 'Час очікування вичерпано. Перевірте стан імпорту перед повторною спробою.',
     507: 'На сервері бракує місця для архіву.',
   }
   try {
@@ -141,8 +144,9 @@ async function start() {
       }
     }
     if (result.value) {
+      // Refreshing the shell unmounts this page and discards the report.
+      // Feature pages load their own data when the operator navigates there.
       file.value = undefined
-      void refreshNuxtData()
     } else if (!error.value) throw new Error()
   } catch {
     error.value =
@@ -160,7 +164,7 @@ async function start() {
 </script>
 
 <template>
-  <main class="dv-page dv-stack is-cozy import-page">
+  <section class="dv-page dv-stack is-cozy import-page">
     <header class="dv-page-header">
       <div class="dv-page-header__text">
         <p class="dv-page-header__eyebrow">{{ municipality.name }}</p>
@@ -171,6 +175,8 @@ async function start() {
     <UAlert v-if="result" color="success" icon="i-lucide-circle-check" title="Імпорт завершено"
       :description="'Модулів в архіві — '+result.features+'. Вихідних записів — '+format.format(result.records)+'. Вкладень — '+format.format(result.files)+'.'" />
     <UAlert v-if="result?.unavailable" color="warning" :title="'Недоступних вкладень в архіві — '+result.unavailable" description="Збережено інформацію про ці файли." />
+    <UAlert v-if="result?.unlinkedDocumentFiles" color="warning" :title="'Файлів без прив’язки до документа — '+result.unlinkedDocumentFiles"
+      description="Файли збережено. Попросіть відповідального перевірити записи вкладень у вихідному архіві." />
     <UAlert v-if="result?.omissions.length" color="warning" title="У джерелі були пропуски" :description="result.omissions.join(', ')" />
     <UAlert v-if="result?.retained.length" color="warning" title="Частина записів цих модулів збережена лише у вихідному форматі" :description="result.retained.map(moduleName).join(', ')" />
     <UCard>
@@ -190,13 +196,13 @@ async function start() {
         <UAlert v-if="error" color="error" icon="i-lucide-circle-alert" :title="error" role="alert" />
         <template v-if="file && !busy">
           <UAlert color="warning" icon="i-lucide-triangle-alert" title="Поточні дані буде замінено"
-            description="Дані модулів з архіву замінять поточні матеріали. Якщо в архіві є опитування або вакансії, поточні відповіді та відгуки на вакансії буде видалено. Скасувати імпорт після завершення неможливо." />
+            description="Імпорт замінює дані модулів з архіву. Для цих модулів буде видалено наявні відповіді на опитування, відгуки на вакансії та громадські обговорення з коментарями. Перевірте резервну копію. Скасувати імпорт після завершення неможливо." />
           <UCheckbox v-model="confirmed" :label="'Підтверджую заміну даних громади «'+municipality.name+'»'" />
           <div><UButton :disabled="!confirmed" icon="i-lucide-upload" @click="start">Імпортувати дані</UButton></div>
         </template>
       </div>
     </UCard>
-  </main>
+  </section>
 </template>
 
 <style scoped>
