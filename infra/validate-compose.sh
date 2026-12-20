@@ -53,7 +53,8 @@ export DOSVIT_PROVISION_OPERATOR_ORGANIZATION_ID=system-validation
 export DOSVIT_PUBLIC_PUBLIC_ORIGIN=https://dosvit.preview.dev.terion.pro
 export DOSVIT_PUBLIC_LOGTO_APP_SECRET=public-validation-secret
 export DOSVIT_PUBLIC_LOGTO_COOKIE_ENCRYPTION_KEY=compose-validation-cookie-key-ABCDEFGH-0123456789
-export DOSVIT_OAUTH2_PROXY_COOKIE_SECRET=MDEyMzQ1Njc4OWFiY2RlZg==
+DOSVIT_OAUTH2_PROXY_COOKIE_SECRET=$(openssl rand -base64 16)
+export DOSVIT_OAUTH2_PROXY_COOKIE_SECRET
 export DOSVIT_ADMIN_PUBLIC_ORIGIN=https://admin.dosvit.preview.dev.terion.pro
 export DOSVIT_ADMIN_WHITELIST_DOMAINS=.dosvit.preview.dev.terion.pro
 export DOSVIT_S3_ACCESS_KEY=compose-validation-access
@@ -88,6 +89,7 @@ docker compose $preview_files --profile stack --profile identity-provision confi
 bun "$infra_dir/validate-preview-compose.ts" "$preview_rendered_file"
 
 # The standalone self-hosted overlay (built-in Traefik + optional background services).
+export DEPLOYMENT_HOST=dosvit.preview.dev.terion.pro
 selfhost_files="$preview_files -f $infra_dir/compose.selfhost.yaml"
 # shellcheck disable=SC2086
 docker compose $selfhost_files \

@@ -249,15 +249,14 @@ jobs:
           PULL_REQUEST_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}
         run: |
-          zero_sha=0000000000000000000000000000000000000000
           if [ "$EVENT_NAME" = pull_request ]; then
             baseline_sha=$PULL_REQUEST_BASE_SHA
           else
             baseline_sha=$PUSH_BEFORE_SHA
           fi
 
-          if printf '%s' "$baseline_sha" | grep -Eq '^[0-9a-f]{40}$' \
-            && [ "$baseline_sha" != "$zero_sha" ] \
+          if printf '%s' "$baseline_sha" | grep -Eq "^[0-9a-f]{${#GITHUB_SHA}}$" \
+            && ! printf '%s' "$baseline_sha" | grep -Eq '^0+$' \
             && git cat-file -e "$baseline_sha^{commit}" 2>/dev/null; then
             printf 'log_opts=%s..%s\n' "$baseline_sha" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           else
